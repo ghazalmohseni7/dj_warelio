@@ -1,4 +1,12 @@
-FROM python:3.10
+ARG DOCKER_MIRROR
+ARG PIP_MIRROR
+
+FROM ${DOCKER_MIRROR}/library/python:3.10
+
+# ARG variables defined before FROM are only available in the global scope, so they must be re-declared after FROM to be accessible within the build stage.
+ARG PIP_MIRROR
+
+RUN echo "Using mirror / Docker : ${DOCKER_MIRROR} & PIP : ${PIP_MIRROR}"
 
 WORKDIR /Warelio
 
@@ -7,7 +15,7 @@ ENV PYTHONPATH="/Warelio"
 
 COPY . .
 
-RUN pip install -r req.txt --no-cache-dir
+RUN pip install --index-url "${PIP_MIRROR}" -r req.txt --no-cache-dir
 
 # just for documentation
 EXPOSE 8001
@@ -18,4 +26,5 @@ RUN chmod +x /Warelio/entrypoint.sh \
     && chmod +x /Warelio/bashes/start_pubsub_subscriber.sh
 
 # st the entrypoint to the script
-ENTRYPOINT ["/Warelio/entrypoint.sh"]
+#ENTRYPOINT ["/Warelio/entrypoint.sh"]
+ENTRYPOINT ["/bin/bash", "/Warelio/entrypoint.sh"]

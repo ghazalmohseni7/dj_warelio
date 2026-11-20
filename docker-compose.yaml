@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:14
+    image: ${DOCKER_MIRROR}/library/postgres:14
     container_name: warelio_db
     environment:
       POSTGRES_USER: postgres
@@ -15,7 +15,7 @@ services:
 
 
   broker:
-    image: rabbitmq:3.12-management
+    image: ${DOCKER_MIRROR}/library/rabbitmq:3.12-management
     container_name: warelio_pubsub
     environment:
       RABBITMQ_DEFAULT_USER: warelio
@@ -24,7 +24,7 @@ services:
       - "5672:5672"     # AMQP port
       - "15672:15672"   # Management UI port
     healthcheck:
-      test:  ["CMD", "rabbitmq-diagnostics", "ping"]
+      test: [ "CMD", "rabbitmq-diagnostics", "ping" ]
       interval: 5s # every 5 secodns run the commmand
       timeout: 5s
       retries: 5 # hwow many consecutive failures before marking the container as unhealthy
@@ -34,10 +34,15 @@ services:
       - warelionet
 
   dj_warelio:
-    build: .
+    #    build: .
+    build:
+      context: .
+      args:
+        DOCKER_MIRROR: ${DOCKER_MIRROR}
+        PIP_MIRROR: ${PIP_MIRROR}
     container_name: dj_warelio
     ports:
-       - "8001:8001"
+      - "8001:8001"
     depends_on:
       - db
       - broker
@@ -47,7 +52,12 @@ services:
       - warelionet
 
   nginx_default_warelio:
-    build: ./nginx
+#    build: ./nginx
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+      args:
+         DOCKER_MIRROR: ${DOCKER_MIRROR}
     container_name: nginx_dj_warelio
     ports:
       - "80:80"

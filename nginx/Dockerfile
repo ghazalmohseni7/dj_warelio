@@ -1,4 +1,8 @@
-FROM nginx:latest
+ARG DOCKER_MIRROR
+
+FROM ${DOCKER_MIRROR}/library/nginx:latest
+
+RUN echo "Using mirror / Docker : ${DOCKER_MIRROR}"
 
 # Remove default Nginx configuration
 RUN rm /etc/nginx/conf.d/default.conf
