@@ -5,6 +5,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.exceptions import ValidationError
 from stock_request.models import StockRequest, StockRequestItem
 from stock_request.serializers import StockRequestSerializer, StockRequestItemSerializer, ActionStatusSerializer, \
     ActionIsCompleteSerializer
@@ -106,6 +107,10 @@ class StockRequestItemViewSets(ModelViewSet):
 
     def get_queryset(self):
         stock_request_id = self.kwargs['stock_request_pk_pk']
+        if not stock_request_id.isdigit():
+            raise ValidationError(
+            {'stock_request_id': 'Should be an integer.'}
+        )
         queryset = StockRequestItem.objects.select_related('stock_request', 'product').filter(
             stock_request_id=stock_request_id
         )
@@ -120,6 +125,10 @@ class StockRequestItemViewSets(ModelViewSet):
 
     def get_serializer_context(self):
         stock_request_id = self.kwargs['stock_request_pk_pk']
+        if not stock_request_id.isdigit():
+            raise ValidationError(
+            {'stock_request_id': 'Should be an integer.'}
+        )
         method = self.request.method
         return {'stock_request_id': stock_request_id, 'method': method}
 
@@ -134,6 +143,10 @@ class StockRequestItemViewSets(ModelViewSet):
 
     def create(self, request, *args, **kwargs):
         stock_request_id = self.kwargs['stock_request_pk_pk']
+        if not stock_request_id.isdigit():
+            raise ValidationError(
+            {'stock_request_id': 'Should be an integer.'}
+        )
         product_id = request.data.get('product_id')
         quantity = int(request.data.get('quantity', 0))
 

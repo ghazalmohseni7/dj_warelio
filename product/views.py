@@ -15,15 +15,24 @@ class ProductViewSets(ModelViewSet):
     permission_classes = [IsAuthenticated, ProductPermissions]
 
     def create(self, request, *args, **kwargs):
-        supplier_id = request.data.get('supplier_id')
-        category_id = request.data.get('category_id')
+        # validate these fields or you will get 500 when facing invalid data
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        supplier_id = serializer.validated_data['supplier_id']
+        category_id = serializer.validated_data['category_id']
+
         get_object_or_404(Supplier, id=supplier_id)
         get_object_or_404(Category, id=category_id)
         return super().create(request, *args, **kwargs)
 
     def update(self, request, *args, **kwargs):
-        supplier_id = request.data.get('supplier_id')
-        category_id = request.data.get('category_id')
+        # validate these fields or you will get 500 when facing invalid data
+
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        supplier_id = serializer.validated_data['supplier_id']
+        category_id = serializer.validated_data['category_id']
+
         get_object_or_404(Supplier, id=supplier_id)
         get_object_or_404(Category, id=category_id)
         return super().update(request, *args, **kwargs)

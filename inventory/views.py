@@ -7,7 +7,7 @@ from rest_framework.permissions import IsAuthenticated
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiExample
 from inventory.models import Inventory
-from inventory.serializers import InventorySerializer, SummarySerializer
+from inventory.serializers import InventorySerializer, SummarySerializer, InventoryPathParamsSerializer
 from product.serializers import ProductSerializer, Product
 from warehouse.serializers import WareHouseSerializer, WareHouse
 from inventory.filters import InventoryFilter
@@ -55,8 +55,12 @@ class InventoryViewSets(ModelViewSet):
     )
     @action(detail=False, methods=['get'], url_path='summary_items')
     def summary_items(self, request):
-        warehouse_id = request.query_params.get('warehouse_id')
-        product_id = request.query_params.get('product_id')
+        # validate these 2 or you will  get 500 if someone send invalid data
+        filter_serializer = InventoryPathParamsSerializer(data=request.query_params)
+        filter_serializer.is_valid(raise_exception=True)
+        validated_data = filter_serializer.validated_data
+        warehouse_id = validated_data.get('warehouse_id')
+        product_id = validated_data.get('product_id')
         qs = self.queryset
 
         # option 1

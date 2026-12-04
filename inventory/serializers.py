@@ -39,3 +39,7 @@ class SummarySerializer(serializers.Serializer):
     product = ProductSerializer()
     warehouse = WareHouseSerializer()
 
+
+class InventoryPathParamsSerializer(serializers.Serializer):
+    warehouse_id = serializers.IntegerField(required=False, min_value=1)
+    product_id = serializers.IntegerField(required=False, min_value=1)

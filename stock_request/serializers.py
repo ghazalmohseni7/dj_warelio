@@ -13,9 +13,9 @@ class StockRequestSerializer(serializers.ModelSerializer):
     approved_by = UserSerializer(read_only=True)
     requested_at = serializers.DateTimeField(read_only=True)
     status = serializers.CharField(read_only=True)
-    warehouse_id = serializers.IntegerField(write_only=True)
-    requested_by_id = serializers.IntegerField(write_only=True)
-    approved_by_id = serializers.IntegerField(write_only=True)
+    warehouse_id = serializers.IntegerField(write_only=True, required=True, min_value=1)
+    requested_by_id = serializers.IntegerField(write_only=True, required=True, min_value=1)
+    approved_by_id = serializers.IntegerField(write_only=True, required=True, min_value=1)
     is_complete = serializers.BooleanField()
 
     class Meta:
@@ -49,7 +49,7 @@ class StockRequestItemSerializer(serializers.ModelSerializer):
     stock_request = StockRequestSerializer(read_only=True)
     product = ProductSerializer(read_only=True)
     stock_request_id = serializers.IntegerField(read_only=True)
-    product_id = serializers.IntegerField(write_only=True)
+    product_id = serializers.IntegerField(write_only=True, required=True, min_value=1)
 
     class Meta:
         model = StockRequestItem

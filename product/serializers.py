@@ -5,8 +5,8 @@ from category.serializers import CategorySerializer
 
 
 class ProductSerializer(serializers.ModelSerializer):
-    category_id = serializers.IntegerField(write_only=True)
-    supplier_id = serializers.IntegerField(write_only=True)
+    category_id = serializers.IntegerField(write_only=True, required=True, min_value=1)
+    supplier_id = serializers.IntegerField(write_only=True, required=True, min_value=1)
     supplier = SupplierSerializer(read_only=True)
     category = CategorySerializer(read_only=True)
 
