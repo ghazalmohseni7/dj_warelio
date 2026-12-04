@@ -5,6 +5,7 @@ FROM ${DOCKER_MIRROR}/library/python:3.10
 
 # ARG variables defined before FROM are only available in the global scope, so they must be re-declared after FROM to be accessible within the build stage.
 ARG PIP_MIRROR
+ARG DOCKER_MIRROR
 
 RUN echo "Using mirror / Docker : ${DOCKER_MIRROR} & PIP : ${PIP_MIRROR}"
 

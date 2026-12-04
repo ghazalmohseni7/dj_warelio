@@ -1,4 +1,7 @@
 #!/bin/bash
+
+set -e
+
 echo "Ensuring directories exist..."
 mkdir -p /Warelio/static
 
