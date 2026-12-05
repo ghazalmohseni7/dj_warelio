@@ -1,7 +1,7 @@
 services:
   db:
     image: ${DOCKER_MIRROR}/library/postgres:14
-    container_name: warelio_db
+    container_name: warelio-db
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -17,36 +17,34 @@ services:
     volumes:
       - psql_data:/var/lib/postgresql/data
     networks:
-      - warelionet
-
+      - warelio-network
 
   broker:
     image: ${DOCKER_MIRROR}/library/rabbitmq:3.12-management
-    container_name: warelio_pubsub
+    container_name: warelio-pubsub
     environment:
       RABBITMQ_DEFAULT_USER: warelio
       RABBITMQ_DEFAULT_PASS: warelio
     ports:
-      - "5672:5672"     # AMQP port
-      - "15672:15672"   # Management UI port
+      - "5672:5672"
+      - "15672:15672"
     healthcheck:
       test: [ "CMD", "rabbitmq-diagnostics", "ping" ]
-      interval: 5s # every 5 secodns run the commmand
+      interval: 5s
       timeout: 5s
-      retries: 5 # hwow many consecutive failures before marking the container as unhealthy
+      retries: 5
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     networks:
-      - warelionet
+      - warelio-network
 
-  dj_warelio:
-    #    build: .
+  dj-warelio:
     build:
       context: .
       args:
         DOCKER_MIRROR: ${DOCKER_MIRROR}
         PIP_MIRROR: ${PIP_MIRROR}
-    container_name: dj_warelio
+    container_name: dj-warelio
     ports:
       - "8001:8001"
     depends_on:
@@ -57,22 +55,21 @@ services:
     volumes:
       - ./static:/Warelio/static
     networks:
-      - warelionet
+      - warelio-network
 
-  nginx_default_warelio:
-    #    build: ./nginx
+  nginx-default-warelio:
     build:
       context: ./nginx
       dockerfile: Dockerfile
       args:
         DOCKER_MIRROR: ${DOCKER_MIRROR}
-    container_name: nginx_dj_warelio
+    container_name: nginx-dj-warelio
     ports:
       - "80:80"
     depends_on:
-      - dj_warelio
+      - dj-warelio
     networks:
-      - warelionet
+      - warelio-network
     volumes:
       - ./static:/Warelio/static
 
@@ -81,4 +78,4 @@ volumes:
   rabbitmq_data:
 
 networks:
-  warelionet:
+  warelio-network:
