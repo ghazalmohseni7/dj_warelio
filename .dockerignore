@@ -24,3 +24,6 @@ htmlcov/
 # Celery-related files
 celerybeat-schedule
 celerybeat.pid
+
+# Load test
+performance_testing/
