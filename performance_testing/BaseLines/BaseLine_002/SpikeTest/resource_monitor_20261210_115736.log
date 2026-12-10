@@ -1,0 +1,4026 @@
+
+==================================================
+TIMESTAMP: 2026-12-10 11:57:36
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       566Mi       3.9Gi       3.5Mi       1.5Gi       5.2Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:57:36 up 3 min,  1 user,  load average: 0.18, 0.14, 0.06
+
+----- VMSTAT -----
+ 0  0      0 4050316  79400 1462640    0    0     0     0  149   99  0  0 100  0  0  0
+
+----- DOCKER CONTAINERS -----
+No running containers.
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:57:40
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       591Mi       3.7Gi       3.5Mi       1.6Gi       5.2Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:57:40 up 3 min,  1 user,  load average: 0.32, 0.18, 0.07
+
+----- VMSTAT -----
+ 0  0      0 3852420  79480 1632960    0    0     0     0  152  127  0  0 100  0  0  0
+
+----- DOCKER CONTAINERS -----
+No running containers.
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:57:43
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       605Mi       3.7Gi       3.5Mi       1.6Gi       5.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:57:43 up 3 min,  1 user,  load average: 0.30, 0.17, 0.07
+
+----- VMSTAT -----
+ 0  0      0 3847396  79480 1632960    0    0     0     0  125  112  0  0 100  0  0  0
+
+----- DOCKER CONTAINERS -----
+No running containers.
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:57:46
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       605Mi       3.7Gi       3.5Mi       1.6Gi       5.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:57:46 up 3 min,  1 user,  load average: 0.30, 0.17, 0.07
+
+----- VMSTAT -----
+ 1  0      0 3845356  79552 1628516    0    0     0     0 1930 3006  1  2 98  0  0  0
+
+----- DOCKER CONTAINERS -----
+No running containers.
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:58:55
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       693Mi       3.5Gi        19Mi       1.8Gi       5.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:58:55 up 3 min,  1 user,  load average: 0.35, 0.19, 0.08
+
+----- VMSTAT -----
+ 1  0      0 3593916  85272 1751316    0    0     0     0 10119 19005  7 10 80  2  0  0
+
+----- DOCKER CONTAINERS -----
+NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O         PIDS
+warelio-pubsub   100.77%   107.7MiB / 5.736GiB   1.83%     1.17kB / 126B   42.4MB / 0B       37
+warelio-db       0.02%     26.61MiB / 5.736GiB   0.45%     1.13kB / 126B   57.8MB / 49.2kB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:57:55
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       786Mi       3.3Gi        30Mi       1.9Gi       5.0Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:57:55 up 3 min,  1 user,  load average: 0.65, 0.25, 0.10
+
+----- VMSTAT -----
+ 2  0      0 3404248  94768 1881708    0    0 24160     0 16386 27568 11 13 71  5  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+nginx-dj-warelio   0.00%     12.54MiB / 5.736GiB   0.21%     642B / 126B       17.4MB / 0B       9
+dj-warelio         102.06%   65.84MiB / 5.736GiB   1.12%     29.9kB / 22.1kB   67.7MB / 0B       4
+warelio-pubsub     89.80%    158.4MiB / 5.736GiB   2.70%     1.53kB / 126B     59.7MB / 32.8kB   37
+warelio-db         3.05%     39.56MiB / 5.736GiB   0.67%     22.3kB / 28.1kB   65.6MB / 49.2kB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:58:01
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       921Mi       3.1Gi        45Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:58:01 up 3 min,  1 user,  load average: 0.83, 0.30, 0.11
+
+----- VMSTAT -----
+ 1  0      0 3217980 100540 1956872    0    0 47264   528 5602 7727  5  6 84  6  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     29.14%    67.81MiB / 5.736GiB   1.15%     1.01kB / 1.24kB   88.2MB / 0B       4
+nginx-dj-warelio   0.09%     12.82MiB / 5.736GiB   0.22%     2.32kB / 1.62kB   17.4MB / 0B       9
+dj-warelio         104.63%   161.1MiB / 5.736GiB   2.74%     36.2kB / 26.6kB   68.2MB / 0B       6
+warelio-pubsub     1.21%     176.1MiB / 5.736GiB   3.00%     3.38kB / 1.64kB   66.1MB / 73.7kB   38
+warelio-db         0.04%     44.04MiB / 5.736GiB   0.75%     23.6kB / 29.4kB   65.7MB / 65.5kB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:12
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.0Gi        45Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:12 up 3 min,  1 user,  load average: 0.85, 0.31, 0.12
+
+----- VMSTAT -----
+ 2  0      0 3109152 105376 2011628    0    0   184     0 1179  864 16  2 82  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.89%     69.16MiB / 5.736GiB   1.18%     28.7kB / 27.1kB   88.2MB / 0B       3
+nginx-dj-warelio   0.48%     13.66MiB / 5.736GiB   0.23%     49.3kB / 52.7kB   17.4MB / 0B       9
+dj-warelio         115.47%   168.9MiB / 5.736GiB   2.88%     120kB / 104kB     82.4MB / 0B       6
+warelio-pubsub     0.33%     162.7MiB / 5.736GiB   2.77%     3.42kB / 1.64kB   66.1MB / 73.7kB   38
+warelio-db         11.53%    49.05MiB / 5.736GiB   0.84%     63.7kB / 74.7kB   66.4MB / 90.1kB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:18
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        46Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:18 up 3 min,  1 user,  load average: 0.94, 0.34, 0.13
+
+----- VMSTAT -----
+ 1  0      0 3091088 105384 2011836    0    0     0     0 1361  926 18  2 80  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.08%     69.11MiB / 5.736GiB   1.18%     54.3kB / 51.8kB   88.2MB / 0B       3
+nginx-dj-warelio   0.53%     14.22MiB / 5.736GiB   0.24%     106kB / 115kB     17.4MB / 0B       9
+dj-warelio         9.12%     169.1MiB / 5.736GiB   2.88%     231kB / 203kB     82.4MB / 0B       6
+warelio-pubsub     1.22%     153.9MiB / 5.736GiB   2.62%     3.42kB / 1.64kB   66.1MB / 73.7kB   38
+warelio-db         13.38%    45.89MiB / 5.736GiB   0.78%     133kB / 151kB     66.5MB / 106kB    7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:23
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       992Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:23 up 4 min,  1 user,  load average: 1.03, 0.36, 0.14
+
+----- VMSTAT -----
+ 0  0      0 3110664 105392 2012076    0    0     0    24 2648 3449  2  3 95  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.10%     69.16MiB / 5.736GiB   1.18%     77.7kB / 78.3kB   88.2MB / 0B       1
+nginx-dj-warelio   0.32%     13.5MiB / 5.736GiB    0.23%     164kB / 178kB     17.4MB / 0B       9
+dj-warelio         79.51%    168.9MiB / 5.736GiB   2.88%     335kB / 291kB     82.4MB / 0B       6
+warelio-pubsub     1.58%     153.2MiB / 5.736GiB   2.61%     3.49kB / 1.64kB   66.1MB / 73.7kB   38
+warelio-db         5.50%     45.54MiB / 5.736GiB   0.78%     197kB / 224kB     66.5MB / 172kB    7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:58:23
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       963Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:58:23 up 4 min,  1 user,  load average: 0.87, 0.35, 0.14
+
+----- VMSTAT -----
+ 2  0      0 3113248 105564 2004336    0    0   108  4896 3295 4210 12  4 82  2  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.20%     71.17MiB / 5.736GiB   1.21%     122kB / 175kB     88.2MB / 0B       6
+nginx-dj-warelio   0.34%     13.58MiB / 5.736GiB   0.23%     216kB / 233kB     17.4MB / 4.1kB    9
+dj-warelio         193.00%   170MiB / 5.736GiB     2.89%     405kB / 350kB     82.4MB / 0B       6
+warelio-pubsub     0.84%     152.6MiB / 5.736GiB   2.60%     3.53kB / 1.64kB   66.1MB / 77.8kB   38
+warelio-db         2.36%     50.02MiB / 5.736GiB   0.85%     271kB / 245kB     66.6MB / 741kB    9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:35
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       990Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:35 up 4 min,  1 user,  load average: 1.20, 0.43, 0.16
+
+----- VMSTAT -----
+ 2  0      0 3114012 105636 1999964    0    0     0     0 2144 1693 25  4 70  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     1.41%     72.13MiB / 5.736GiB   1.23%     228kB / 214kB     88.2MB / 0B      6
+nginx-dj-warelio   0.35%     14.4MiB / 5.736GiB    0.25%     383kB / 408kB     17.4MB / 4.1kB   9
+dj-warelio         195.68%   171.1MiB / 5.736GiB   2.91%     656kB / 584kB     82.4MB / 0B      6
+warelio-pubsub     0.23%     152.8MiB / 5.736GiB   2.60%     3.53kB / 1.64kB   66.1MB / 86kB    38
+warelio-db         10.93%    50.51MiB / 5.736GiB   0.86%     398kB / 456kB     66.6MB / 750kB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:58:35
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       989Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:58:35 up 4 min,  1 user,  load average: 1.26, 0.46, 0.17
+
+----- VMSTAT -----
+ 2  0      0 3129832 105708 1995612    0    0     0     0 2303 2104 24  5 71  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     2.94%     71.78MiB / 5.736GiB   1.22%     439kB / 258kB     88.2MB / 0B      1
+nginx-dj-warelio   0.71%     13.99MiB / 5.736GiB   0.24%     631kB / 665kB     17.4MB / 4.1kB   9
+dj-warelio         6.68%     171.2MiB / 5.736GiB   2.91%     1.06MB / 981kB    82.4MB / 0B      6
+warelio-pubsub     0.34%     152.9MiB / 5.736GiB   2.60%     3.67kB / 1.78kB   66.1MB / 86kB    38
+warelio-db         20.13%    47.13MiB / 5.736GiB   0.80%     573kB / 803kB     66.6MB / 774kB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:58:40
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       971Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:58:40 up 4 min,  1 user,  load average: 1.16, 0.45, 0.17
+
+----- VMSTAT -----
+ 2  0      0 3148568 105788 1991204    0    0     0     0 1479 1096 19  2 79  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     3.45%     71.86MiB / 5.736GiB   1.22%     608kB / 338kB     88.2MB / 0B      1
+nginx-dj-warelio   1.09%     14.38MiB / 5.736GiB   0.24%     849kB / 894kB     17.4MB / 4.1kB   9
+dj-warelio         71.99%    172.3MiB / 5.736GiB   2.93%     1.36MB / 1.27MB   82.4MB / 0B      6
+warelio-pubsub     0.24%     152.7MiB / 5.736GiB   2.60%     3.71kB / 1.82kB   66.1MB / 86kB    38
+warelio-db         7.53%     50.13MiB / 5.736GiB   0.85%     685kB / 1.03MB    66.6MB / 1.1MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:58:46
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       967Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:58:46 up 4 min,  1 user,  load average: 1.07, 0.44, 0.17
+
+----- VMSTAT -----
+ 0  0      0 3154512 105868 1986876    0    0     0    32 1848 1832  5  3 91  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     5.10%     71.32MiB / 5.736GiB   1.21%     848kB / 468kB     88.2MB / 0B      1
+nginx-dj-warelio   0.72%     14.6MiB / 5.736GiB    0.25%     1.16MB / 1.22MB   17.4MB / 4.1kB   9
+dj-warelio         38.59%    172.8MiB / 5.736GiB   2.94%     1.86MB / 1.72MB   82.4MB / 0B      6
+warelio-pubsub     0.27%     152.4MiB / 5.736GiB   2.59%     3.71kB / 1.82kB   66.1MB / 86kB    38
+warelio-db         18.30%    48.45MiB / 5.736GiB   0.82%     884kB / 1.44MB    66.6MB / 1.8MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:58:52
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       971Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:58:52 up 4 min,  1 user,  load average: 1.14, 0.47, 0.18
+
+----- VMSTAT -----
+ 0  0      0 3153780 105968 1983008    0    0     0    32 1945 1887 11  4 85  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.89%     71.64MiB / 5.736GiB   1.22%     1.02MB / 592kB    88.2MB / 0B       1
+nginx-dj-warelio   0.69%     13.95MiB / 5.736GiB   0.24%     1.43MB / 1.5MB    17.4MB / 4.1kB    9
+dj-warelio         138.54%   174.9MiB / 5.736GiB   2.98%     2.37MB / 2.15MB   82.4MB / 0B       6
+warelio-pubsub     0.19%     152.6MiB / 5.736GiB   2.60%     3.78kB / 1.82kB   66.1MB / 86kB     38
+warelio-db         5.44%     46.8MiB / 5.736GiB    0.80%     1.06MB / 1.73MB   66.6MB / 1.89MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:58:57
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       974Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:58:57 up 4 min,  1 user,  load average: 1.05, 0.46, 0.18
+
+----- VMSTAT -----
+ 1  0      0 3152264 106048 1978636    0    0     0    16 1835 1680  7  3 90  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.59%     71.93MiB / 5.736GiB   1.22%     1.29MB / 725kB    88.2MB / 0B       1
+nginx-dj-warelio   0.87%     14.75MiB / 5.736GiB   0.25%     1.78MB / 1.86MB   17.4MB / 4.1kB    9
+dj-warelio         72.23%    176MiB / 5.736GiB     3.00%     2.76MB / 2.59MB   82.4MB / 0B       6
+warelio-pubsub     1.49%     153.5MiB / 5.736GiB   2.61%     3.78kB / 1.82kB   66.1MB / 86kB     38
+warelio-db         18.36%    48.92MiB / 5.736GiB   0.83%     1.27MB / 2.12MB   66.6MB / 2.09MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:03
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       968Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:03 up 4 min,  1 user,  load average: 1.04, 0.48, 0.19
+
+----- VMSTAT -----
+ 2  0      0 3158920 106120 1974228    0    0     0    16 1868 1822  8  4 88  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.80%     71.7MiB / 5.736GiB    1.22%     1.42MB / 853kB    88.2MB / 0B       1
+nginx-dj-warelio   0.97%     14.28MiB / 5.736GiB   0.24%     1.99MB / 2.08MB   17.4MB / 4.1kB    9
+dj-warelio         100.43%   176.2MiB / 5.736GiB   3.00%     3.13MB / 2.88MB   82.4MB / 0B       6
+warelio-pubsub     0.22%     152.6MiB / 5.736GiB   2.60%     3.92kB / 1.97kB   66.1MB / 86kB     38
+warelio-db         13.88%    48.88MiB / 5.736GiB   0.83%     1.38MB / 2.34MB   66.6MB / 2.15MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:09
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       990Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:09 up 4 min,  1 user,  load average: 1.20, 0.52, 0.20
+
+----- VMSTAT -----
+ 1  0      0 3160512 106280 1965348    0    0     0  4040 3237 4101  7  4 88  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     4.53%     72.43MiB / 5.736GiB   1.23%     1.82MB / 949kB    88.2MB / 0B      1
+nginx-dj-warelio   1.05%     14.25MiB / 5.736GiB   0.24%     2.52MB / 2.62MB   17.4MB / 4.1kB   9
+dj-warelio         85.52%    178.5MiB / 5.736GiB   3.04%     3.94MB / 3.68MB   82.4MB / 0B      6
+warelio-pubsub     0.27%     152.5MiB / 5.736GiB   2.60%     3.96kB / 2.01kB   66.1MB / 86kB    38
+warelio-db         12.56%    50.59MiB / 5.736GiB   0.86%     1.76MB / 3.15MB   66.6MB / 2.3MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:15
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       983Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:15 up 5 min,  1 user,  load average: 1.26, 0.54, 0.21
+
+----- VMSTAT -----
+ 1  0      0 3159948 106352 1960908    0    0     0   304 3833 4932 11  6 84  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.11%     72.57MiB / 5.736GiB   1.24%     2.22MB / 1.09MB   88.2MB / 0B       1
+nginx-dj-warelio   1.09%     14.04MiB / 5.736GiB   0.24%     2.95MB / 3.06MB   17.4MB / 4.1kB    9
+dj-warelio         126.46%   180.6MiB / 5.736GiB   3.07%     4.72MB / 4.44MB   82.4MB / 0B       6
+warelio-pubsub     0.24%     152.6MiB / 5.736GiB   2.60%     3.96kB / 2.01kB   66.1MB / 86kB     38
+warelio-db         18.76%    49.81MiB / 5.736GiB   0.85%     2.11MB / 3.78MB   66.6MB / 2.39MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:20
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       987Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:20 up 5 min,  1 user,  load average: 1.24, 0.55, 0.22
+
+----- VMSTAT -----
+ 0  0      0 3164504 106456 1956572    0    0     0  7436 1873 1667 14  4 81  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.57%     72.28MiB / 5.736GiB   1.23%     2.57MB / 1.22MB   88.2MB / 0B       1
+nginx-dj-warelio   0.95%     14.27MiB / 5.736GiB   0.24%     3.37MB / 3.49MB   17.4MB / 4.1kB    9
+dj-warelio         69.39%    180.9MiB / 5.736GiB   3.08%     5.45MB / 5.11MB   82.4MB / 0B       6
+warelio-pubsub     0.25%     152.8MiB / 5.736GiB   2.60%     3.96kB / 2.01kB   66.1MB / 86kB     38
+warelio-db         21.13%    49.31MiB / 5.736GiB   0.84%     2.44MB / 4.38MB   66.6MB / 2.75MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:26
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       997Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:26 up 5 min,  1 user,  load average: 1.22, 0.56, 0.22
+
+----- VMSTAT -----
+ 1  0      0 3160304 106560 1952164    0    0     0    16 3078 3813 15  4 81  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.46%     72.24MiB / 5.736GiB   1.23%     3.02MB / 1.35MB   88.2MB / 0B       1
+nginx-dj-warelio   0.80%     14.5MiB / 5.736GiB    0.25%     3.9MB / 4.03MB    17.4MB / 4.1kB    9
+dj-warelio         138.10%   182.3MiB / 5.736GiB   3.10%     6.45MB / 6.08MB   82.4MB / 0B       6
+warelio-pubsub     0.18%     152.4MiB / 5.736GiB   2.59%     3.96kB / 2.01kB   66.1MB / 94.2kB   38
+warelio-db         20.14%    48.87MiB / 5.736GiB   0.83%     2.93MB / 5.36MB   66.6MB / 2.88MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:32
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       978Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:32 up 5 min,  1 user,  load average: 1.20, 0.57, 0.23
+
+----- VMSTAT -----
+ 2  0      0 3177484 106648 1947784    0    0     0    40 2416 2353 11  6 83  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.07%     72.16MiB / 5.736GiB   1.23%     3.26MB / 1.47MB   88.2MB / 0B       1
+nginx-dj-warelio   0.76%     14.77MiB / 5.736GiB   0.25%     4.21MB / 4.35MB   17.4MB / 4.1kB    9
+dj-warelio         68.33%    181.9MiB / 5.736GiB   3.10%     7.05MB / 6.65MB   82.4MB / 0B       6
+warelio-pubsub     0.22%     152.6MiB / 5.736GiB   2.60%     4.1kB / 2.15kB    66.1MB / 94.2kB   38
+warelio-db         17.98%    47.5MiB / 5.736GiB    0.81%     3.18MB / 5.74MB   66.6MB / 3.01MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:37
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       975Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:37 up 5 min,  1 user,  load average: 1.43, 0.62, 0.25
+
+----- VMSTAT -----
+ 0  0      0 3188220 106720 1943364    0    0     0    40 2947 3209 20  5 75  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.55%     71.87MiB / 5.736GiB   1.22%     3.79MB / 1.6MB    88.2MB / 0B       1
+nginx-dj-warelio   0.57%     14.46MiB / 5.736GiB   0.25%     4.82MB / 4.97MB   17.4MB / 4.1kB    9
+dj-warelio         157.64%   182.3MiB / 5.736GiB   3.10%     8.22MB / 7.68MB   82.4MB / 0B       6
+warelio-pubsub     1.16%     152.6MiB / 5.736GiB   2.60%     4.19kB / 2.23kB   66.1MB / 94.2kB   38
+warelio-db         15.25%    48.96MiB / 5.736GiB   0.83%     3.74MB / 6.85MB   66.6MB / 3.13MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:43
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       985Mi       3.0Gi        46Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:43 up 5 min,  1 user,  load average: 1.52, 0.67, 0.27
+
+----- VMSTAT -----
+ 0  0      0 3182576 106808 1938988    0    0     0    16 2899 3364 14  5 81  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.60%     72.33MiB / 5.736GiB   1.23%     4.19MB / 1.73MB   88.2MB / 0B       1
+nginx-dj-warelio   0.90%     14.77MiB / 5.736GiB   0.25%     5.29MB / 5.46MB   17.4MB / 4.1kB    9
+dj-warelio         37.02%    182.9MiB / 5.736GiB   3.11%     9MB / 8.5MB       82.4MB / 0B       6
+warelio-pubsub     0.69%     152.9MiB / 5.736GiB   2.60%     4.19kB / 2.23kB   66.1MB / 94.2kB   38
+warelio-db         17.03%    49.05MiB / 5.736GiB   0.84%     4.14MB / 7.64MB   66.6MB / 3.24MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:49
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       981Mi       3.0Gi        46Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:49 up 5 min,  1 user,  load average: 2.12, 0.81, 0.32
+
+----- VMSTAT -----
+ 0  0      0 3179640 106968 1930204    0    0     0  4188 3028 3319 11  5 82  2  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.33%     72.18MiB / 5.736GiB   1.23%     4.71MB / 1.84MB   88.2MB / 0B       1
+nginx-dj-warelio   1.13%     14.24MiB / 5.736GiB   0.24%     5.89MB / 6.07MB   17.4MB / 4.1kB    9
+dj-warelio         122.35%   182.6MiB / 5.736GiB   3.11%     10.1MB / 9.53MB   82.4MB / 0B       6
+warelio-pubsub     0.21%     153.1MiB / 5.736GiB   2.61%     4.19kB / 2.23kB   66.1MB / 94.2kB   38
+warelio-db         25.80%    51MiB / 5.736GiB      0.87%     4.57MB / 8.46MB   66.6MB / 3.48MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 11:59:54
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       988Mi       3.0Gi        46Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 11:59:54 up 5 min,  1 user,  load average: 2.11, 0.83, 0.32
+
+----- VMSTAT -----
+ 2  0      0 3188348 107048 1925808    0    0     0   156 2806 3177 21  6 73  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.88%     72.7MiB / 5.736GiB    1.24%     5.13MB / 1.98MB   88.2MB / 0B       1
+nginx-dj-warelio   0.72%     14.26MiB / 5.736GiB   0.24%     6.38MB / 6.57MB   17.4MB / 4.1kB    9
+dj-warelio         32.43%    184.2MiB / 5.736GiB   3.14%     11.1MB / 10.4MB   82.4MB / 0B       6
+warelio-pubsub     0.24%     152.8MiB / 5.736GiB   2.60%     4.26kB / 2.23kB   66.1MB / 106kB    38
+warelio-db         33.69%    50.43MiB / 5.736GiB   0.86%     5.12MB / 9.53MB   66.6MB / 3.63MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:00
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       996Mi       3.0Gi        46Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:00 up 5 min,  1 user,  load average: 2.10, 0.85, 0.33
+
+----- VMSTAT -----
+ 1  0      0 3181564 107120 1921400    0    0     0   156 4064 5466 11  6 83  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.10%     73.01MiB / 5.736GiB   1.24%     5.59MB / 2.14MB   88.2MB / 0B       1
+nginx-dj-warelio   0.97%     14.41MiB / 5.736GiB   0.25%     6.92MB / 7.13MB   17.4MB / 4.1kB    9
+dj-warelio         155.15%   184.2MiB / 5.736GiB   3.14%     12.1MB / 11.4MB   82.4MB / 0B       6
+warelio-pubsub     0.21%     153.5MiB / 5.736GiB   2.61%     4.4kB / 2.37kB    66.1MB / 106kB    38
+warelio-db         17.33%    47.48MiB / 5.736GiB   0.81%     5.61MB / 10.5MB   66.6MB / 3.77MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:06
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.0Gi        46Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:06 up 5 min,  1 user,  load average: 2.09, 0.87, 0.34
+
+----- VMSTAT -----
+ 0  0      0 3188096 107200 1917000    0    0     0     8 3429 4247 11  4 85  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.97%     72.48MiB / 5.736GiB   1.23%     6.08MB / 2.29MB   88.2MB / 0B       1
+nginx-dj-warelio   0.97%     14.65MiB / 5.736GiB   0.25%     7.49MB / 7.7MB    17.4MB / 4.1kB    9
+dj-warelio         115.25%   184.2MiB / 5.736GiB   3.14%     13.2MB / 12.4MB   82.4MB / 0B       6
+warelio-pubsub     0.17%     153MiB / 5.736GiB     2.61%     4.44kB / 2.41kB   66.1MB / 106kB    38
+warelio-db         25.77%    48.74MiB / 5.736GiB   0.83%     6.01MB / 11.2MB   66.6MB / 3.84MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:11
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.0Gi        46Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:11 up 5 min,  1 user,  load average: 2.16, 0.90, 0.36
+
+----- VMSTAT -----
+ 1  0      0 3181844 108852 1918260    0    0     0    32 2942 3318 19  5 76  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.06%     72.73MiB / 5.736GiB   1.24%     6.34MB / 2.43MB   88.2MB / 0B       1
+nginx-dj-warelio   0.93%     14.44MiB / 5.736GiB   0.25%     7.82MB / 8.05MB   17.4MB / 4.1kB    9
+dj-warelio         19.32%    184.1MiB / 5.736GiB   3.13%     13.7MB / 12.9MB   82.4MB / 0B       6
+warelio-pubsub     0.19%     153MiB / 5.736GiB     2.60%     4.44kB / 2.41kB   66.1MB / 106kB    38
+warelio-db         12.62%    47.51MiB / 5.736GiB   0.81%     6.33MB / 11.9MB   66.6MB / 3.96MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:17
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       985Mi       3.1Gi        46Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:17 up 6 min,  1 user,  load average: 1.99, 0.89, 0.36
+
+----- VMSTAT -----
+ 0  0      0 3203532 108928 1913864    0    0     0    48 2723 3265  6  5 89  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.71%     72.66MiB / 5.736GiB   1.24%     6.66MB / 2.59MB   88.2MB / 0B       1
+nginx-dj-warelio   0.93%     14.75MiB / 5.736GiB   0.25%     8.23MB / 8.46MB   17.4MB / 4.1kB    9
+dj-warelio         124.77%   184.2MiB / 5.736GiB   3.14%     14.5MB / 13.6MB   82.4MB / 0B       6
+warelio-pubsub     1.16%     153.8MiB / 5.736GiB   2.62%     4.44kB / 2.41kB   66.1MB / 106kB    38
+warelio-db         14.08%    48.56MiB / 5.736GiB   0.83%     6.59MB / 12.4MB   66.6MB / 4.13MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:23
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       988Mi       3.1Gi        46Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:23 up 6 min,  1 user,  load average: 1.92, 0.91, 0.37
+
+----- VMSTAT -----
+ 0  0      0 3208096 109008 1909484    0    0     0     8 2909 3424 12  5 82  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.62%     72.39MiB / 5.736GiB   1.23%     6.98MB / 2.7MB    88.2MB / 0B       1
+nginx-dj-warelio   0.96%     14.29MiB / 5.736GiB   0.24%     8.62MB / 8.87MB   17.4MB / 4.1kB    9
+dj-warelio         77.58%    184.5MiB / 5.736GiB   3.14%     15.2MB / 14.2MB   82.4MB / 0B       6
+warelio-pubsub     0.87%     153.3MiB / 5.736GiB   2.61%     4.44kB / 2.41kB   66.1MB / 106kB    38
+warelio-db         15.84%    48.85MiB / 5.736GiB   0.83%     6.99MB / 13.1MB   66.6MB / 4.21MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:28
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       995Mi       3.1Gi        46Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:28 up 6 min,  1 user,  load average: 1.92, 0.93, 0.38
+
+----- VMSTAT -----
+ 0  0      0 3198516 109160 1896160    0    0     0  4056 3578 4084 16  9 74  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.87%     72.91MiB / 5.736GiB   1.24%     7.24MB / 2.85MB   88.2MB / 0B       1
+nginx-dj-warelio   0.74%     14.7MiB / 5.736GiB    0.25%     8.95MB / 9.2MB    17.4MB / 4.1kB    9
+dj-warelio         148.47%   184.5MiB / 5.736GiB   3.14%     15.9MB / 14.9MB   82.4MB / 0B       6
+warelio-pubsub     0.17%     152.9MiB / 5.736GiB   2.60%     4.44kB / 2.41kB   66.1MB / 106kB    38
+warelio-db         8.26%     49.49MiB / 5.736GiB   0.84%     7.29MB / 13.7MB   66.6MB / 4.34MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:34
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       997Mi       3.1Gi        46Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:34 up 6 min,  1 user,  load average: 1.93, 0.95, 0.39
+
+----- VMSTAT -----
+ 0  0      0 3198460 109232 1891712    0    0     0  4132 3005 3114  8  8 83  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.13%     73.13MiB / 5.736GiB   1.25%     7.78MB / 3MB      88.2MB / 0B       1
+nginx-dj-warelio   0.96%     14.29MiB / 5.736GiB   0.24%     9.57MB / 9.84MB   17.4MB / 4.1kB    9
+dj-warelio         119.23%   184.1MiB / 5.736GiB   3.14%     16.9MB / 15.9MB   82.4MB / 0B       6
+warelio-pubsub     0.17%     152.5MiB / 5.736GiB   2.60%     4.58kB / 2.49kB   66.1MB / 106kB    38
+warelio-db         13.97%    50.63MiB / 5.736GiB   0.86%     7.83MB / 14.7MB   66.6MB / 4.49MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:40
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:40 up 6 min,  1 user,  load average: 1.78, 0.93, 0.38
+
+----- VMSTAT -----
+ 0  0      0 3217764 109312 1887328    0    0     0    40 3394 4089 18  7 75  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.00%     73.15MiB / 5.736GiB   1.25%     8.29MB / 3.14MB   88.2MB / 0B       1
+nginx-dj-warelio   0.82%     14.71MiB / 5.736GiB   0.25%     10.2MB / 10.4MB   17.4MB / 4.1kB    9
+dj-warelio         58.23%    184.3MiB / 5.736GiB   3.14%     17.9MB / 16.9MB   82.4MB / 0B       6
+warelio-pubsub     0.24%     152.5MiB / 5.736GiB   2.60%     4.62kB / 2.53kB   66.1MB / 106kB    38
+warelio-db         26.88%    52.09MiB / 5.736GiB   0.89%     8.2MB / 15.5MB    66.6MB / 4.63MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:46
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.9Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:46 up 6 min,  1 user,  load average: 1.63, 0.91, 0.38
+
+----- VMSTAT -----
+ 1  0      0 3214336 109392 1882920    0    0     0    24 2326 2055 22  4 74  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.09%     73.21MiB / 5.736GiB   1.25%     8.56MB / 3.29MB   88.2MB / 0B       1
+nginx-dj-warelio   0.93%     15.03MiB / 5.736GiB   0.26%     10.5MB / 10.8MB   17.4MB / 4.1kB    9
+dj-warelio         89.11%    184.5MiB / 5.736GiB   3.14%     18.5MB / 17.5MB   82.4MB / 0B       6
+warelio-pubsub     0.23%     152.8MiB / 5.736GiB   2.60%     4.62kB / 2.53kB   66.1MB / 106kB    38
+warelio-db         17.39%    47.29MiB / 5.736GiB   0.81%     8.52MB / 16MB     66.6MB / 4.78MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:51
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.0Gi        52Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:51 up 6 min,  1 user,  load average: 1.58, 0.91, 0.39
+
+----- VMSTAT -----
+ 0  0      0 3226824 109468 1878536    0    0     0     0 4247 13711 14  6 80  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     4.74%     73.32MiB / 5.736GiB   1.25%     9.02MB / 3.44MB   88.2MB / 0B      1
+nginx-dj-warelio   1.14%     14.33MiB / 5.736GiB   0.24%     11MB / 11.3MB     17.4MB / 4.1kB   9
+dj-warelio         54.24%    184.2MiB / 5.736GiB   3.14%     19.5MB / 18.4MB   82.4MB / 0B      6
+warelio-pubsub     0.24%     152.7MiB / 5.736GiB   2.60%     4.62kB / 2.53kB   66.1MB / 106kB   38
+warelio-db         14.22%    48.26MiB / 5.736GiB   0.82%     9MB / 17MB        66.6MB / 5.1MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:00:57
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.0Gi        52Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:00:57 up 6 min,  1 user,  load average: 1.62, 0.93, 0.39
+
+----- VMSTAT -----
+ 2  0      0 3220300 109540 1874108    0    0     0    24 4448 27678 19  6 74  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.51%     73.76MiB / 5.736GiB   1.26%     9.29MB / 3.59MB   88.2MB / 0B       1
+nginx-dj-warelio   0.87%     14.7MiB / 5.736GiB    0.25%     11.4MB / 11.7MB   17.4MB / 4.1kB    9
+dj-warelio         88.66%    184.5MiB / 5.736GiB   3.14%     20.1MB / 18.9MB   82.4MB / 0B       6
+warelio-pubsub     0.97%     152.9MiB / 5.736GiB   2.60%     4.62kB / 2.53kB   66.1MB / 106kB    38
+warelio-db         25.43%    49.35MiB / 5.736GiB   0.84%     9.27MB / 17.5MB   66.6MB / 5.27MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:03
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.0Gi        52Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:03 up 6 min,  1 user,  load average: 1.65, 0.95, 0.40
+
+----- VMSTAT -----
+ 2  0      0 3223300 109620 1869680    0    0     0     0 5322 35249 24  9 66  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.35%     73.07MiB / 5.736GiB   1.24%     9.94MB / 3.72MB   88.2MB / 0B       1
+nginx-dj-warelio   1.02%     14.62MiB / 5.736GiB   0.25%     12.1MB / 12.4MB   17.4MB / 4.1kB    9
+dj-warelio         114.37%   184.2MiB / 5.736GiB   3.14%     21.4MB / 20.1MB   82.4MB / 0B       6
+warelio-pubsub     0.89%     152.7MiB / 5.736GiB   2.60%     4.76kB / 2.67kB   66.1MB / 106kB    38
+warelio-db         13.83%    50.38MiB / 5.736GiB   0.86%     9.73MB / 18.5MB   66.6MB / 5.37MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:08
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.0Gi        51Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:08 up 6 min,  1 user,  load average: 1.85, 1.02, 0.43
+
+----- VMSTAT -----
+ 2  0      0 3219512 109700 1865368    0    0     0     0 4433 66018 34 11 56  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     5.02%     82.33MiB / 5.736GiB   1.40%     10.1MB / 3.93MB   88.2MB / 0B       11
+nginx-dj-warelio   0.58%     16.79MiB / 5.736GiB   0.29%     12.4MB / 12.7MB   17.4MB / 4.1kB    9
+dj-warelio         195.92%   184.7MiB / 5.736GiB   3.14%     21.7MB / 20.3MB   82.4MB / 0B       6
+warelio-pubsub     0.21%     152.9MiB / 5.736GiB   2.60%     4.8kB / 2.71kB    66.1MB / 106kB    38
+warelio-db         3.21%     50.39MiB / 5.736GiB   0.86%     9.89MB / 18.9MB   66.6MB / 5.42MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:14
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.0Gi        49Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:14 up 7 min,  1 user,  load average: 1.86, 1.04, 0.44
+
+----- VMSTAT -----
+ 2  0      0 3197948 109844 1856816    0    0     0  4020 4514 83208 33 11 55  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.01%     88.36MiB / 5.736GiB   1.50%     10.2MB / 4.1MB    88.2MB / 0B       11
+nginx-dj-warelio   0.56%     19.12MiB / 5.736GiB   0.33%     12.5MB / 12.9MB   17.4MB / 4.1kB    9
+dj-warelio         180.40%   185.2MiB / 5.736GiB   3.15%     21.8MB / 20.5MB   82.4MB / 0B       6
+warelio-pubsub     0.22%     153.5MiB / 5.736GiB   2.61%     4.8kB / 2.71kB    66.1MB / 106kB    38
+warelio-db         3.08%     51.06MiB / 5.736GiB   0.87%     9.92MB / 18.9MB   66.6MB / 5.42MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:20
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.0Gi        48Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:20 up 7 min,  1 user,  load average: 2.03, 1.08, 0.46
+
+----- VMSTAT -----
+ 2  0      0 3225700 109916 1852592    0    0     0     0 4315 94467 34 10 56  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.01%     88.28MiB / 5.736GiB   1.50%     10.2MB / 4.21MB   88.2MB / 0B       1
+nginx-dj-warelio   0.18%     18.75MiB / 5.736GiB   0.32%     12.6MB / 12.9MB   17.4MB / 4.1kB    9
+dj-warelio         197.54%   185MiB / 5.736GiB     3.15%     21.9MB / 20.5MB   82.4MB / 0B       6
+warelio-pubsub     0.18%     153MiB / 5.736GiB     2.61%     4.8kB / 2.71kB    66.1MB / 106kB    38
+warelio-db         3.13%     50.2MiB / 5.736GiB    0.85%     9.99MB / 19MB     66.6MB / 5.47MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:25
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:25 up 7 min,  1 user,  load average: 2.03, 1.10, 0.47
+
+----- VMSTAT -----
+ 2  0      0 3236196 109988 1848164    0    0     0     0 5695 100350 34 12 54  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.80%     88.73MiB / 5.736GiB   1.51%     10.4MB / 4.31MB   88.2MB / 0B       1
+nginx-dj-warelio   0.26%     18.67MiB / 5.736GiB   0.32%     12.8MB / 13.2MB   17.4MB / 4.1kB    9
+dj-warelio         196.31%   185.2MiB / 5.736GiB   3.15%     22.4MB / 21MB     82.4MB / 0B       6
+warelio-pubsub     0.18%     152.6MiB / 5.736GiB   2.60%     4.8kB / 2.71kB    66.1MB / 106kB    38
+warelio-db         13.73%    50.55MiB / 5.736GiB   0.86%     10.3MB / 19.5MB   66.6MB / 5.48MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:31
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.0Gi        47Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:31 up 7 min,  1 user,  load average: 2.03, 1.12, 0.48
+
+----- VMSTAT -----
+ 2  0      0 3216388 110060 1843720    0    0     0     0 5148 101013 36 11 54  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.21%     88.36MiB / 5.736GiB   1.50%     10.4MB / 4.41MB   88.2MB / 0B       1
+nginx-dj-warelio   0.17%     19.14MiB / 5.736GiB   0.33%     12.9MB / 13.2MB   17.4MB / 4.1kB    9
+dj-warelio         193.42%   185.2MiB / 5.736GiB   3.15%     22.5MB / 21.1MB   82.4MB / 0B       6
+warelio-pubsub     0.19%     153.1MiB / 5.736GiB   2.61%     4.94kB / 2.85kB   66.1MB / 106kB    38
+warelio-db         9.44%     50.67MiB / 5.736GiB   0.86%     10.3MB / 19.6MB   66.6MB / 5.48MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:37
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:37 up 7 min,  1 user,  load average: 2.02, 1.13, 0.48
+
+----- VMSTAT -----
+ 2  0      0 3238764 110132 1839288    0    0     0     4 4715 100352 36 10 54  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     0.89%     88.48MiB / 5.736GiB   1.51%     10.5MB / 4.49MB   88.2MB / 0B       1
+nginx-dj-warelio   0.19%     19.37MiB / 5.736GiB   0.33%     12.9MB / 13.3MB   17.4MB / 4.1kB    9
+dj-warelio         192.49%   185.2MiB / 5.736GiB   3.15%     22.6MB / 21.2MB   82.4MB / 0B       6
+warelio-pubsub     0.18%     152.9MiB / 5.736GiB   2.60%     4.99kB / 2.89kB   66.1MB / 106kB    38
+warelio-db         9.16%     50.35MiB / 5.736GiB   0.86%     10.4MB / 19.6MB   66.6MB / 5.51MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:42
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:42 up 7 min,  1 user,  load average: 2.18, 1.18, 0.50
+
+----- VMSTAT -----
+ 2  0      0 3239584 110204 1834860    0    0     0     0 6133 99402 36 13 51  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     0.89%     88.29MiB / 5.736GiB   1.50%     10.5MB / 4.6MB    88.2MB / 0B       1
+nginx-dj-warelio   0.20%     18.61MiB / 5.736GiB   0.32%     13MB / 13.3MB     17.4MB / 4.1kB    9
+dj-warelio         193.49%   185.3MiB / 5.736GiB   3.15%     22.7MB / 21.2MB   82.4MB / 0B       6
+warelio-pubsub     0.72%     153.2MiB / 5.736GiB   2.61%     4.99kB / 2.89kB   66.1MB / 106kB    38
+warelio-db         2.29%     50.1MiB / 5.736GiB    0.85%     10.4MB / 19.7MB   66.6MB / 5.51MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:48
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:48 up 7 min,  1 user,  load average: 2.52, 1.29, 0.55
+
+----- VMSTAT -----
+ 2  0      0 3242688 110276 1830412    0    0     0    88 6017 113996 37 11 52  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.28%     88.81MiB / 5.736GiB   1.51%     10.5MB / 4.7MB    88.2MB / 0B       1
+nginx-dj-warelio   0.29%     18.88MiB / 5.736GiB   0.32%     13MB / 13.4MB     17.4MB / 4.1kB    9
+dj-warelio         193.90%   185.5MiB / 5.736GiB   3.16%     22.7MB / 21.3MB   82.4MB / 0B       6
+warelio-pubsub     0.63%     153.3MiB / 5.736GiB   2.61%     4.99kB / 2.89kB   66.1MB / 106kB    38
+warelio-db         3.32%     50.04MiB / 5.736GiB   0.85%     10.4MB / 19.7MB   66.6MB / 5.61MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:54
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:54 up 7 min,  1 user,  load average: 2.48, 1.30, 0.55
+
+----- VMSTAT -----
+ 2  0      0 3238948 110420 1821540    0    0     0  7672 6183 97776 37 13 49  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.31%     89.43MiB / 5.736GiB   1.52%     10.6MB / 4.8MB    88.2MB / 0B       1
+nginx-dj-warelio   0.21%     18.91MiB / 5.736GiB   0.32%     13MB / 13.4MB     17.4MB / 4.1kB    9
+dj-warelio         194.17%   185.4MiB / 5.736GiB   3.16%     22.8MB / 21.3MB   82.4MB / 0B       6
+warelio-pubsub     0.20%     153.2MiB / 5.736GiB   2.61%     4.99kB / 2.89kB   66.1MB / 106kB    38
+warelio-db         2.68%     50.62MiB / 5.736GiB   0.86%     10.5MB / 19.8MB   66.6MB / 5.62MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:01:59
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:01:59 up 7 min,  1 user,  load average: 2.44, 1.31, 0.56
+
+----- VMSTAT -----
+ 2  0      0 3228456 110492 1817100    0    0     0  3908 6179 102487 36 13 50  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     0.98%     89.15MiB / 5.736GiB   1.52%     10.6MB / 4.9MB    88.2MB / 0B       1
+nginx-dj-warelio   0.14%     19.14MiB / 5.736GiB   0.33%     13.1MB / 13.5MB   17.4MB / 4.1kB    9
+dj-warelio         195.47%   185.4MiB / 5.736GiB   3.16%     22.8MB / 21.4MB   82.4MB / 0B       6
+warelio-pubsub     0.17%     153.8MiB / 5.736GiB   2.62%     4.99kB / 2.89kB   66.1MB / 106kB    38
+warelio-db         3.16%     50.48MiB / 5.736GiB   0.86%     10.5MB / 19.8MB   66.6MB / 5.62MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:02:05
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:02:05 up 7 min,  1 user,  load average: 2.41, 1.32, 0.57
+
+----- VMSTAT -----
+ 2  0      0 3225436 110564 1812652    0    0     0     0 5804 104028 36 12 52  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.47%     89.46MiB / 5.736GiB   1.52%     10.6MB / 5MB      88.2MB / 0B       1
+nginx-dj-warelio   0.19%     19.14MiB / 5.736GiB   0.33%     13.1MB / 13.5MB   17.4MB / 4.1kB    9
+dj-warelio         194.15%   185.4MiB / 5.736GiB   3.16%     22.9MB / 21.5MB   82.4MB / 0B       6
+warelio-pubsub     0.17%     153.5MiB / 5.736GiB   2.61%     5.2kB / 2.97kB    66.1MB / 106kB    38
+warelio-db         3.35%     50.2MiB / 5.736GiB    0.85%     10.5MB / 19.8MB   66.6MB / 5.63MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:02:11
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:02:11 up 7 min,  1 user,  load average: 2.37, 1.33, 0.58
+
+----- VMSTAT -----
+ 2  0      0 3221676 110636 1808268    0    0     0     0 5650 99872 36 12 53  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     0.79%     89.26MiB / 5.736GiB   1.52%     10.7MB / 5.07MB   88.2MB / 0B       1
+nginx-dj-warelio   0.20%     18.84MiB / 5.736GiB   0.32%     13.2MB / 13.5MB   17.4MB / 4.1kB    9
+dj-warelio         193.85%   185.2MiB / 5.736GiB   3.15%     23MB / 21.5MB     82.4MB / 0B       6
+warelio-pubsub     0.19%     153.5MiB / 5.736GiB   2.61%     5.28kB / 3.05kB   66.1MB / 106kB    38
+warelio-db         2.98%     50.5MiB / 5.736GiB    0.86%     10.5MB / 19.9MB   66.6MB / 5.63MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:02:17
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:02:17 up 8 min,  1 user,  load average: 2.34, 1.35, 0.59
+
+----- VMSTAT -----
+ 2  0      0 3263508 110708 1803856    0    0     0     0 5818 103997 35 12 53  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.10%     89.72MiB / 5.736GiB   1.53%     10.7MB / 5.21MB   88.2MB / 0B       1
+nginx-dj-warelio   0.25%     18.97MiB / 5.736GiB   0.32%     13.3MB / 13.7MB   17.4MB / 4.1kB    9
+dj-warelio         192.74%   185.2MiB / 5.736GiB   3.15%     23.1MB / 21.6MB   82.4MB / 0B       6
+warelio-pubsub     0.15%     153.5MiB / 5.736GiB   2.61%     5.28kB / 3.05kB   66.1MB / 106kB    38
+warelio-db         3.20%     50.5MiB / 5.736GiB    0.86%     10.6MB / 20MB     66.6MB / 5.63MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:02:22
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:02:22 up 8 min,  1 user,  load average: 2.24, 1.34, 0.59
+
+----- VMSTAT -----
+ 2  0      0 3250388 110780 1799380    0    0     0     8 5694 98383 35 12 52  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.22%     89.75MiB / 5.736GiB   1.53%     10.7MB / 5.36MB   88.2MB / 0B       1
+nginx-dj-warelio   0.22%     18.25MiB / 5.736GiB   0.31%     13.3MB / 13.7MB   17.4MB / 4.1kB    9
+dj-warelio         192.61%   185.7MiB / 5.736GiB   3.16%     23.2MB / 21.6MB   82.4MB / 0B       6
+warelio-pubsub     0.70%     153.7MiB / 5.736GiB   2.62%     5.28kB / 3.05kB   66.1MB / 106kB    38
+warelio-db         8.92%     50.54MiB / 5.736GiB   0.86%     10.6MB / 20MB     66.6MB / 5.64MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:02:28
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:02:28 up 8 min,  1 user,  load average: 2.54, 1.42, 0.62
+
+----- VMSTAT -----
+ 3  0      0 3267120 110852 1798900    0    0     0     0 5942 95303 35 14 51  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.28%     88.95MiB / 5.736GiB   1.51%     10.7MB / 5.52MB   88.2MB / 0B       1
+nginx-dj-warelio   0.34%     19.29MiB / 5.736GiB   0.33%     13.3MB / 13.7MB   17.4MB / 4.1kB    9
+dj-warelio         190.46%   185.9MiB / 5.736GiB   3.16%     23.2MB / 21.7MB   82.4MB / 0B       6
+warelio-pubsub     0.67%     153.6MiB / 5.736GiB   2.61%     5.28kB / 3.05kB   66.1MB / 106kB    38
+warelio-db         10.03%    49.93MiB / 5.736GiB   0.85%     10.6MB / 20MB     66.6MB / 5.64MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:02:34
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:02:34 up 8 min,  1 user,  load average: 2.45, 1.44, 0.63
+
+----- VMSTAT -----
+ 7  1      0 3205864 110924 1804960    0    0     0   140 6718 76013 35 13 52  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.13%     89.49MiB / 5.736GiB   1.52%     10.8MB / 5.7MB    88.2MB / 0B       1
+nginx-dj-warelio   0.93%     19.15MiB / 5.736GiB   0.33%     13.5MB / 13.9MB   17.4MB / 4.1kB    9
+dj-warelio         165.80%   185.4MiB / 5.736GiB   3.16%     24.6MB / 22.5MB   82.4MB / 0B       6
+warelio-pubsub     0.19%     153.6MiB / 5.736GiB   2.62%     5.42kB / 3.12kB   66.1MB / 106kB    38
+warelio-db         4.27%     49.95MiB / 5.736GiB   0.85%     11.3MB / 21.2MB   66.6MB / 5.84MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:02:39
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:02:39 up 8 min,  1 user,  load average: 2.42, 1.45, 0.64
+
+----- VMSTAT -----
+ 5  0      0 3217788 111092 1804512    0    0     0  6336 8132 53327 31 13 54  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     8.89%     89.89MiB / 5.736GiB   1.53%     11.5MB / 5.97MB   88.2MB / 0B       1
+nginx-dj-warelio   1.60%     18.54MiB / 5.736GiB   0.32%     14.2MB / 14.6MB   17.4MB / 4.1kB    9
+dj-warelio         174.73%   185.6MiB / 5.736GiB   3.16%     25.9MB / 23.8MB   82.4MB / 0B       6
+warelio-pubsub     46.81%    153.5MiB / 5.736GiB   2.61%     5.46kB / 3.17kB   66.1MB / 106kB    38
+warelio-db         23.77%    50.68MiB / 5.736GiB   0.86%     12MB / 22.5MB     66.6MB / 6.14MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:02:45
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:02:45 up 8 min,  1 user,  load average: 2.46, 1.47, 0.65
+
+----- VMSTAT -----
+ 5  0      0 3211564 111164 1802676    0    0     0   200 5840 21137 27 11 62  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     5.68%     89.45MiB / 5.736GiB   1.52%     12.3MB / 6.25MB   88.2MB / 0B       1
+nginx-dj-warelio   0.75%     19.1MiB / 5.736GiB    0.33%     14.8MB / 15.3MB   17.4MB / 4.1kB    9
+dj-warelio         161.72%   185.3MiB / 5.736GiB   3.15%     27.7MB / 25.4MB   82.4MB / 0B       6
+warelio-pubsub     0.18%     154.2MiB / 5.736GiB   2.62%     5.46kB / 3.17kB   66.1MB / 106kB    38
+warelio-db         34.37%    50.8MiB / 5.736GiB    0.86%     12.8MB / 24.2MB   66.6MB / 6.42MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:02:51
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:02:51 up 8 min,  1 user,  load average: 2.43, 1.48, 0.66
+
+----- VMSTAT -----
+ 5  0      0 3229036 111304 1802168    0    0     0    24 5200 15515 26 10 64  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.70%     90.29MiB / 5.736GiB   1.54%     13MB / 6.49MB     88.2MB / 0B       1
+nginx-dj-warelio   1.56%     19.2MiB / 5.736GiB    0.33%     16.1MB / 16.6MB   17.4MB / 4.1kB    9
+dj-warelio         185.37%   185.5MiB / 5.736GiB   3.16%     29.4MB / 27MB     82.4MB / 0B       6
+warelio-pubsub     0.18%     153.7MiB / 5.736GiB   2.62%     5.46kB / 3.17kB   66.1MB / 106kB    38
+warelio-db         42.27%    50.87MiB / 5.736GiB   0.87%     13.5MB / 25.5MB   66.6MB / 7.25MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:02:56
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:02:56 up 8 min,  1 user,  load average: 2.39, 1.49, 0.67
+
+----- VMSTAT -----
+ 4  0      0 3238580 111376 1799408    0    0     0    24 3692 4494 24  6 70  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     8.05%     89.63MiB / 5.736GiB   1.53%     13.8MB / 6.76MB   88.2MB / 0B       1
+nginx-dj-warelio   1.69%     18.54MiB / 5.736GiB   0.32%     16.9MB / 17.4MB   17.4MB / 4.1kB    9
+dj-warelio         145.06%   185.2MiB / 5.736GiB   3.15%     30.9MB / 28.4MB   82.4MB / 0B       6
+warelio-pubsub     0.17%     153.4MiB / 5.736GiB   2.61%     5.46kB / 3.17kB   66.1MB / 106kB    38
+warelio-db         11.94%    50.68MiB / 5.736GiB   0.86%     13.9MB / 26.4MB   66.6MB / 7.62MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:03:02
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:03:02 up 8 min,  1 user,  load average: 3.00, 1.63, 0.72
+
+----- VMSTAT -----
+ 2  0      0 3264136 111480 1799484    0    0     0    32 3230 3617 24  6 70  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.40%     89.41MiB / 5.736GiB   1.52%     14.6MB / 7.06MB   88.2MB / 0B       1
+nginx-dj-warelio   1.46%     18.68MiB / 5.736GiB   0.32%     17.9MB / 18.5MB   17.4MB / 4.1kB    9
+dj-warelio         163.37%   185.6MiB / 5.736GiB   3.16%     32.8MB / 30.1MB   82.4MB / 0B       6
+warelio-pubsub     0.29%     153.2MiB / 5.736GiB   2.61%     5.6kB / 3.24kB    66.1MB / 106kB    38
+warelio-db         27.76%    49.96MiB / 5.736GiB   0.85%     14.8MB / 28.2MB   66.6MB / 8.41MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:03:08
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:03:08 up 8 min,  1 user,  load average: 2.92, 1.64, 0.73
+
+----- VMSTAT -----
+ 2  0      0 3245868 111552 1799552    0    0     0    40 4864 6426 22  9 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     6.50%     89.95MiB / 5.736GiB   1.53%     15.4MB / 7.32MB   88.2MB / 0B       1
+nginx-dj-warelio   1.49%     18.9MiB / 5.736GiB    0.32%     18.8MB / 19.4MB   17.4MB / 4.1kB    9
+dj-warelio         175.88%   185.4MiB / 5.736GiB   3.16%     34.2MB / 31.5MB   82.4MB / 0B       6
+warelio-pubsub     1.24%     153.5MiB / 5.736GiB   2.61%     5.64kB / 3.28kB   66.1MB / 106kB    38
+warelio-db         23.61%    51.13MiB / 5.736GiB   0.87%     15.6MB / 29.8MB   66.6MB / 8.59MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:03:14
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:03:14 up 9 min,  1 user,  load average: 2.78, 1.65, 0.74
+
+----- VMSTAT -----
+ 2  0      0 3258880 111624 1799596    0    0     0     8 4691 6033 22  9 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     5.68%     89.52MiB / 5.736GiB   1.52%     16.1MB / 7.64MB   88.2MB / 0B       1
+nginx-dj-warelio   1.47%     19.32MiB / 5.736GiB   0.33%     19.6MB / 20.2MB   17.4MB / 4.1kB    9
+dj-warelio         174.54%   186MiB / 5.736GiB     3.17%     35.6MB / 32.8MB   82.4MB / 0B       6
+warelio-pubsub     0.18%     153.7MiB / 5.736GiB   2.62%     5.64kB / 3.28kB   66.1MB / 106kB    38
+warelio-db         13.50%    53.02MiB / 5.736GiB   0.90%     16.1MB / 30.9MB   66.6MB / 8.74MB   11
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:03:19
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:03:19 up 9 min,  1 user,  load average: 2.72, 1.66, 0.75
+
+----- VMSTAT -----
+ 3  0      0 3246412 111784 1799628    0    0     0  4088 5417 7032 22 12 64  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     6.18%     90.32MiB / 5.736GiB   1.54%     16.9MB / 7.93MB   88.2MB / 0B       1
+nginx-dj-warelio   1.29%     18.81MiB / 5.736GiB   0.32%     20.7MB / 21.3MB   17.4MB / 4.1kB    9
+dj-warelio         180.46%   185.6MiB / 5.736GiB   3.16%     37.2MB / 34.3MB   82.4MB / 0B       6
+warelio-pubsub     0.16%     153.9MiB / 5.736GiB   2.62%     5.64kB / 3.28kB   66.1MB / 106kB    38
+warelio-db         48.48%    49.55MiB / 5.736GiB   0.84%     16.8MB / 32.5MB   66.6MB / 9.02MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:03:25
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:03:25 up 9 min,  1 user,  load average: 2.66, 1.66, 0.75
+
+----- VMSTAT -----
+ 3  0      0 3249148 111856 1799644    0    0     0    32 5544 7896 22  9 68  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     6.98%     89.94MiB / 5.736GiB   1.53%     17.6MB / 8.22MB   88.2MB / 0B       1
+nginx-dj-warelio   1.50%     19.5MiB / 5.736GiB    0.33%     21.4MB / 22.1MB   17.4MB / 4.1kB    9
+dj-warelio         165.24%   185.6MiB / 5.736GiB   3.16%     38.5MB / 35.5MB   82.4MB / 0B       6
+warelio-pubsub     14.85%    153.7MiB / 5.736GiB   2.62%     5.64kB / 3.28kB   66.1MB / 106kB    38
+warelio-db         16.99%    48.93MiB / 5.736GiB   0.83%     17.3MB / 33.5MB   66.6MB / 9.11MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:03:31
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:03:31 up 9 min,  1 user,  load average: 2.61, 1.67, 0.76
+
+----- VMSTAT -----
+ 2  0      0 3240308 111936 1799740    0    0     0     0 3187 3659 26  5 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.53%     90.72MiB / 5.736GiB   1.54%     18.3MB / 8.48MB   88.2MB / 0B       1
+nginx-dj-warelio   1.61%     19.46MiB / 5.736GiB   0.33%     22.3MB / 23MB     17.4MB / 4.1kB    9
+dj-warelio         175.88%   186MiB / 5.736GiB     3.17%     39.7MB / 36.6MB   82.4MB / 0B       6
+warelio-pubsub     24.66%    153.9MiB / 5.736GiB   2.62%     5.78kB / 3.36kB   66.1MB / 106kB    38
+warelio-db         19.59%    50.56MiB / 5.736GiB   0.86%     17.8MB / 34.8MB   66.6MB / 9.34MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:03:36
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:03:36 up 9 min,  1 user,  load average: 2.88, 1.74, 0.79
+
+----- VMSTAT -----
+ 2  0      0 3264360 112008 1799784    0    0     0    72 4423 5706 21  9 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     8.90%     90.29MiB / 5.736GiB   1.54%     19MB / 8.77MB     88.2MB / 0B       1
+nginx-dj-warelio   1.96%     18.88MiB / 5.736GiB   0.32%     23.2MB / 24MB     17.4MB / 4.1kB    9
+dj-warelio         164.64%   185.8MiB / 5.736GiB   3.16%     41.6MB / 38.3MB   82.4MB / 0B       6
+warelio-pubsub     48.28%    153.6MiB / 5.736GiB   2.62%     5.78kB / 3.36kB   66.1MB / 106kB    38
+warelio-db         56.15%    50.52MiB / 5.736GiB   0.86%     18.5MB / 36.1MB   66.6MB / 9.63MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:03:42
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:03:42 up 9 min,  1 user,  load average: 2.89, 1.76, 0.80
+
+----- VMSTAT -----
+ 2  0      0 3226308 112088 1799780    0    0     0     8 3154 3636 24  5 71  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     6.34%     90.43MiB / 5.736GiB   1.54%     19.7MB / 9.07MB   88.2MB / 0B       1
+nginx-dj-warelio   1.32%     18.86MiB / 5.736GiB   0.32%     24MB / 24.8MB     17.4MB / 4.1kB    9
+dj-warelio         160.72%   186.1MiB / 5.736GiB   3.17%     43.2MB / 39.7MB   82.4MB / 0B       6
+warelio-pubsub     65.15%    153.5MiB / 5.736GiB   2.61%     5.78kB / 3.36kB   66.1MB / 106kB    38
+warelio-db         9.77%     50.47MiB / 5.736GiB   0.86%     19.2MB / 37.5MB   66.6MB / 9.79MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:03:48
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        46Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:03:48 up 9 min,  1 user,  load average: 2.74, 1.75, 0.80
+
+----- VMSTAT -----
+ 2  0      0 3243552 112160 1800092    0    0    24   520 5474 7326 21 11 68  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     8.60%     90.64MiB / 5.736GiB   1.54%     20.6MB / 9.37MB   88.2MB / 0B       1
+nginx-dj-warelio   1.71%     19.19MiB / 5.736GiB   0.33%     24.8MB / 25.6MB   17.4MB / 4.1kB    9
+dj-warelio         161.88%   186.6MiB / 5.736GiB   3.18%     44.9MB / 41.4MB   82.4MB / 0B       6
+warelio-pubsub     92.84%    153.7MiB / 5.736GiB   2.62%     5.78kB / 3.36kB   66.1MB / 106kB    38
+warelio-db         31.34%    51.15MiB / 5.736GiB   0.87%     20.2MB / 39.4MB   66.7MB / 10.6MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:04:59
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:04:59 up 9 min,  1 user,  load average: 2.62, 1.76, 0.82
+
+----- VMSTAT -----
+ 2  0      0 3245048 112168 1800136    0    0     0    24 1989 1639 24  4 72  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.56%     90.79MiB / 5.736GiB   1.55%     21MB / 9.65MB     88.2MB / 0B       1
+nginx-dj-warelio   1.81%     19.22MiB / 5.736GiB   0.33%     25.7MB / 26.5MB   17.4MB / 4.1kB    9
+dj-warelio         169.19%   186.7MiB / 5.736GiB   3.18%     46MB / 42.4MB     82.4MB / 0B       6
+warelio-pubsub     119.25%   154MiB / 5.736GiB     2.62%     5.78kB / 3.36kB   66.1MB / 106kB    38
+warelio-db         23.61%    50.03MiB / 5.736GiB   0.85%     20.6MB / 40.1MB   66.7MB / 10.7MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:05
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:05 up 9 min,  1 user,  load average: 2.73, 1.80, 0.83
+
+----- VMSTAT -----
+ 2  0      0 3239964 112176 1800200    0    0     0    56 3468 4085 22  7 70  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.30%     90.69MiB / 5.736GiB   1.54%     21.9MB / 9.96MB   88.2MB / 0B       1
+nginx-dj-warelio   1.18%     19.33MiB / 5.736GiB   0.33%     26.6MB / 27.5MB   17.4MB / 4.1kB    9
+dj-warelio         181.86%   186.3MiB / 5.736GiB   3.17%     47.7MB / 43.9MB   82.4MB / 0B       6
+warelio-pubsub     140.67%   154.3MiB / 5.736GiB   2.63%     5.78kB / 3.36kB   66.1MB / 106kB    38
+warelio-db         6.69%     50.75MiB / 5.736GiB   0.86%     21.4MB / 41.7MB   66.7MB / 11.1MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:04:05
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:04:05 up 9 min,  1 user,  load average: 2.75, 1.82, 0.85
+
+----- VMSTAT -----
+ 2  0      0 3241536 112272 1800236    0    0     0   248 4064 5058 22  9 68  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.90%     90.4MiB / 5.736GiB    1.54%     22.5MB / 10.2MB   88.2MB / 0B       1
+nginx-dj-warelio   1.66%     19.39MiB / 5.736GiB   0.33%     27.5MB / 28.4MB   17.4MB / 4.1kB    9
+dj-warelio         174.03%   186.2MiB / 5.736GiB   3.17%     49.1MB / 45.3MB   82.4MB / 0B       6
+warelio-pubsub     145.82%   153.8MiB / 5.736GiB   2.62%     5.92kB / 3.5kB    66.1MB / 106kB    38
+warelio-db         28.89%    52.83MiB / 5.736GiB   0.90%     21.9MB / 42.9MB   66.7MB / 11.3MB   15
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:04:10
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:04:10 up 9 min,  1 user,  load average: 2.77, 1.84, 0.86
+
+----- VMSTAT -----
+ 2  0      0 3251612 112344 1800292    0    0     0    16 2671 2585 24  6 70  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.34%     90.74MiB / 5.736GiB   1.54%     23.1MB / 10.5MB   88.2MB / 0B       1
+nginx-dj-warelio   1.46%     19.78MiB / 5.736GiB   0.34%     28.2MB / 29.1MB   17.4MB / 4.1kB    9
+dj-warelio         173.83%   186.8MiB / 5.736GiB   3.18%     50.4MB / 46.5MB   82.4MB / 0B       6
+warelio-pubsub     156.59%   153.6MiB / 5.736GiB   2.61%     5.96kB / 3.54kB   66.1MB / 106kB    38
+warelio-db         22.44%    50.54MiB / 5.736GiB   0.86%     22.5MB / 43.9MB   66.7MB / 11.5MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:04:16
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:04:16 up 10 min,  1 user,  load average: 2.87, 1.87, 0.87
+
+----- VMSTAT -----
+ 2  0      0 3229052 112416 1800376    0    0     0    56 5726 8060 22  9 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.23%     90.55MiB / 5.736GiB   1.54%     24MB / 10.8MB     88.2MB / 0B       1
+nginx-dj-warelio   1.40%     19.16MiB / 5.736GiB   0.33%     29.3MB / 30.3MB   17.4MB / 4.1kB    9
+dj-warelio         181.20%   186.4MiB / 5.736GiB   3.17%     52.4MB / 48.4MB   82.4MB / 0B       6
+warelio-pubsub     150.20%   153.9MiB / 5.736GiB   2.62%     5.96kB / 3.54kB   66.1MB / 106kB    38
+warelio-db         20.31%    51.81MiB / 5.736GiB   0.88%     23.5MB / 45.8MB   66.7MB / 11.7MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:04:22
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:04:22 up 10 min,  1 user,  load average: 2.80, 1.87, 0.88
+
+----- VMSTAT -----
+ 2  0      0 3229508 112488 1800412    0    0     0    48 4741 6213 24  8 68  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     6.14%     90.77MiB / 5.736GiB   1.55%     24.8MB / 11.1MB   88.2MB / 0B      1
+nginx-dj-warelio   1.96%     19.09MiB / 5.736GiB   0.33%     30.1MB / 31.1MB   17.4MB / 4.1kB   9
+dj-warelio         175.23%   186.1MiB / 5.736GiB   3.17%     54MB / 49.8MB     82.4MB / 0B      6
+warelio-pubsub     156.93%   153.7MiB / 5.736GiB   2.62%     5.96kB / 3.54kB   66.1MB / 106kB   38
+warelio-db         27.41%    51.13MiB / 5.736GiB   0.87%     24.2MB / 47.4MB   66.7MB / 12MB    9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:04:28
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:04:28 up 10 min,  1 user,  load average: 2.98, 1.93, 0.90
+
+----- VMSTAT -----
+ 2  0      0 3245416 112600 1800460    0    0     0    48 3419 3980 24  7 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.28%     90.62MiB / 5.736GiB   1.54%     25.5MB / 11.3MB   88.2MB / 0B       1
+nginx-dj-warelio   1.56%     19.7MiB / 5.736GiB    0.34%     31.1MB / 32.2MB   17.4MB / 4.1kB    9
+dj-warelio         172.02%   186.8MiB / 5.736GiB   3.18%     55.5MB / 51.3MB   82.4MB / 0B       6
+warelio-pubsub     149.12%   153.8MiB / 5.736GiB   2.62%     5.96kB / 3.54kB   66.1MB / 106kB    38
+warelio-db         23.65%    49.48MiB / 5.736GiB   0.84%     24.9MB / 48.7MB   66.7MB / 12.2MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:04:33
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:04:33 up 10 min,  1 user,  load average: 2.83, 1.93, 0.92
+
+----- VMSTAT -----
+ 4  0      0 3227628 112680 1800572    0    0     0    72 3702 4491 22  7 70  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.47%     91.29MiB / 5.736GiB   1.55%     26.2MB / 11.7MB   88.2MB / 0B       1
+nginx-dj-warelio   1.53%     19.24MiB / 5.736GiB   0.33%     31.9MB / 33MB     17.4MB / 4.1kB    9
+dj-warelio         183.34%   186.9MiB / 5.736GiB   3.18%     56.8MB / 52.6MB   82.4MB / 0B       6
+warelio-pubsub     153.88%   154.4MiB / 5.736GiB   2.63%     6.11kB / 3.68kB   66.1MB / 106kB    38
+warelio-db         30.55%    50.14MiB / 5.736GiB   0.85%     25.5MB / 49.7MB   66.7MB / 12.4MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:04:39
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:04:39 up 10 min,  1 user,  load average: 2.92, 1.96, 0.93
+
+----- VMSTAT -----
+ 2  1      0 3240056 112824 1800624    0    0     0  4240 4666 5994 23  9 67  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     6.99%     90.93MiB / 5.736GiB   1.55%     26.9MB / 12MB     88.2MB / 0B       1
+nginx-dj-warelio   0.97%     19.54MiB / 5.736GiB   0.33%     32.7MB / 33.8MB   17.4MB / 4.1kB    9
+dj-warelio         172.60%   186.2MiB / 5.736GiB   3.17%     58.5MB / 54.1MB   82.4MB / 0B       6
+warelio-pubsub     157.20%   208.2MiB / 5.736GiB   3.55%     6.15kB / 3.72kB   66.1MB / 106kB    74
+warelio-db         20.33%    51.38MiB / 5.736GiB   0.87%     26.3MB / 51.3MB   66.7MB / 12.6MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:50
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:50 up 10 min,  1 user,  load average: 2.85, 1.96, 0.94
+
+----- VMSTAT -----
+ 2  0      0 3240592 112904 1800624    0    0     0  4000 3073 3381 23  7 69  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     5.76%     90.68MiB / 5.736GiB   1.54%     27.8MB / 12.2MB   88.2MB / 0B       1
+nginx-dj-warelio   1.18%     19.46MiB / 5.736GiB   0.33%     33.8MB / 34.9MB   17.4MB / 4.1kB    9
+dj-warelio         174.76%   186.9MiB / 5.736GiB   3.18%     60.2MB / 55.7MB   82.4MB / 0B       6
+warelio-pubsub     126.89%   205.2MiB / 5.736GiB   3.49%     6.15kB / 3.72kB   66.1MB / 106kB    72
+warelio-db         26.56%    51.3MiB / 5.736GiB    0.87%     26.9MB / 52.7MB   66.7MB / 12.7MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:04:50
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:04:50 up 10 min,  1 user,  load average: 2.94, 2.00, 0.95
+
+----- VMSTAT -----
+ 2  0      0 3238668 112992 1800792    0    0     0     0 2784 2901 24  5 71  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     8.34%     91.26MiB / 5.736GiB   1.55%     28.6MB / 12.5MB   88.2MB / 0B       1
+nginx-dj-warelio   1.80%     19.22MiB / 5.736GiB   0.33%     34.7MB / 35.9MB   17.4MB / 4.1kB    9
+dj-warelio         165.33%   186.6MiB / 5.736GiB   3.18%     61.9MB / 57.3MB   82.4MB / 0B       6
+warelio-pubsub     97.57%    205.3MiB / 5.736GiB   3.49%     6.15kB / 3.72kB   66.1MB / 106kB    72
+warelio-db         38.27%    50.9MiB / 5.736GiB    0.87%     27.7MB / 54.1MB   66.7MB / 13.2MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:04:56
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:04:56 up 10 min,  1 user,  load average: 2.78, 1.98, 0.95
+
+----- VMSTAT -----
+ 2  0      0 3241188 113064 1800868    0    0     0    48 3438 4009 23  7 70  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.68%     90.76MiB / 5.736GiB   1.55%     29.4MB / 12.8MB   88.2MB / 0B       1
+nginx-dj-warelio   2.02%     19.38MiB / 5.736GiB   0.33%     35.5MB / 36.7MB   17.4MB / 4.1kB    9
+dj-warelio         166.95%   186.3MiB / 5.736GiB   3.17%     63.6MB / 58.9MB   82.4MB / 0B       6
+warelio-pubsub     77.98%    203.5MiB / 5.736GiB   3.46%     6.15kB / 3.72kB   66.1MB / 106kB    72
+warelio-db         36.80%    50.34MiB / 5.736GiB   0.86%     28.5MB / 55.8MB   66.7MB / 13.4MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:02
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:02 up 10 min,  1 user,  load average: 2.72, 1.98, 0.96
+
+----- VMSTAT -----
+ 2  0      0 3239664 113136 1800932    0    0     0    72 3216 3284 24  7 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     7.99%     91.33MiB / 5.736GiB   1.55%     30MB / 13.1MB     88.2MB / 0B       1
+nginx-dj-warelio   1.78%     19.06MiB / 5.736GiB   0.32%     36.4MB / 37.6MB   17.4MB / 4.1kB    9
+dj-warelio         164.89%   185.9MiB / 5.736GiB   3.17%     64.9MB / 60.1MB   82.4MB / 0B       6
+warelio-pubsub     37.34%    184.8MiB / 5.736GiB   3.15%     6.29kB / 3.86kB   66.1MB / 106kB    72
+warelio-db         33.41%    50.81MiB / 5.736GiB   0.87%     29MB / 56.8MB     66.7MB / 13.6MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:08
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:08 up 10 min,  1 user,  load average: 2.66, 1.98, 0.97
+
+----- VMSTAT -----
+ 2  1      0 3238068 113208 1800996    0    0     0   248 4579 6096 23  7 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     6.67%     89.02MiB / 5.736GiB   1.52%     30.6MB / 13.4MB   88.2MB / 0B       1
+nginx-dj-warelio   1.53%     17.94MiB / 5.736GiB   0.31%     37.1MB / 38.4MB   17.4MB / 4.1kB    9
+dj-warelio         181.75%   186.7MiB / 5.736GiB   3.18%     66.2MB / 61.3MB   82.4MB / 0B       6
+warelio-pubsub     23.01%    182.4MiB / 5.736GiB   3.10%     6.33kB / 3.9kB    66.1MB / 106kB    72
+warelio-db         46.79%    50.11MiB / 5.736GiB   0.85%     29.7MB / 58MB     66.7MB / 13.9MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:13
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:13 up 11 min,  1 user,  load average: 2.56, 1.98, 0.98
+
+----- VMSTAT -----
+ 2  0      0 3238988 113280 1801012    0    0     0    48 4562 5923 24  7 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     1.87%     88.39MiB / 5.736GiB   1.50%     30.7MB / 13.6MB   88.2MB / 0B      1
+nginx-dj-warelio   0.33%     17.89MiB / 5.736GiB   0.30%     37.3MB / 38.5MB   17.4MB / 4.1kB   9
+dj-warelio         167.60%   186.5MiB / 5.736GiB   3.17%     67.3MB / 61.9MB   82.4MB / 0B      6
+warelio-pubsub     0.76%     153.9MiB / 5.736GiB   2.62%     6.33kB / 3.9kB    66.1MB / 106kB   38
+warelio-db         6.80%     50.91MiB / 5.736GiB   0.87%     30.1MB / 58.8MB   66.7MB / 14MB    9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:19
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:19 up 11 min,  1 user,  load average: 2.52, 1.98, 0.98
+
+----- VMSTAT -----
+ 0  0      0 3238796 113444 1801084    0    0     0  4092 1916 1916  3  3 93  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     8.44%     87.62MiB / 5.736GiB   1.49%     31.1MB / 13.8MB   88.2MB / 0B       1
+nginx-dj-warelio   1.60%     16.94MiB / 5.736GiB   0.29%     37.9MB / 39MB     17.4MB / 4.1kB    9
+dj-warelio         50.93%    186.6MiB / 5.736GiB   3.18%     68.6MB / 62.9MB   82.4MB / 0B       6
+warelio-pubsub     1.10%     153.4MiB / 5.736GiB   2.61%     6.33kB / 3.9kB    66.1MB / 106kB    38
+warelio-db         23.74%    49.07MiB / 5.736GiB   0.84%     30.7MB / 60.4MB   66.7MB / 14.3MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:25
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:25 up 11 min,  1 user,  load average: 2.47, 1.99, 0.99
+
+----- VMSTAT -----
+ 0  0      0 3238684 113524 1801088    0    0     0  4144 2725 3091  5  5 89  2  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.91%     87.35MiB / 5.736GiB   1.49%     31.5MB / 14MB     88.2MB / 0B       1
+nginx-dj-warelio   1.07%     17.63MiB / 5.736GiB   0.30%     38.3MB / 39.5MB   17.4MB / 4.1kB    9
+dj-warelio         92.24%    186.9MiB / 5.736GiB   3.18%     69.3MB / 63.6MB   82.4MB / 0B       6
+warelio-pubsub     0.20%     152.6MiB / 5.736GiB   2.60%     6.33kB / 3.9kB    66.1MB / 106kB    38
+warelio-db         15.12%    50.62MiB / 5.736GiB   0.86%     30.9MB / 60.8MB   66.7MB / 14.4MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:30
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:30 up 11 min,  1 user,  load average: 2.52, 2.00, 1.00
+
+----- VMSTAT -----
+ 1  0      0 3242496 113608 1801088    0    0     0     8 2451 3059  5  3 92  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.79%     87.62MiB / 5.736GiB   1.49%     31.8MB / 14.2MB   88.2MB / 0B       1
+nginx-dj-warelio   0.74%     17.7MiB / 5.736GiB    0.30%     38.7MB / 39.9MB   17.4MB / 4.1kB    9
+dj-warelio         166.49%   187MiB / 5.736GiB     3.18%     70.1MB / 64.3MB   82.4MB / 0B       6
+warelio-pubsub     0.21%     153.2MiB / 5.736GiB   2.61%     6.47kB / 4.04kB   66.1MB / 106kB    38
+warelio-db         23.47%    51.04MiB / 5.736GiB   0.87%     31.4MB / 61.6MB   66.7MB / 14.5MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:36
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       3.1Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:36 up 11 min,  1 user,  load average: 2.47, 2.00, 1.01
+
+----- VMSTAT -----
+ 1  0      0 3256668 113688 1801132    0    0     0    32 2091 1853 13  5 82  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.90%     87.97MiB / 5.736GiB   1.50%     32.1MB / 14.4MB   88.2MB / 0B       1
+nginx-dj-warelio   1.24%     17.33MiB / 5.736GiB   0.30%     39MB / 40.2MB     17.4MB / 4.1kB    9
+dj-warelio         80.56%    187MiB / 5.736GiB     3.18%     70.5MB / 64.8MB   82.4MB / 0B       6
+warelio-pubsub     0.25%     153.3MiB / 5.736GiB   2.61%     6.47kB / 4.04kB   66.1MB / 106kB    38
+warelio-db         11.73%    49.54MiB / 5.736GiB   0.84%     31.5MB / 62MB     66.7MB / 14.7MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:42
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.0Gi        47Mi       1.8Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:42 up 11 min,  1 user,  load average: 2.36, 1.98, 1.01
+
+----- VMSTAT -----
+ 2  0      0 3190636 114012 1814516    0    0     0     8 3675 2441 19  5 76  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.34%     87.2MiB / 5.736GiB    1.48%     32.4MB / 14.7MB   88.2MB / 0B       1
+nginx-dj-warelio   0.70%     16.57MiB / 5.736GiB   0.28%     39.4MB / 40.6MB   17.4MB / 4.1kB    9
+dj-warelio         100.02%   186.5MiB / 5.736GiB   3.18%     71.1MB / 65.3MB   82.4MB / 0B       6
+warelio-pubsub     0.24%     153MiB / 5.736GiB     2.61%     6.47kB / 4.04kB   66.1MB / 106kB    38
+warelio-db         19.57%    47.77MiB / 5.736GiB   0.81%     31.8MB / 62.5MB   66.7MB / 14.8MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:47
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       3.0Gi        47Mi       1.9Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:47 up 11 min,  1 user,  load average: 2.33, 1.99, 1.01
+
+----- VMSTAT -----
+ 3  0      0 3185300 114316 1854356    0    0  7036  1376 4080 3894 22  8 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.93%     87.79MiB / 5.736GiB   1.49%     32.6MB / 14.9MB   88.2MB / 0B       1
+nginx-dj-warelio   0.93%     17.48MiB / 5.736GiB   0.30%     39.7MB / 41MB     17.4MB / 4.1kB    9
+dj-warelio         32.72%    186.4MiB / 5.736GiB   3.17%     71.8MB / 66MB     82.4MB / 0B       6
+warelio-pubsub     0.70%     153.1MiB / 5.736GiB   2.61%     6.47kB / 4.04kB   66.1MB / 106kB    38
+warelio-db         16.63%    48.69MiB / 5.736GiB   0.83%     32.2MB / 63.1MB   66.7MB / 15.2MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:53
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.8Gi        47Mi       2.0Gi       4.6Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:53 up 11 min,  1 user,  load average: 2.30, 1.99, 1.02
+
+----- VMSTAT -----
+ 1  0      0 2958900 114424 2025988    0    0     0     0 2333 1942 21  6 73  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.62%     87.42MiB / 5.736GiB   1.49%     33MB / 15.1MB     88.2MB / 0B       1
+nginx-dj-warelio   0.98%     17.01MiB / 5.736GiB   0.29%     40.2MB / 41.5MB   17.4MB / 4.1kB    9
+dj-warelio         77.11%    186.6MiB / 5.736GiB   3.18%     72.6MB / 66.7MB   82.4MB / 0B       6
+warelio-pubsub     0.69%     152.9MiB / 5.736GiB   2.60%     6.47kB / 4.04kB   66.1MB / 106kB    38
+warelio-db         25.36%    49.54MiB / 5.736GiB   0.84%     32.4MB / 63.7MB   66.7MB / 15.3MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:05:59
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.8Gi        47Mi       2.0Gi       4.6Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:05:59 up 11 min,  1 user,  load average: 2.18, 1.97, 1.02
+
+----- VMSTAT -----
+ 3  0      0 3001484 114516 2027480    0    0     0   628 2574 2695 14  5 80  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.11%     87.77MiB / 5.736GiB   1.49%     33.4MB / 15.3MB   88.2MB / 0B       1
+nginx-dj-warelio   0.84%     17.05MiB / 5.736GiB   0.29%     40.6MB / 41.9MB   17.4MB / 4.1kB    9
+dj-warelio         67.25%    186.8MiB / 5.736GiB   3.18%     73.3MB / 67.3MB   82.4MB / 0B       6
+warelio-pubsub     0.18%     153MiB / 5.736GiB     2.61%     6.47kB / 4.04kB   66.1MB / 106kB    38
+warelio-db         11.52%    47.51MiB / 5.736GiB   0.81%     32.7MB / 64.3MB   66.7MB / 15.4MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:06:04
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:06:04 up 11 min,  1 user,  load average: 2.33, 2.00, 1.04
+
+----- VMSTAT -----
+ 1  0      0 3016588 114672 2027524    0    0     0  4452 4777 6304 17  8 74  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.63%     87.79MiB / 5.736GiB   1.49%     33.8MB / 15.5MB   88.2MB / 0B       1
+nginx-dj-warelio   1.17%     16.8MiB / 5.736GiB    0.29%     41.1MB / 42.3MB   17.4MB / 4.1kB    9
+dj-warelio         63.50%    186.5MiB / 5.736GiB   3.17%     74MB / 68MB       82.4MB / 0B       6
+warelio-pubsub     0.20%     153.3MiB / 5.736GiB   2.61%     6.61kB / 4.18kB   66.1MB / 106kB    38
+warelio-db         13.13%    49.87MiB / 5.736GiB   0.85%     33MB / 65.1MB     66.7MB / 15.4MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:06:10
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:06:10 up 11 min,  1 user,  load average: 2.22, 1.99, 1.04
+
+----- VMSTAT -----
+ 2  0      0 3011868 114764 2027520    0    0     0   556 1722 1284 23  3 74  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.68%     88.07MiB / 5.736GiB   1.50%     34MB / 15.8MB     88.2MB / 0B       1
+nginx-dj-warelio   1.25%     17.15MiB / 5.736GiB   0.29%     41.4MB / 42.7MB   17.4MB / 4.1kB    9
+dj-warelio         64.34%    186.7MiB / 5.736GiB   3.18%     74.6MB / 68.5MB   82.4MB / 0B       6
+warelio-pubsub     0.20%     152.9MiB / 5.736GiB   2.60%     6.61kB / 4.18kB   66.1MB / 106kB    38
+warelio-db         13.30%    47.95MiB / 5.736GiB   0.82%     33.3MB / 65.6MB   66.7MB / 15.5MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:06:16
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:06:16 up 12 min,  1 user,  load average: 2.12, 1.97, 1.04
+
+----- VMSTAT -----
+ 1  0      0 3001448 114844 2027548    0    0     0     8 2078 1854 20  4 76  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.95%     87.56MiB / 5.736GiB   1.49%     34.4MB / 16MB     88.2MB / 0B       1
+nginx-dj-warelio   1.12%     17.39MiB / 5.736GiB   0.30%     41.8MB / 43.1MB   17.4MB / 4.1kB    9
+dj-warelio         118.08%   186.4MiB / 5.736GiB   3.17%     75.3MB / 69.2MB   82.4MB / 0B       6
+warelio-pubsub     0.24%     152.9MiB / 5.736GiB   2.60%     6.61kB / 4.18kB   66.1MB / 106kB    38
+warelio-db         10.19%    50.79MiB / 5.736GiB   0.86%     33.5MB / 66.1MB   66.7MB / 15.6MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:06:22
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:06:22 up 12 min,  1 user,  load average: 2.11, 1.97, 1.04
+
+----- VMSTAT -----
+ 1  0      0 3025024 114924 2027580    0    0     0     0 3039 3661 16  5 79  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.30%     87.64MiB / 5.736GiB   1.49%     34.8MB / 16.2MB   88.2MB / 0B       1
+nginx-dj-warelio   0.52%     17.33MiB / 5.736GiB   0.30%     42.3MB / 43.7MB   17.4MB / 4.1kB    9
+dj-warelio         59.99%    187.1MiB / 5.736GiB   3.19%     76.2MB / 70MB     82.4MB / 0B       6
+warelio-pubsub     0.19%     153.4MiB / 5.736GiB   2.61%     6.61kB / 4.18kB   66.1MB / 106kB    38
+warelio-db         15.96%    47.63MiB / 5.736GiB   0.81%     34MB / 67.1MB     66.7MB / 15.7MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:06:27
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:06:27 up 12 min,  1 user,  load average: 2.10, 1.97, 1.05
+
+----- VMSTAT -----
+ 0  0      0 3023456 115004 2027592    0    0     0    16 2002 1912  8  3 89  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     5.30%     87.62MiB / 5.736GiB   1.49%     35.1MB / 16.5MB   88.2MB / 0B       1
+nginx-dj-warelio   1.21%     17.37MiB / 5.736GiB   0.30%     42.7MB / 44MB     17.4MB / 4.1kB    9
+dj-warelio         36.14%    187.2MiB / 5.736GiB   3.19%     76.9MB / 70.6MB   82.4MB / 0B       6
+warelio-pubsub     1.02%     153.6MiB / 5.736GiB   2.61%     6.61kB / 4.18kB   66.1MB / 106kB    38
+warelio-db         13.24%    49.03MiB / 5.736GiB   0.83%     34.2MB / 67.5MB   66.7MB / 15.9MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:06:33
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:06:33 up 12 min,  1 user,  load average: 2.01, 1.95, 1.05
+
+----- VMSTAT -----
+ 0  0      0 3032936 115076 2027620    0    0     0     0 1257 1170  3  2 96  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     3.93%     87.87MiB / 5.736GiB   1.50%     35.4MB / 16.7MB   88.2MB / 0B      1
+nginx-dj-warelio   0.92%     17.19MiB / 5.736GiB   0.29%     43MB / 44.4MB     17.4MB / 4.1kB   9
+dj-warelio         154.20%   186.8MiB / 5.736GiB   3.18%     77.5MB / 71.2MB   82.4MB / 0B      6
+warelio-pubsub     0.82%     153.3MiB / 5.736GiB   2.61%     6.82kB / 4.26kB   66.1MB / 106kB   38
+warelio-db         19.65%    50.95MiB / 5.736GiB   0.87%     34.5MB / 68MB     66.7MB / 16MB    9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:06:39
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:06:39 up 12 min,  1 user,  load average: 2.03, 1.96, 1.06
+
+----- VMSTAT -----
+ 2  0      0 3018740 115156 2027640    0    0     0     8 2822 2945 22  5 72  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.19%     87.8MiB / 5.736GiB    1.49%     35.9MB / 16.9MB   88.2MB / 0B       1
+nginx-dj-warelio   1.15%     17.3MiB / 5.736GiB    0.29%     43.6MB / 44.9MB   17.4MB / 4.1kB    9
+dj-warelio         126.88%   186.4MiB / 5.736GiB   3.17%     78.4MB / 72.1MB   82.4MB / 0B       6
+warelio-pubsub     0.16%     153.4MiB / 5.736GiB   2.61%     6.9kB / 4.34kB    66.1MB / 106kB    38
+warelio-db         13.28%    48.33MiB / 5.736GiB   0.82%     34.9MB / 68.9MB   66.7MB / 16.1MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:06:44
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:06:44 up 12 min,  1 user,  load average: 1.94, 1.94, 1.06
+
+----- VMSTAT -----
+ 0  0      0 3032732 115308 2027668    0    0     0  4064 2761 3057  6  4 89  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.82%     88.32MiB / 5.736GiB   1.50%     36.4MB / 17.1MB   88.2MB / 0B       1
+nginx-dj-warelio   0.73%     17.25MiB / 5.736GiB   0.29%     44.2MB / 45.6MB   17.4MB / 4.1kB    9
+dj-warelio         139.60%   186.3MiB / 5.736GiB   3.17%     79.5MB / 73.1MB   82.4MB / 0B       6
+warelio-pubsub     0.15%     153.2MiB / 5.736GiB   2.61%     6.9kB / 4.34kB    66.1MB / 106kB    38
+warelio-db         19.37%    51.12MiB / 5.736GiB   0.87%     35.3MB / 69.8MB   66.7MB / 16.2MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:06:50
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:06:50 up 12 min,  1 user,  load average: 1.79, 1.91, 1.05
+
+----- VMSTAT -----
+ 1  0      0 3032856 115388 2027684    0    0     0    40 2552 2959  5  4 90  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.94%     87.69MiB / 5.736GiB   1.49%     36.8MB / 17.3MB   88.2MB / 0B       1
+nginx-dj-warelio   1.09%     17.23MiB / 5.736GiB   0.29%     44.7MB / 46MB     17.4MB / 4.1kB    9
+dj-warelio         40.92%    186.8MiB / 5.736GiB   3.18%     80.3MB / 73.8MB   82.4MB / 0B       6
+warelio-pubsub     0.30%     153.7MiB / 5.736GiB   2.62%     6.9kB / 4.34kB    66.1MB / 106kB    38
+warelio-db         18.12%    49.13MiB / 5.736GiB   0.84%     35.7MB / 70.6MB   66.7MB / 16.3MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:06:56
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:06:56 up 12 min,  1 user,  load average: 1.64, 1.88, 1.05
+
+----- VMSTAT -----
+ 2  0      0 3022412 115460 2027724    0    0     0    12 3325 4222 16  3 80  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.45%     88.3MiB / 5.736GiB    1.50%     37.2MB / 17.6MB   88.2MB / 0B       1
+nginx-dj-warelio   0.92%     17.28MiB / 5.736GiB   0.29%     45.1MB / 46.5MB   17.4MB / 4.1kB    9
+dj-warelio         65.71%    186.2MiB / 5.736GiB   3.17%     81.3MB / 74.7MB   82.4MB / 0B       6
+warelio-pubsub     0.17%     153.4MiB / 5.736GiB   2.61%     6.9kB / 4.34kB    66.1MB / 106kB    38
+warelio-db         16.91%    49.16MiB / 5.736GiB   0.84%     36.1MB / 71.4MB   66.7MB / 16.5MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:07:01
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:07:01 up 12 min,  1 user,  load average: 1.51, 1.85, 1.04
+
+----- VMSTAT -----
+ 1  0      0 3036388 115536 2027732    0    0     0    24 2190 2194 16  3 81  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.42%     87.71MiB / 5.736GiB   1.49%     37.4MB / 17.8MB   88.2MB / 0B       1
+nginx-dj-warelio   1.05%     17.06MiB / 5.736GiB   0.29%     45.4MB / 46.8MB   17.4MB / 4.1kB    9
+dj-warelio         106.02%   186.3MiB / 5.736GiB   3.17%     81.7MB / 75.1MB   82.4MB / 0B       6
+warelio-pubsub     0.19%     153.6MiB / 5.736GiB   2.62%     7.04kB / 4.48kB   66.1MB / 106kB    38
+warelio-db         11.58%    49.45MiB / 5.736GiB   0.84%     36.3MB / 71.8MB   66.7MB / 16.5MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:07:07
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:07:07 up 12 min,  1 user,  load average: 1.39, 1.81, 1.03
+
+----- VMSTAT -----
+ 0  0      0 3039132 115616 2027788    0    0     0    16 3100 3681 13  5 82  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     5.55%     87.25MiB / 5.736GiB   1.49%     37.8MB / 18MB     88.2MB / 0B       1
+nginx-dj-warelio   1.15%     17.21MiB / 5.736GiB   0.29%     45.9MB / 47.3MB   17.4MB / 4.1kB    9
+dj-warelio         41.64%    186.2MiB / 5.736GiB   3.17%     82.5MB / 75.8MB   82.4MB / 0B       6
+warelio-pubsub     0.82%     153.5MiB / 5.736GiB   2.61%     7.04kB / 4.48kB   66.1MB / 106kB    38
+warelio-db         19.66%    48.21MiB / 5.736GiB   0.82%     36.7MB / 72.6MB   66.7MB / 16.6MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:07:13
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:07:13 up 13 min,  1 user,  load average: 1.28, 1.78, 1.03
+
+----- VMSTAT -----
+ 4  0      0 3031004 115696 2027792    0    0     0     8 2544 2598 12  6 82  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.06%     87.51MiB / 5.736GiB   1.49%     38.2MB / 18.2MB   88.2MB / 0B       1
+nginx-dj-warelio   0.54%     17.07MiB / 5.736GiB   0.29%     46.4MB / 47.8MB   17.4MB / 4.1kB    9
+dj-warelio         112.24%   186.6MiB / 5.736GiB   3.18%     83.3MB / 76.6MB   82.4MB / 0B       6
+warelio-pubsub     0.75%     153.3MiB / 5.736GiB   2.61%     7.04kB / 4.48kB   66.1MB / 106kB    38
+warelio-db         19.94%    51.18MiB / 5.736GiB   0.87%     37.1MB / 73.3MB   66.7MB / 16.7MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:07:18
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.8Gi        53Mi       2.1Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:07:18 up 13 min,  1 user,  load average: 1.39, 1.79, 1.04
+
+----- VMSTAT -----
+ 2  0      0 3040324 115768 2027788    0    0     0     8 2704 3491 18  5 77  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.15%     87.9MiB / 5.736GiB    1.50%     38.6MB / 18.4MB   88.2MB / 0B       1
+nginx-dj-warelio   1.08%     17.23MiB / 5.736GiB   0.29%     46.8MB / 48.3MB   17.4MB / 4.1kB    9
+dj-warelio         42.91%    186.1MiB / 5.736GiB   3.17%     84.1MB / 77.4MB   82.4MB / 0B       6
+warelio-pubsub     0.83%     153.9MiB / 5.736GiB   2.62%     7.04kB / 4.48kB   66.1MB / 106kB    38
+warelio-db         20.82%    49.49MiB / 5.736GiB   0.84%     37.4MB / 74MB     66.7MB / 16.8MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:07:24
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.9Gi        52Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:07:24 up 13 min,  1 user,  load average: 1.36, 1.78, 1.04
+
+----- VMSTAT -----
+ 2  0      0 3037320 115912 2027840    0    0     0  4056 3570 30994 18  7 74  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.48%     87.81MiB / 5.736GiB   1.49%     38.9MB / 18.7MB   88.2MB / 0B       1
+nginx-dj-warelio   1.20%     17.48MiB / 5.736GiB   0.30%     47.3MB / 48.7MB   17.4MB / 4.1kB    9
+dj-warelio         83.65%    186.8MiB / 5.736GiB   3.18%     84.8MB / 78.1MB   82.4MB / 0B       6
+warelio-pubsub     0.17%     153.5MiB / 5.736GiB   2.61%     7.04kB / 4.48kB   66.1MB / 106kB    38
+warelio-db         15.23%    49.42MiB / 5.736GiB   0.84%     37.7MB / 74.6MB   66.7MB / 16.9MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:35
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.9Gi        52Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:35 up 13 min,  1 user,  load average: 1.33, 1.77, 1.04
+
+----- VMSTAT -----
+ 2  0      0 3029788 115984 2027852    0    0     0     0 3900 43726 27  9 63  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     3.56%     87.97MiB / 5.736GiB   1.50%     39.3MB / 18.9MB   88.2MB / 0B      1
+nginx-dj-warelio   1.23%     17.52MiB / 5.736GiB   0.30%     47.6MB / 49MB     17.4MB / 4.1kB   9
+dj-warelio         36.70%    186.9MiB / 5.736GiB   3.18%     85.5MB / 78.7MB   82.4MB / 0B      6
+warelio-pubsub     0.24%     153.7MiB / 5.736GiB   2.62%     7.04kB / 4.48kB   66.1MB / 106kB   38
+warelio-db         18.99%    49.92MiB / 5.736GiB   0.85%     38MB / 75.2MB     66.7MB / 17MB    8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:07:36
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.9Gi        50Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:07:36 up 13 min,  1 user,  load average: 1.30, 1.75, 1.04
+
+----- VMSTAT -----
+ 0  0      0 3038336 116056 2027900    0    0     0    48 5447 21826 14 11 74  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.70%     88.19MiB / 5.736GiB   1.50%     39.7MB / 19.1MB   88.2MB / 0B       1
+nginx-dj-warelio   1.18%     17.11MiB / 5.736GiB   0.29%     48.1MB / 49.6MB   17.4MB / 4.1kB    9
+dj-warelio         32.07%    186.8MiB / 5.736GiB   3.18%     86.3MB / 79.4MB   82.4MB / 0B       6
+warelio-pubsub     0.34%     153.5MiB / 5.736GiB   2.61%     7.22kB / 4.66kB   66.1MB / 106kB    38
+warelio-db         18.19%    49.33MiB / 5.736GiB   0.84%     38.3MB / 75.9MB   66.7MB / 17.1MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:07:41
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.9Gi        49Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:07:41 up 13 min,  1 user,  load average: 1.20, 1.72, 1.03
+
+----- VMSTAT -----
+ 1  0      0 3040800 116136 2027916    0    0     0   120 5007 44587 19 12 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.59%     87.56MiB / 5.736GiB   1.49%     39.9MB / 19.4MB   88.2MB / 0B       1
+nginx-dj-warelio   0.71%     17.29MiB / 5.736GiB   0.29%     48.4MB / 49.9MB   17.4MB / 4.1kB    9
+dj-warelio         127.00%   186.5MiB / 5.736GiB   3.17%     86.7MB / 79.8MB   82.4MB / 0B       6
+warelio-pubsub     0.21%     153.4MiB / 5.736GiB   2.61%     7.22kB / 4.66kB   66.1MB / 106kB    38
+warelio-db         24.39%    47.99MiB / 5.736GiB   0.82%     38.4MB / 76.2MB   66.7MB / 17.2MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:07:47
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:07:47 up 13 min,  1 user,  load average: 1.10, 1.69, 1.03
+
+----- VMSTAT -----
+ 1  0      0 3036496 116248 2027856    0    0     0   172 6992 34562 17 14 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.13%     87.59MiB / 5.736GiB   1.49%     40.1MB / 19.6MB   88.2MB / 0B       1
+nginx-dj-warelio   0.77%     17.18MiB / 5.736GiB   0.29%     48.7MB / 50.2MB   17.4MB / 4.1kB    9
+dj-warelio         82.46%    186MiB / 5.736GiB     3.17%     87.1MB / 80.2MB   82.4MB / 0B       6
+warelio-pubsub     0.30%     153.6MiB / 5.736GiB   2.61%     7.22kB / 4.66kB   66.1MB / 106kB    38
+warelio-db         15.70%    49.52MiB / 5.736GiB   0.84%     38.7MB / 76.6MB   66.7MB / 17.6MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:07:53
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:07:53 up 13 min,  1 user,  load average: 1.17, 1.70, 1.03
+
+----- VMSTAT -----
+ 0  0      0 3047716 116336 2028220    0    0     0   304 6704 30829 18 13 69  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.82%     87.5MiB / 5.736GiB    1.49%     40.5MB / 19.8MB   88.2MB / 0B       1
+nginx-dj-warelio   1.01%     17.42MiB / 5.736GiB   0.30%     49.2MB / 50.7MB   17.4MB / 4.1kB    9
+dj-warelio         89.03%    186.1MiB / 5.736GiB   3.17%     88MB / 81MB       82.4MB / 0B       6
+warelio-pubsub     1.18%     153.1MiB / 5.736GiB   2.61%     7.22kB / 4.66kB   66.1MB / 106kB    38
+warelio-db         9.00%     49.52MiB / 5.736GiB   0.84%     38.9MB / 77.2MB   66.7MB / 18.3MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:07:58
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:07:58 up 13 min,  1 user,  load average: 1.58, 1.77, 1.06
+
+----- VMSTAT -----
+ 2  0      0 3028612 116432 2028268    0    0     0   364 6466 97718 35 13 51  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.74%     87.62MiB / 5.736GiB   1.49%     40.9MB / 20MB     88.2MB / 0B       1
+nginx-dj-warelio   0.47%     17.27MiB / 5.736GiB   0.29%     49.6MB / 51.1MB   17.4MB / 4.1kB    9
+dj-warelio         63.70%    186.1MiB / 5.736GiB   3.17%     88.8MB / 81.7MB   82.4MB / 0B       6
+warelio-pubsub     1.32%     153.6MiB / 5.736GiB   2.62%     7.22kB / 4.66kB   66.1MB / 106kB    38
+warelio-db         19.51%    49.6MiB / 5.736GiB    0.84%     39.4MB / 78.1MB   66.7MB / 18.9MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:04
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:04 up 13 min,  1 user,  load average: 1.46, 1.75, 1.06
+
+----- VMSTAT -----
+ 1  1      0 3065028 116528 2020164    0    0     0   160 6401 87865 30 14 55  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     3.65%     87.37MiB / 5.736GiB   1.49%     41.1MB / 20.2MB   88.2MB / 0B      1
+nginx-dj-warelio   0.85%     17.37MiB / 5.736GiB   0.30%     49.9MB / 51.4MB   17.4MB / 4.1kB   9
+dj-warelio         156.45%   186.7MiB / 5.736GiB   3.18%     89.4MB / 82.3MB   82.4MB / 0B      6
+warelio-pubsub     0.17%     153MiB / 5.736GiB     2.61%     7.37kB / 4.8kB    66.1MB / 106kB   38
+warelio-db         17.28%    47.84MiB / 5.736GiB   0.81%     39.6MB / 78.4MB   66.7MB / 19MB    7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:10
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:10 up 13 min,  1 user,  load average: 1.34, 1.72, 1.05
+
+----- VMSTAT -----
+ 0  0      0 3010060 116740 2028240    0    0     0  4208 7192 97635 33 14 51  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.80%     88MiB / 5.736GiB      1.50%     41.6MB / 20.5MB   88.2MB / 0B       1
+nginx-dj-warelio   0.90%     17.59MiB / 5.736GiB   0.30%     50.5MB / 52.1MB   17.4MB / 4.1kB    9
+dj-warelio         158.42%   186.5MiB / 5.736GiB   3.18%     90.5MB / 83.3MB   82.4MB / 0B       6
+warelio-pubsub     0.19%     153.6MiB / 5.736GiB   2.62%     7.37kB / 4.8kB    66.1MB / 106kB    38
+warelio-db         9.86%     51.21MiB / 5.736GiB   0.87%     40.1MB / 79.4MB   66.7MB / 19.1MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:15
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:15 up 14 min,  1 user,  load average: 1.47, 1.74, 1.06
+
+----- VMSTAT -----
+ 1  0      0 3040036 116812 2028364    0    0     0     0 7457 26204 18 14 68  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.57%     87.75MiB / 5.736GiB   1.49%     42MB / 20.6MB     88.2MB / 0B       1
+nginx-dj-warelio   0.80%     17.23MiB / 5.736GiB   0.29%     50.9MB / 52.5MB   17.4MB / 4.1kB    9
+dj-warelio         16.49%    186.7MiB / 5.736GiB   3.18%     91.2MB / 83.9MB   82.4MB / 0B       6
+warelio-pubsub     0.24%     153.6MiB / 5.736GiB   2.62%     7.37kB / 4.8kB    66.1MB / 106kB    38
+warelio-db         17.04%    52.18MiB / 5.736GiB   0.89%     40.4MB / 80.3MB   66.7MB / 19.3MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:21
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:21 up 14 min,  1 user,  load average: 1.35, 1.71, 1.06
+
+----- VMSTAT -----
+ 0  0      0 3042588 116896 2028380    0    0     0    16 7177 31199 24 13 62  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.89%     87.93MiB / 5.736GiB   1.50%     42.3MB / 20.9MB   88.2MB / 0B       1
+nginx-dj-warelio   0.91%     17.14MiB / 5.736GiB   0.29%     51.3MB / 52.9MB   17.4MB / 4.1kB    9
+dj-warelio         80.95%    186.6MiB / 5.736GiB   3.18%     91.8MB / 84.5MB   82.4MB / 0B       6
+warelio-pubsub     0.19%     153.8MiB / 5.736GiB   2.62%     7.37kB / 4.8kB    66.1MB / 106kB    38
+warelio-db         12.63%    51.4MiB / 5.736GiB    0.88%     40.6MB / 80.7MB   66.7MB / 19.3MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:27
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:27 up 14 min,  1 user,  load average: 1.33, 1.70, 1.06
+
+----- VMSTAT -----
+ 0  0      0 3039540 116968 2028428    0    0     0    24 7217 33658 23 13 64  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.17%     87.56MiB / 5.736GiB   1.49%     42.6MB / 21.2MB   88.2MB / 0B       1
+nginx-dj-warelio   0.89%     17.07MiB / 5.736GiB   0.29%     51.7MB / 53.2MB   17.4MB / 4.1kB    9
+dj-warelio         48.35%    187.1MiB / 5.736GiB   3.18%     92.3MB / 85MB     82.4MB / 0B       6
+warelio-pubsub     0.22%     153.5MiB / 5.736GiB   2.61%     7.37kB / 4.8kB    66.1MB / 106kB    38
+warelio-db         25.34%    49.52MiB / 5.736GiB   0.84%     40.9MB / 81.2MB   66.7MB / 19.4MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:33
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:33 up 14 min,  1 user,  load average: 1.30, 1.68, 1.05
+
+----- VMSTAT -----
+ 7  0      0 2990624 117040 2034772    0    0     0    16 7388 52035 25 14 60  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.92%     87.52MiB / 5.736GiB   1.49%     42.9MB / 21.3MB   88.2MB / 0B       1
+nginx-dj-warelio   0.78%     17MiB / 5.736GiB      0.29%     52MB / 53.6MB     17.4MB / 4.1kB    9
+dj-warelio         67.94%    186.3MiB / 5.736GiB   3.17%     92.9MB / 85.6MB   82.4MB / 0B       6
+warelio-pubsub     0.90%     153.7MiB / 5.736GiB   2.62%     7.5kB / 4.94kB    66.1MB / 106kB    38
+warelio-db         15.89%    48MiB / 5.736GiB      0.82%     41.2MB / 81.7MB   66.7MB / 19.5MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:38
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:38 up 14 min,  1 user,  load average: 1.32, 1.68, 1.06
+
+----- VMSTAT -----
+ 9  0      0 2995232 117120 2034432    0    0     0     8 6812 24864 22 11 67  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.22%     87.84MiB / 5.736GiB   1.50%     43.2MB / 21.6MB   88.2MB / 0B       1
+nginx-dj-warelio   0.96%     17.03MiB / 5.736GiB   0.29%     52.5MB / 54MB     17.4MB / 4.1kB    9
+dj-warelio         50.13%    186.5MiB / 5.736GiB   3.18%     93.7MB / 86.3MB   82.4MB / 0B       6
+warelio-pubsub     0.78%     153.8MiB / 5.736GiB   2.62%     7.55kB / 4.99kB   66.1MB / 106kB    38
+warelio-db         16.02%    49.3MiB / 5.736GiB    0.84%     41.4MB / 82.3MB   66.7MB / 19.6MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:44
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:44 up 14 min,  1 user,  load average: 1.21, 1.65, 1.05
+
+----- VMSTAT -----
+ 8  0      0 2972372 117192 2033928    0    0     0    40 5813 42990 27  9 65  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.22%     87.27MiB / 5.736GiB   1.49%     43.7MB / 21.8MB   88.2MB / 0B       1
+nginx-dj-warelio   0.75%     16.63MiB / 5.736GiB   0.28%     53MB / 54.6MB     17.4MB / 4.1kB    9
+dj-warelio         60.28%    186.5MiB / 5.736GiB   3.18%     94.6MB / 87.2MB   82.4MB / 0B       6
+warelio-pubsub     0.31%     153.2MiB / 5.736GiB   2.61%     7.55kB / 4.99kB   66.1MB / 106kB    38
+warelio-db         22.41%    49.74MiB / 5.736GiB   0.85%     41.9MB / 83.2MB   66.7MB / 19.7MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:49
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:49 up 14 min,  1 user,  load average: 1.20, 1.64, 1.05
+
+----- VMSTAT -----
+ 3  0      0 2982888 117344 2033412    0    0     0  4112 4836 14316 22  9 69  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-locust     3.34%     87.91MiB / 5.736GiB   1.50%     44.1MB / 22MB     88.2MB / 0B      1
+nginx-dj-warelio   0.89%     17.53MiB / 5.736GiB   0.30%     53.5MB / 55.1MB   17.4MB / 4.1kB   9
+dj-warelio         54.60%    186.6MiB / 5.736GiB   3.18%     95.5MB / 88MB     82.4MB / 0B      6
+warelio-pubsub     0.25%     153.3MiB / 5.736GiB   2.61%     7.55kB / 4.99kB   66.1MB / 106kB   38
+warelio-db         15.47%    51.68MiB / 5.736GiB   0.88%     42.2MB / 83.9MB   66.7MB / 20MB    9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:08:55
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:08:55 up 14 min,  1 user,  load average: 1.18, 1.63, 1.05
+
+----- VMSTAT -----
+ 2  0      0 3010176 117424 2032196    0    0     0     0 4711 8702 14  9 77  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.38%     87.81MiB / 5.736GiB   1.49%     44.4MB / 22.3MB   88.2MB / 0B       1
+nginx-dj-warelio   0.56%     17.27MiB / 5.736GiB   0.29%     53.9MB / 55.5MB   17.4MB / 4.1kB    9
+dj-warelio         136.78%   187MiB / 5.736GiB     3.18%     96MB / 88.5MB     82.4MB / 0B       6
+warelio-pubsub     0.22%     153.6MiB / 5.736GiB   2.62%     7.55kB / 4.99kB   66.1MB / 106kB    38
+warelio-db         12.34%    49.66MiB / 5.736GiB   0.85%     42.4MB / 84.4MB   66.7MB / 20.1MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:09:01
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:09:01 up 14 min,  1 user,  load average: 1.25, 1.63, 1.06
+
+----- VMSTAT -----
+ 2  0      0 2996740 117496 2031452    0    0     0    24 4339 14128 26  7 67  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.76%     87.48MiB / 5.736GiB   1.49%     44.8MB / 22.4MB   88.2MB / 0B       1
+nginx-dj-warelio   1.05%     17.66MiB / 5.736GiB   0.30%     54.4MB / 56MB     17.4MB / 4.1kB    9
+dj-warelio         44.74%    186.5MiB / 5.736GiB   3.18%     96.8MB / 89.2MB   82.4MB / 0B       6
+warelio-pubsub     0.30%     153.5MiB / 5.736GiB   2.61%     7.69kB / 5.12kB   66.1MB / 106kB    38
+warelio-db         12.75%    48.85MiB / 5.736GiB   0.83%     42.8MB / 85.2MB   66.7MB / 20.2MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:09:06
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:09:06 up 14 min,  1 user,  load average: 1.15, 1.61, 1.05
+
+----- VMSTAT -----
+ 4  0      0 3012220 117568 2029668    0    0     0     8 3806 6270 14  6 80  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.55%     87.89MiB / 5.736GiB   1.50%     45.2MB / 22.7MB   88.2MB / 0B       1
+nginx-dj-warelio   1.16%     17.24MiB / 5.736GiB   0.29%     54.8MB / 56.5MB   17.4MB / 4.1kB    9
+dj-warelio         33.33%    186.5MiB / 5.736GiB   3.17%     97.6MB / 89.9MB   82.4MB / 0B       6
+warelio-pubsub     0.24%     153.1MiB / 5.736GiB   2.61%     7.69kB / 5.12kB   66.1MB / 106kB    38
+warelio-db         8.75%     47.49MiB / 5.736GiB   0.81%     43MB / 85.7MB     66.7MB / 20.3MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:09:12
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:09:12 up 15 min,  1 user,  load average: 1.22, 1.61, 1.06
+
+----- VMSTAT -----
+ 3  0      0 3021288 117640 2028720    0    0     0     0 3009 3404 21  6 73  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.35%     87.77MiB / 5.736GiB   1.49%     45.7MB / 22.9MB   88.2MB / 0B       1
+nginx-dj-warelio   0.88%     16.68MiB / 5.736GiB   0.28%     55.3MB / 57MB     17.4MB / 4.1kB    9
+dj-warelio         70.23%    186.6MiB / 5.736GiB   3.18%     98.5MB / 90.7MB   82.4MB / 0B       6
+warelio-pubsub     0.29%     153.2MiB / 5.736GiB   2.61%     7.69kB / 5.12kB   66.1MB / 106kB    38
+warelio-db         24.51%    48.01MiB / 5.736GiB   0.82%     43.4MB / 86.6MB   66.7MB / 20.3MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:09:18
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:09:18 up 15 min,  1 user,  load average: 1.18, 1.59, 1.06
+
+----- VMSTAT -----
+ 1  0      0 3019136 117712 2028732    0    0     0     8 2273 2385 10  5 85  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.99%     87.75MiB / 5.736GiB   1.49%     46.1MB / 23.1MB   88.2MB / 0B       1
+nginx-dj-warelio   1.08%     16.99MiB / 5.736GiB   0.29%     55.8MB / 57.5MB   17.4MB / 4.1kB    9
+dj-warelio         140.02%   186.8MiB / 5.736GiB   3.18%     99.4MB / 91.5MB   82.4MB / 0B       6
+warelio-pubsub     1.19%     153.5MiB / 5.736GiB   2.61%     7.69kB / 5.12kB   66.1MB / 106kB    38
+warelio-db         15.72%    51.88MiB / 5.736GiB   0.88%     43.8MB / 87.5MB   66.7MB / 20.5MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:09:24
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:09:24 up 15 min,  1 user,  load average: 1.32, 1.62, 1.07
+
+----- VMSTAT -----
+ 3  0      0 3013132 117836 2028740    0    0     0  7376 3091 3900 14  4 81  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.19%     87.79MiB / 5.736GiB   1.49%     46.5MB / 23.4MB   88.2MB / 0B       1
+nginx-dj-warelio   0.84%     17.2MiB / 5.736GiB    0.29%     56.3MB / 58MB     17.4MB / 4.1kB    9
+dj-warelio         36.31%    186.3MiB / 5.736GiB   3.17%     100MB / 92.2MB    82.4MB / 0B       6
+warelio-pubsub     0.87%     153.5MiB / 5.736GiB   2.61%     7.69kB / 5.12kB   66.1MB / 106kB    38
+warelio-db         20.13%    49.87MiB / 5.736GiB   0.85%     44MB / 88.1MB     66.7MB / 20.5MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:09:29
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:09:29 up 15 min,  1 user,  load average: 1.22, 1.59, 1.06
+
+----- VMSTAT -----
+ 2  1      0 3017472 117972 2024316    0    0     0  3948 4412 5697 14  6 79  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.71%     87.63MiB / 5.736GiB   1.49%     46.9MB / 23.6MB   88.2MB / 0B       1
+nginx-dj-warelio   0.92%     17MiB / 5.736GiB      0.29%     56.8MB / 58.5MB   17.4MB / 4.1kB    9
+dj-warelio         109.64%   186.3MiB / 5.736GiB   3.17%     101MB / 93.1MB    82.4MB / 0B       6
+warelio-pubsub     18.76%    153.5MiB / 5.736GiB   2.61%     7.69kB / 5.12kB   66.1MB / 106kB    38
+warelio-db         22.38%    49.66MiB / 5.736GiB   0.85%     44.4MB / 88.8MB   66.7MB / 20.6MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:09:35
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:09:35 up 15 min,  1 user,  load average: 1.20, 1.58, 1.06
+
+----- VMSTAT -----
+ 3  0      0 3047652 118076 2028824    0    0     0  4240 2854 2913 22  6 71  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.11%     88.07MiB / 5.736GiB   1.50%     47.2MB / 23.8MB   88.2MB / 0B       1
+nginx-dj-warelio   0.66%     17.19MiB / 5.736GiB   0.29%     57.1MB / 58.8MB   17.4MB / 4.1kB    9
+dj-warelio         122.74%   186.4MiB / 5.736GiB   3.17%     102MB / 93.8MB    82.4MB / 0B       6
+warelio-pubsub     64.92%    153.3MiB / 5.736GiB   2.61%     7.87kB / 5.31kB   66.1MB / 106kB    38
+warelio-db         9.46%     50.8MiB / 5.736GiB    0.86%     44.7MB / 89.5MB   66.7MB / 20.7MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:09:41
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:09:41 up 15 min,  1 user,  load average: 1.18, 1.57, 1.06
+
+----- VMSTAT -----
+ 1  0      0 3020864 118156 2028852    0    0     0    32 2926 3083 13  5 82  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.45%     87.95MiB / 5.736GiB   1.50%     47.6MB / 24MB     88.2MB / 0B       1
+nginx-dj-warelio   0.76%     17.24MiB / 5.736GiB   0.29%     57.7MB / 59.4MB   17.4MB / 4.1kB    9
+dj-warelio         96.58%    186.5MiB / 5.736GiB   3.18%     103MB / 94.5MB    82.4MB / 0B       6
+warelio-pubsub     111.99%   153.8MiB / 5.736GiB   2.62%     7.87kB / 5.31kB   66.1MB / 106kB    38
+warelio-db         14.83%    47.43MiB / 5.736GiB   0.81%     45MB / 90MB       66.7MB / 20.8MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:09:46
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:09:46 up 15 min,  1 user,  load average: 1.25, 1.58, 1.07
+
+----- VMSTAT -----
+ 1  0      0 3024332 118236 2028888    0    0     0    24 2093 2179  7  3 90  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.80%     87.26MiB / 5.736GiB   1.49%     47.9MB / 24.2MB   88.2MB / 0B       1
+nginx-dj-warelio   0.60%     17.38MiB / 5.736GiB   0.30%     58MB / 59.7MB     17.4MB / 4.1kB    9
+dj-warelio         152.01%   187MiB / 5.736GiB     3.18%     103MB / 94.9MB    82.4MB / 0B       6
+warelio-pubsub     22.89%    182.1MiB / 5.736GiB   3.10%     7.87kB / 5.31kB   66.1MB / 106kB    72
+warelio-db         6.17%     51.2MiB / 5.736GiB    0.87%     45.3MB / 90.7MB   66.7MB / 20.9MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:09:52
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:09:52 up 15 min,  1 user,  load average: 1.15, 1.55, 1.06
+
+----- VMSTAT -----
+ 1  0      0 3023760 118316 2028876    0    0     0     0 2155 2427  8  4 87  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.30%     87.57MiB / 5.736GiB   1.49%     48.4MB / 24.5MB   88.2MB / 0B       1
+nginx-dj-warelio   0.81%     16.4MiB / 5.736GiB    0.28%     58.6MB / 60.3MB   17.4MB / 4.1kB    9
+dj-warelio         142.24%   186.6MiB / 5.736GiB   3.18%     104MB / 95.9MB    82.4MB / 0B       6
+warelio-pubsub     134.36%   153.2MiB / 5.736GiB   2.61%     7.87kB / 5.31kB   66.1MB / 106kB    38
+warelio-db         13.70%    47.32MiB / 5.736GiB   0.81%     45.7MB / 91.5MB   66.7MB / 20.9MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:03
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:03 up 15 min,  1 user,  load average: 1.14, 1.54, 1.06
+
+----- VMSTAT -----
+ 1  0      0 3035840 118324 2028900    0    0     0    24 2463 3016  7  4 89  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.89%     87.82MiB / 5.736GiB   1.50%     48.8MB / 24.7MB   88.2MB / 0B       1
+nginx-dj-warelio   0.82%     16.87MiB / 5.736GiB   0.29%     59MB / 60.8MB     17.4MB / 4.1kB    9
+dj-warelio         29.19%    187MiB / 5.736GiB     3.18%     105MB / 96.7MB    82.4MB / 0B       6
+warelio-pubsub     153.34%   153.5MiB / 5.736GiB   2.61%     7.87kB / 5.31kB   66.1MB / 106kB    38
+warelio-db         14.42%    49.11MiB / 5.736GiB   0.84%     46.1MB / 92.3MB   66.7MB / 21.1MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:09
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:09 up 15 min,  1 user,  load average: 1.04, 1.51, 1.05
+
+----- VMSTAT -----
+ 1  0      0 3020788 118332 2028920    0    0     0    32 2119 2117  6  3 90  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.60%     87.47MiB / 5.736GiB   1.49%     49.2MB / 24.9MB   88.2MB / 0B       1
+nginx-dj-warelio   0.84%     17.33MiB / 5.736GiB   0.30%     59.5MB / 61.3MB   17.4MB / 4.1kB    9
+dj-warelio         41.03%    186.7MiB / 5.736GiB   3.18%     106MB / 97.4MB    82.4MB / 0B       6
+warelio-pubsub     153.63%   153.9MiB / 5.736GiB   2.62%     8.01kB / 5.45kB   66.1MB / 106kB    38
+warelio-db         20.08%    49.79MiB / 5.736GiB   0.85%     46.4MB / 92.9MB   66.7MB / 21.2MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:15
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:15 up 15 min,  1 user,  load average: 1.04, 1.50, 1.05
+
+----- VMSTAT -----
+ 0  0      0 3042072 118340 2028944    0    0     0    32 1486 1558  4  2 94  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.01%     88.34MiB / 5.736GiB   1.50%     49.5MB / 25.2MB   88.2MB / 0B       1
+nginx-dj-warelio   0.66%     17.06MiB / 5.736GiB   0.29%     59.9MB / 61.7MB   17.4MB / 4.1kB    9
+dj-warelio         101.87%   186.6MiB / 5.736GiB   3.18%     106MB / 97.9MB    82.4MB / 0B       6
+warelio-pubsub     152.70%   153.9MiB / 5.736GiB   2.62%     8.01kB / 5.45kB   66.1MB / 106kB    38
+warelio-db         18.40%    49.2MiB / 5.736GiB    0.84%     46.6MB / 93.6MB   66.7MB / 21.3MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:10:15
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:10:15 up 16 min,  1 user,  load average: 0.95, 1.47, 1.05
+
+----- VMSTAT -----
+ 1  0      0 3011112 118500 2029004    0    0     0  4196 4217 5307 18  6 74  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.71%     87.82MiB / 5.736GiB   1.50%     49.9MB / 25.3MB   88.2MB / 0B       1
+nginx-dj-warelio   1.03%     16.5MiB / 5.736GiB    0.28%     60.4MB / 62.2MB   17.4MB / 4.1kB    9
+dj-warelio         176.20%   186.5MiB / 5.736GiB   3.18%     107MB / 98.8MB    82.4MB / 0B       6
+warelio-pubsub     154.61%   153.9MiB / 5.736GiB   2.62%     8.01kB / 5.45kB   66.1MB / 106kB    38
+warelio-db         16.79%    50.85MiB / 5.736GiB   0.87%     47MB / 94.3MB     66.7MB / 21.4MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:10:20
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:10:20 up 16 min,  1 user,  load average: 1.20, 1.51, 1.06
+
+----- VMSTAT -----
+ 2  0      0 3010272 118580 2029036    0    0     0    40 3708 4570 22  7 71  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.28%     87.07MiB / 5.736GiB   1.48%     50.3MB / 25.6MB   88.2MB / 0B       1
+nginx-dj-warelio   0.78%     17.26MiB / 5.736GiB   0.29%     60.8MB / 62.6MB   17.4MB / 4.1kB    9
+dj-warelio         49.74%    186.9MiB / 5.736GiB   3.18%     108MB / 99.5MB    82.4MB / 0B       6
+warelio-pubsub     159.74%   153.8MiB / 5.736GiB   2.62%     8.01kB / 5.45kB   66.1MB / 106kB    38
+warelio-db         17.89%    48.05MiB / 5.736GiB   0.82%     47.3MB / 95MB     66.7MB / 21.5MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:10:26
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:10:26 up 16 min,  1 user,  load average: 1.18, 1.51, 1.06
+
+----- VMSTAT -----
+ 1  1      0 3012932 118660 2029044    0    0     0     8 1962 1760 17  5 78  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.19%     87.8MiB / 5.736GiB    1.49%     50.5MB / 25.8MB   88.2MB / 0B       1
+nginx-dj-warelio   0.90%     16.81MiB / 5.736GiB   0.29%     61.1MB / 62.9MB   17.4MB / 4.1kB    9
+dj-warelio         18.22%    186.5MiB / 5.736GiB   3.17%     108MB / 99.9MB    82.4MB / 0B       6
+warelio-pubsub     0.24%     153.3MiB / 5.736GiB   2.61%     8.01kB / 5.45kB   66.1MB / 106kB    38
+warelio-db         10.90%    47.29MiB / 5.736GiB   0.81%     47.6MB / 95.4MB   66.7MB / 21.6MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:10:32
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:10:32 up 16 min,  1 user,  load average: 1.25, 1.51, 1.07
+
+----- VMSTAT -----
+ 2  0      0 3017292 118732 2029052    0    0     0     8 2044 1892 15  5 80  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.52%     87.82MiB / 5.736GiB   1.50%     50.7MB / 26MB     88.2MB / 0B       1
+nginx-dj-warelio   1.03%     17.11MiB / 5.736GiB   0.29%     61.4MB / 63.2MB   17.4MB / 4.1kB    9
+dj-warelio         64.14%    186.5MiB / 5.736GiB   3.18%     109MB / 100MB     82.4MB / 0B       6
+warelio-pubsub     152.96%   154.9MiB / 5.736GiB   2.64%     8.15kB / 5.59kB   66.1MB / 106kB    38
+warelio-db         14.30%    49.18MiB / 5.736GiB   0.84%     47.7MB / 95.7MB   66.7MB / 21.6MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:10:38
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:10:38 up 16 min,  1 user,  load average: 1.31, 1.52, 1.07
+
+----- VMSTAT -----
+ 0  0      0 3037596 118812 2029068    0    0     0    16 2241 2028 18  4 78  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.53%     87.9MiB / 5.736GiB    1.50%     51.1MB / 26.3MB   88.2MB / 0B       1
+nginx-dj-warelio   0.79%     17.23MiB / 5.736GiB   0.29%     61.9MB / 63.7MB   17.4MB / 4.1kB    9
+dj-warelio         171.70%   186.5MiB / 5.736GiB   3.18%     110MB / 101MB     82.4MB / 0B       6
+warelio-pubsub     139.57%   209.5MiB / 5.736GiB   3.57%     8.15kB / 5.59kB   66.1MB / 106kB    72
+warelio-db         26.14%    51.73MiB / 5.736GiB   0.88%     48.1MB / 96.5MB   66.7MB / 21.7MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:10:43
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:10:43 up 16 min,  1 user,  load average: 1.25, 1.50, 1.07
+
+----- VMSTAT -----
+ 1  0      0 3041084 118884 2029092    0    0     0    16 1667 1125 20  3 77  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.67%     87.93MiB / 5.736GiB   1.50%     51.5MB / 26.5MB   88.2MB / 0B       1
+nginx-dj-warelio   0.97%     17.07MiB / 5.736GiB   0.29%     62.3MB / 64.2MB   17.4MB / 4.1kB    9
+dj-warelio         35.95%    186.4MiB / 5.736GiB   3.17%     110MB / 102MB     82.4MB / 0B       6
+warelio-pubsub     128.22%   205.8MiB / 5.736GiB   3.50%     8.15kB / 5.59kB   66.1MB / 106kB    72
+warelio-db         15.90%    49MiB / 5.736GiB      0.83%     48.3MB / 96.9MB   66.7MB / 21.8MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:10:49
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.1Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:10:49 up 16 min,  1 user,  load average: 1.31, 1.51, 1.08
+
+----- VMSTAT -----
+ 1  0      0 3002256 118956 2029232    0    0     0    16 2182 2082 14  4 82  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.39%     88.21MiB / 5.736GiB   1.50%     51.9MB / 26.7MB   88.2MB / 0B       1
+nginx-dj-warelio   0.95%     16.83MiB / 5.736GiB   0.29%     62.8MB / 64.6MB   17.4MB / 4.1kB    9
+dj-warelio         80.41%    186.6MiB / 5.736GiB   3.18%     111MB / 103MB     82.4MB / 0B       6
+warelio-pubsub     107.89%   204.1MiB / 5.736GiB   3.47%     8.15kB / 5.59kB   66.1MB / 106kB    72
+warelio-db         18.16%    47.98MiB / 5.736GiB   0.82%     48.7MB / 97.8MB   66.7MB / 22.1MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:10:55
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:10:55 up 16 min,  1 user,  load average: 1.29, 1.50, 1.08
+
+----- VMSTAT -----
+ 1  0      0 3014556 119100 2029236    0    0     0  4092 3690 4259 17  8 74  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.96%     87.77MiB / 5.736GiB   1.49%     52.3MB / 26.9MB   88.2MB / 0B       1
+nginx-dj-warelio   0.69%     16.86MiB / 5.736GiB   0.29%     63.3MB / 65.2MB   17.4MB / 4.1kB    9
+dj-warelio         57.08%    186.8MiB / 5.736GiB   3.18%     112MB / 103MB     82.4MB / 0B       6
+warelio-pubsub     76.58%    205.1MiB / 5.736GiB   3.49%     8.15kB / 5.59kB   66.1MB / 106kB    72
+warelio-db         17.73%    48.3MiB / 5.736GiB    0.82%     49MB / 98.6MB     66.7MB / 22.2MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:12:06
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:00 up 16 min,  1 user,  load average: 1.43, 1.53, 1.09
+
+----- VMSTAT -----
+ 2  0      0 3035648 119180 2029260    0    0     0  3932 1819 1842  5  3 90  2  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.91%     87.87MiB / 5.736GiB   1.50%     52.8MB / 27.1MB   88.2MB / 0B       1
+nginx-dj-warelio   0.63%     17.39MiB / 5.736GiB   0.30%     63.7MB / 65.6MB   17.4MB / 4.1kB    9
+dj-warelio         32.42%    186.5MiB / 5.736GiB   3.18%     113MB / 104MB     82.4MB / 0B       6
+warelio-pubsub     65.59%    202.5MiB / 5.736GiB   3.45%     8.29kB / 5.73kB   66.1MB / 106kB    72
+warelio-db         18.40%    47.76MiB / 5.736GiB   0.81%     49.4MB / 99.4MB   66.7MB / 22.3MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:06
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:06 up 16 min,  1 user,  load average: 1.31, 1.50, 1.08
+
+----- VMSTAT -----
+ 0  0      0 3042892 119252 2029292    0    0     0    16 3930 5326 13  6 82  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.60%     87.65MiB / 5.736GiB   1.49%     53.1MB / 27.3MB   88.2MB / 0B       1
+nginx-dj-warelio   0.70%     16.97MiB / 5.736GiB   0.29%     64.2MB / 66.1MB   17.4MB / 4.1kB    9
+dj-warelio         86.08%    186.4MiB / 5.736GiB   3.17%     113MB / 105MB     82.4MB / 0B       6
+warelio-pubsub     57.82%    201.2MiB / 5.736GiB   3.43%     8.29kB / 5.73kB   66.1MB / 106kB    72
+warelio-db         14.09%    51.58MiB / 5.736GiB   0.88%     49.6MB / 99.8MB   66.7MB / 22.4MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:12
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:12 up 16 min,  1 user,  load average: 1.21, 1.48, 1.08
+
+----- VMSTAT -----
+ 1  0      0 3017812 119324 2029316    0    0     0     0 3452 4249 11  4 85  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.65%     88MiB / 5.736GiB      1.50%     53.5MB / 27.6MB   88.2MB / 0B       1
+nginx-dj-warelio   0.91%     17.05MiB / 5.736GiB   0.29%     64.6MB / 66.5MB   17.4MB / 4.1kB    9
+dj-warelio         41.10%    186.5MiB / 5.736GiB   3.17%     114MB / 105MB     82.4MB / 0B       6
+warelio-pubsub     55.32%    198.5MiB / 5.736GiB   3.38%     8.29kB / 5.73kB   66.1MB / 106kB    72
+warelio-db         11.43%    50.71MiB / 5.736GiB   0.86%     49.9MB / 100MB    66.7MB / 22.5MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:17
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:17 up 17 min,  1 user,  load average: 1.27, 1.49, 1.08
+
+----- VMSTAT -----
+ 2  0      0 3020428 119404 2029344    0    0     0    16 1573 1314 16  3 81  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.49%     87.73MiB / 5.736GiB   1.49%     53.7MB / 27.8MB   88.2MB / 0B       1
+nginx-dj-warelio   0.78%     17.38MiB / 5.736GiB   0.30%     64.9MB / 66.8MB   17.4MB / 4.1kB    9
+dj-warelio         62.78%    186.8MiB / 5.736GiB   3.18%     115MB / 106MB     82.4MB / 0B       6
+warelio-pubsub     44.94%    192.9MiB / 5.736GiB   3.28%     8.29kB / 5.73kB   66.1MB / 106kB    72
+warelio-db         16.20%    48.26MiB / 5.736GiB   0.82%     50.1MB / 101MB    66.7MB / 22.6MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:23
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:23 up 17 min,  1 user,  load average: 1.22, 1.47, 1.08
+
+----- VMSTAT -----
+ 1  0      0 3026056 119484 2029344    0    0     0    24 1904 1908  7  4 90  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.79%     87.38MiB / 5.736GiB   1.49%     54MB / 28MB       88.2MB / 0B       1
+nginx-dj-warelio   1.26%     17.06MiB / 5.736GiB   0.29%     65.3MB / 67.3MB   17.4MB / 4.1kB    9
+dj-warelio         40.88%    186.2MiB / 5.736GiB   3.17%     115MB / 106MB     82.4MB / 0B       6
+warelio-pubsub     25.58%    181.4MiB / 5.736GiB   3.09%     8.29kB / 5.73kB   66.1MB / 106kB    72
+warelio-db         14.92%    50.48MiB / 5.736GiB   0.86%     50.3MB / 101MB    66.7MB / 22.7MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:29
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:29 up 17 min,  1 user,  load average: 1.29, 1.48, 1.09
+
+----- VMSTAT -----
+ 1  0      0 3033608 119572 2029344    0    0     0     0 2225 2221 14  4 82  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.73%     88.11MiB / 5.736GiB   1.50%     54.2MB / 28.2MB   88.2MB / 0B       1
+nginx-dj-warelio   0.70%     17.18MiB / 5.736GiB   0.29%     65.6MB / 67.5MB   17.4MB / 4.1kB    9
+dj-warelio         58.24%    186.5MiB / 5.736GiB   3.17%     116MB / 107MB     82.4MB / 0B       6
+warelio-pubsub     0.79%     153.3MiB / 5.736GiB   2.61%     8.29kB / 5.73kB   66.1MB / 106kB    38
+warelio-db         6.69%     50.74MiB / 5.736GiB   0.86%     50.6MB / 102MB    66.7MB / 22.7MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:34
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:34 up 17 min,  1 user,  load average: 1.34, 1.49, 1.09
+
+----- VMSTAT -----
+ 2  0      0 3017776 119724 2029320    0    0     0  4048 2325 2449 10  4 84  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     5.14%     87.52MiB / 5.736GiB   1.49%     54.8MB / 28.4MB   88.2MB / 0B       1
+nginx-dj-warelio   1.25%     16.83MiB / 5.736GiB   0.29%     66.2MB / 68.2MB   17.4MB / 4.1kB    9
+dj-warelio         48.56%    186.3MiB / 5.736GiB   3.17%     117MB / 108MB     82.4MB / 0B       6
+warelio-pubsub     0.20%     153.5MiB / 5.736GiB   2.61%     8.43kB / 5.87kB   66.1MB / 106kB    38
+warelio-db         11.87%    50.04MiB / 5.736GiB   0.85%     51.1MB / 103MB    66.7MB / 22.8MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:40
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:40 up 17 min,  1 user,  load average: 1.31, 1.48, 1.09
+
+----- VMSTAT -----
+ 1  0      0 3044972 119804 2029412    0    0     0  4088 3062 3619 10  6 83  1  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.66%     87.66MiB / 5.736GiB   1.49%     55.1MB / 28.7MB   88.2MB / 0B       1
+nginx-dj-warelio   0.87%     17.52MiB / 5.736GiB   0.30%     66.6MB / 68.6MB   17.4MB / 4.1kB    9
+dj-warelio         101.27%   186.6MiB / 5.736GiB   3.18%     118MB / 109MB     82.4MB / 0B       6
+warelio-pubsub     0.20%     153.2MiB / 5.736GiB   2.61%     8.43kB / 5.87kB   66.1MB / 106kB    38
+warelio-db         8.08%     48.13MiB / 5.736GiB   0.82%     51.4MB / 104MB    66.7MB / 22.9MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:46
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:46 up 17 min,  1 user,  load average: 1.53, 1.52, 1.11
+
+----- VMSTAT -----
+ 2  0      0 3029776 119884 2029436    0    0     0    16 2028 1879 13  3 83  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     5.70%     87.48MiB / 5.736GiB   1.49%     55.5MB / 28.9MB   88.2MB / 0B       1
+nginx-dj-warelio   0.58%     17.2MiB / 5.736GiB    0.29%     67.1MB / 69.1MB   17.4MB / 4.1kB    9
+dj-warelio         119.24%   186.3MiB / 5.736GiB   3.17%     118MB / 109MB     82.4MB / 0B       6
+warelio-pubsub     0.28%     153.5MiB / 5.736GiB   2.61%     8.43kB / 5.87kB   66.1MB / 106kB    38
+warelio-db         8.39%     51.12MiB / 5.736GiB   0.87%     51.8MB / 104MB    66.7MB / 23.2MB   9
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:52
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.0Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:52 up 17 min,  1 user,  load average: 1.49, 1.51, 1.11
+
+----- VMSTAT -----
+ 1  0      0 3012252 119956 2029536    0    0     0    24 2065 2233  8  3 88  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     4.57%     87.8MiB / 5.736GiB    1.49%     55.8MB / 29.1MB   88.2MB / 0B       1
+nginx-dj-warelio   0.94%     16.93MiB / 5.736GiB   0.29%     67.5MB / 69.5MB   17.4MB / 4.1kB    9
+dj-warelio         35.79%    186.8MiB / 5.736GiB   3.18%     119MB / 110MB     82.4MB / 0B       6
+warelio-pubsub     0.19%     153.3MiB / 5.736GiB   2.61%     8.43kB / 5.87kB   66.1MB / 106kB    38
+warelio-db         20.65%    47.79MiB / 5.736GiB   0.81%     52.1MB / 105MB    66.7MB / 23.3MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:11:57
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.1Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:11:57 up 17 min,  1 user,  load average: 1.61, 1.54, 1.12
+
+----- VMSTAT -----
+ 0  0      0 3016372 120028 2029584    0    0     0     0 3417 4225 17  5 78  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     3.53%     87.04MiB / 5.736GiB   1.48%     56.3MB / 29.4MB   88.2MB / 0B       1
+nginx-dj-warelio   0.70%     16.7MiB / 5.736GiB    0.28%     68MB / 70MB       17.4MB / 4.1kB    9
+dj-warelio         104.86%   186.6MiB / 5.736GiB   3.18%     120MB / 111MB     82.4MB / 0B       6
+warelio-pubsub     1.15%     153.4MiB / 5.736GiB   2.61%     8.43kB / 5.87kB   66.1MB / 106kB    38
+warelio-db         20.41%    49.77MiB / 5.736GiB   0.85%     52.4MB / 106MB    66.7MB / 23.3MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:12:03
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.1Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:12:03 up 17 min,  1 user,  load average: 1.59, 1.54, 1.12
+
+----- VMSTAT -----
+ 0  0      0 3025716 120380 2029628    0    0     0  1188 2718 3731  3  3 91  2  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.18%     87.42MiB / 5.736GiB   1.49%     56.4MB / 29.5MB   88.5MB / 0B       1
+nginx-dj-warelio   0.32%     16.85MiB / 5.736GiB   0.29%     68.2MB / 70.2MB   17.4MB / 4.1kB    9
+dj-warelio         48.95%    187.2MiB / 5.736GiB   3.19%     120MB / 111MB     82.4MB / 0B       6
+warelio-pubsub     0.94%     154MiB / 5.736GiB     2.62%     8.57kB / 6.01kB   66.1MB / 106kB    38
+warelio-db         10.96%    48.38MiB / 5.736GiB   0.82%     52.6MB / 106MB    66.7MB / 23.7MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:12:09
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.1Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:12:09 up 17 min,  1 user,  load average: 1.54, 1.53, 1.12
+
+----- VMSTAT -----
+ 0  0      0 3030324 120452 2029704    0    0     0     0  946  859  6  2 92  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     2.37%     87.04MiB / 5.736GiB   1.48%     56.4MB / 29.6MB   88.5MB / 0B       1
+nginx-dj-warelio   0.54%     17.17MiB / 5.736GiB   0.29%     68.3MB / 70.3MB   17.4MB / 4.1kB    9
+dj-warelio         70.68%    186.8MiB / 5.736GiB   3.18%     120MB / 111MB     82.4MB / 0B       6
+warelio-pubsub     0.82%     153MiB / 5.736GiB     2.61%     8.57kB / 6.01kB   66.1MB / 106kB    38
+warelio-db         3.89%     49.4MiB / 5.736GiB    0.84%     52.7MB / 106MB    66.7MB / 23.7MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:13:20
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       1.0Gi       2.9Gi        47Mi       2.1Gi       4.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:13:20 up 18 min,  1 user,  load average: 1.66, 1.55, 1.13
+
+----- VMSTAT -----
+ 1  0      0 3037976 120460 2029736    0    0     0     0 1272 1046  9  2 89  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+warelio-locust     1.90%     86.8MiB / 5.736GiB    1.48%     56.5MB / 29.6MB   88.5MB / 0B       1
+nginx-dj-warelio   0.50%     17.13MiB / 5.736GiB   0.29%     68.3MB / 70.3MB   17.4MB / 4.1kB    9
+dj-warelio         38.55%    186.3MiB / 5.736GiB   3.17%     121MB / 111MB     82.4MB / 0B       6
+warelio-pubsub     0.26%     153.7MiB / 5.736GiB   2.62%     8.57kB / 6.01kB   66.1MB / 106kB    38
+warelio-db         4.89%     49.91MiB / 5.736GiB   0.85%     52.7MB / 106MB    66.7MB / 23.8MB   8
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:13:26
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       999Mi       2.9Gi        47Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:13:26 up 18 min,  1 user,  load average: 1.53, 1.53, 1.12
+
+----- VMSTAT -----
+ 0  0      0 3090280 120808 2027832    0    0     0    48  713  795  0  1 99  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+nginx-dj-warelio   0.00%     15.68MiB / 5.736GiB   0.27%     68.3MB / 70.3MB   17.4MB / 4.1kB    9
+dj-warelio         0.04%     185.7MiB / 5.736GiB   3.16%     121MB / 111MB     82.4MB / 0B       6
+warelio-pubsub     0.39%     153.6MiB / 5.736GiB   2.62%     8.57kB / 6.01kB   66.1MB / 106kB    38
+warelio-db         0.03%     47.06MiB / 5.736GiB   0.80%     52.8MB / 106MB    66.7MB / 24.2MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:12:26
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       973Mi       3.0Gi        47Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:12:26 up 18 min,  1 user,  load average: 1.40, 1.50, 1.12
+
+----- VMSTAT -----
+ 0  0      0 3108524 120964 2027692    0    0     4  8092 3263 4828  3  2 93  2  0  0
+
+----- DOCKER CONTAINERS -----
+NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+dj-warelio       0.02%     185.4MiB / 5.736GiB   3.16%     121MB / 111MB     82.4MB / 0B       6
+warelio-pubsub   0.25%     153.1MiB / 5.736GiB   2.61%     8.57kB / 6.01kB   66.1MB / 106kB    38
+warelio-db       0.03%     47.05MiB / 5.736GiB   0.80%     52.8MB / 106MB    66.7MB / 24.2MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:12:32
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       982Mi       3.0Gi        47Mi       2.0Gi       4.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:12:32 up 18 min,  1 user,  load average: 1.29, 1.48, 1.11
+
+----- VMSTAT -----
+ 0  0      0 3103216 121036 2027708    0    0     0     0  465  491  0  0 100  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+dj-warelio       0.07%     185.7MiB / 5.736GiB   3.16%     121MB / 111MB     82.4MB / 0B       6
+warelio-pubsub   0.33%     153.7MiB / 5.736GiB   2.62%     8.71kB / 6.15kB   66.1MB / 106kB    38
+warelio-db       0.03%     47.58MiB / 5.736GiB   0.81%     52.8MB / 106MB    66.7MB / 24.2MB   7
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:12:37
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       789Mi       3.1Gi        32Mi       2.0Gi       5.0Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:12:37 up 18 min,  1 user,  load average: 1.19, 1.45, 1.10
+
+----- VMSTAT -----
+ 0  0      0 3300540 121324 2011344    0    0     0     0  442  534  0  0 100  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+warelio-pubsub   0.27%     153.2MiB / 5.736GiB   2.61%     8.78kB / 6.21kB   66.1MB / 147kB   38
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:12:42
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       760Mi       3.2Gi        32Mi       2.0Gi       5.0Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:12:42 up 18 min,  1 user,  load average: 1.09, 1.43, 1.10
+
+----- VMSTAT -----
+ 1  0      0 3425596 121396 1985916    0    0     0     0 1339 2083  0  1 99  0  0  0
+
+----- DOCKER CONTAINERS -----
+NAME      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O   BLOCK I/O   PIDS
+
+----- END OF SAMPLE -----
+
+==================================================
+TIMESTAMP: 2026-12-10 12:12:46
+==================================================
+
+----- SYSTEM MEMORY -----
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       629Mi       3.3Gi       3.5Mi       2.0Gi       5.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+----- CPU LOAD -----
+ 12:12:46 up 18 min,  1 user,  load average: 1.00, 1.40, 1.09
+
+----- VMSTAT -----
