@@ -27,3 +27,6 @@ celerybeat.pid
 
 # Load test
 performance_testing/
+
+# profiling
+profiling/
