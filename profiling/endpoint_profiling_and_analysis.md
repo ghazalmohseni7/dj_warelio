@@ -1,0 +1,447 @@
+# Warelio – Performance Profiling
+
+## 1. Overview
+
+This directory contains profiling reports and their analysis for the Warelio project.
+
+The purpose of profiling is to identify where execution time is spent inside individual endpoints, understand potential bottlenecks, and decide which parts of the application may need optimization.
+
+Profiling is performed separately from load testing:
+
+- **Profiling:** Windows, local virtual environment, Development Settings.
+- **Load Testing:** Docker Compose, WSL, production-like settings, Locust.
+
+Because these environments are different, profiling results should not be directly compared with load-testing response times.
+
+## 2. Profiling Environment
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| Python | 3.13 |
+| Framework | Django |
+| API Framework | Django REST Framework |
+| Database | PostgreSQL |
+| Database Driver | psycopg2 |
+| Profiler | Pyinstrument |
+| Environment | Local virtual environment |
+| Django Settings | Development Settings |
+
+## 3. How to Read a Pyinstrument Report
+
+When opening a profiling HTML report, focus on these sections:
+
+### 3.1. Session Information
+
+At the beginning of the report, check:
+
+- **Total profiling duration:** How long the profiling session lasted.
+- **Sample count:** Number of samples collected by the profiler.
+- **CPU time:** CPU time reported by the profiler.
+
+A low sample count means the report has limited detail. For short-running endpoints, repeat the profiling session or profile multiple requests to collect more samples.
+
+Remember that profiling duration is not necessarily identical to the actual HTTP response time measured by a load-testing tool.
+
+### 3.2. Call Stack
+
+The Call Stack displays the execution path of the application.
+
+Start from the endpoint and follow the nested functions to understand which operations consume time.
+
+For example:
+
+`TokenObtainPairView.post()`
+→ `TokenObtainPairSerializer.validate()`
+→ `authenticate()`
+→ `User.check_password()`
+→ `pbkdf2_hmac()`
+
+This path helps identify which part of the request is responsible for the observed execution time.
+
+### 3.3. Inclusive Time vs. Self Time
+
+**Inclusive Time**
+
+The total time spent inside a function, including the time spent in its child functions.
+
+For example, if `validate()` calls `authenticate()`, and `authenticate()` calls `check_password()`, the inclusive time of `validate()` includes the execution time of all these nested functions.
+
+**Self Time**
+
+The time spent directly inside a function, excluding the time spent in its child functions.
+
+Use these values differently:
+
+- High Inclusive Time helps identify expensive execution paths.
+- High Self Time helps identify functions that directly consume execution time.
+
+Do not add the Inclusive Time of a parent function to the Inclusive Time of its children. Their execution times overlap.
+
+### 3.4. Timeline
+
+The timeline provides a sampled view of execution over time.
+
+It is useful for understanding when certain functions were executed, but it is not an exact trace of every Python instruction.
+
+### 3.5. What to Look For
+
+Pay particular attention to:
+
+- Database queries and connection establishment.
+- Password hashing and verification.
+- Serialization and validation.
+- External API or network operations.
+- Imports and lazy initialization.
+- Repeated function calls.
+- Expensive loops and data processing.
+- Functions with high Self Time or Inclusive Time.
+
+A function taking a long time is not automatically a performance problem. Some operations, such as password hashing, are intentionally computationally expensive for security reasons.
+
+---
+
+## 4. Profiling Analysis Checklist
+
+Use this checklist for every endpoint you profile. Record the answers in the endpoint's analysis section.
+
+### 4.1. Session Information
+
+| Question | What to check |
+|---|---|
+| What is the total profiling duration? | Session duration |
+| How many samples were collected? | Sample count |
+| What is the CPU time? | CPU time |
+
+### 4.2. Expensive Functions
+
+| Question | What to check |
+|---|---|
+| What are the three most expensive functions? | Functions with the highest relevant execution times |
+| Which function has the highest Self Time? | Direct execution cost |
+| Which execution path has the highest Inclusive Time? | Expensive nested call path |
+
+### 4.3. Database Operations
+
+| Question | What to check |
+|---|---|
+| Are there database operations? | ORM calls, QuerySet evaluation, SQL execution |
+| Was a new database connection established? | `connect()`, `get_new_connection()`, `psycopg2.connect()` |
+
+### 4.4. Initialization and Repeated Execution
+
+| Question | What to check |
+|---|---|
+| Did an Import or Initialization happen? | Import-related functions, module loading, lazy initialization |
+| Does this cost also exist during the second execution? | Compare the first request with subsequent requests |
+
+To answer the last question, profile multiple consecutive requests rather than relying on a single execution.
+
+### 4.5. Optimization Decision
+
+| Question | What to consider |
+|---|---|
+| Is the bottleneck actually optimizable? | Is the cost avoidable, unnecessary, or caused by inefficient implementation? |
+| Is the cost intentional? | Security-related operations may be expensive by design. |
+| Is there enough evidence? | Repeat the measurement and compare results before changing code. |
+
+Not every expensive function should be optimized. First understand why the operation exists and whether reducing its execution time would introduce other problems.
+
+---
+
+# 5. Endpoint Profiling Reports
+
+## 5.1. JWT Create
+
+**Endpoint:** `/auth/jwt/create/`
+
+**Report:** `1.534s _auth_jwt_create_ 1797173669.html`
+
+### Session Information
+
+| Metric | Result |
+|---|---:|
+| Total profiling duration | 1.534 s |
+| Sample count | 85 |
+| CPU time | 1.406 s |
+
+### Main Execution Path
+
+`TokenObtainPairView.post()`
+→ `TokenObtainPairSerializer.is_valid()`
+→ `run_validation()`
+→ `validate()`
+→ `authenticate()`
+→ `ModelBackend.authenticate()`
+→ `User.check_password()`
+→ `pbkdf2_hmac()`
+
+### Main Findings
+
+#### 1. Password Verification
+
+`pbkdf2_hmac()` consumed approximately **1.148 seconds**, which is about **74.8%** of the total profiling duration.
+
+This is the most significant direct execution cost in this report.
+
+Password hashing is intentionally computationally expensive. Its purpose is to make password guessing attacks more difficult.
+
+**What to check:**
+
+- Django's `PASSWORD_HASHERS` setting.
+- The password hasher used by the user model.
+- The configured number of iterations for the password hasher.
+- Whether password verification is being performed more than once per request.
+
+**Possible action:**
+
+- Make sure password verification is not accidentally repeated.
+- Do not reduce PBKDF2 iterations just to improve endpoint performance.
+- If the cost is expected, document it as an intentional security-related cost rather than treating it as an ordinary optimization target.
+
+#### 2. Lazy Import of SimpleJWT Backend
+
+The report shows approximately **0.325 seconds** spent in the import and initialization path associated with SimpleJWT's token backend.
+
+The relevant functions include:
+
+- `get_token_backend()`
+- `token_backend`
+- `import_string()`
+- `cached_import()`
+- `import_module()`
+
+This suggests that loading the token backend for the first time contributes a noticeable amount of execution time.
+
+**What to check:**
+
+- Whether the cost appears only on the first request.
+- Whether subsequent requests reuse the already-loaded module and backend.
+- Whether application startup and module initialization are being included in the measured request.
+
+**Possible action:**
+
+- Profile multiple consecutive requests.
+- Compare the first request with the second and later requests.
+- If this is only a first-use cost, consider whether initialization should happen during application startup instead of during the first user request.
+
+Do not introduce eager initialization without measuring its effect on startup time and actual request latency.
+
+#### 3. RefreshToken String Conversion
+
+`RefreshToken.__str__()` consumed approximately **0.327 seconds** in the report's call tree.
+
+This is another expensive section worth inspecting, particularly because token generation and serialization should not be assumed to be free.
+
+**What to check:**
+
+- The call path that leads to `RefreshToken.__str__()`.
+- Whether the token backend initialization is included in this time.
+- Whether this cost remains after the first request.
+- Whether token generation or encoding is being performed unnecessarily more than once.
+
+**Possible action:**
+
+- Compare repeated requests.
+- Inspect the token creation flow before changing anything.
+- Avoid changing token behavior or security settings without understanding the underlying cost.
+
+### JWT Create – Checklist Results
+
+| Question | Finding |
+|---|---|
+| Total profiling duration | 1.534 s |
+| Sample count | 85 |
+| CPU time | 1.406 s |
+| Three expensive functions / sections | `pbkdf2_hmac()`, SimpleJWT backend import path, `RefreshToken.__str__()` |
+| Highest Self Time | `pbkdf2_hmac()` |
+| Highest Inclusive Time | Authentication and password-verification execution path |
+| Database operations? | Authentication involves user lookup; the report does not establish a separate database timing breakdown. |
+| New database connection? | Not established as a significant cost in this report. |
+| Import or Initialization? | Yes, SimpleJWT backend lazy import and initialization. |
+| Does the cost exist in the second execution? | Not tested yet. |
+| Is the bottleneck optimizable? | Some initialization overhead may be avoidable; password verification is intentional and should not be weakened for performance. |
+
+### Next Steps for JWT Create
+
+1. Profile the endpoint several times in the same application process.
+2. Compare the first request with subsequent requests.
+3. Check whether SimpleJWT import and initialization disappear from the later reports.
+4. Check whether `pbkdf2_hmac()` remains the dominant cost.
+5. Confirm that password verification happens only once.
+6. Do not change password hashing parameters merely to reduce response time.
+
+---
+
+## 5.2. JWT Refresh
+
+**Endpoint:** `/auth/jwt/refresh/`
+
+**Report:** `0.059s _auth_jwt_refresh_ 1797175607.html`
+
+### Session Information
+
+| Metric | Result |
+|---|---:|
+| Total profiling duration | 0.0594 s |
+| Sample count | 9 |
+| CPU time | 0.0156 s |
+
+**Important:** This report contains only 9 samples. Its results are preliminary and should be confirmed with repeated profiling.
+
+### Main Execution Path
+
+`TokenRefreshView.post()`
+→ `TokenRefreshSerializer.is_valid()`
+→ `run_validation()`
+→ `validate()`
+→ `UserManager.get()`
+→ `QuerySet.get()`
+→ QuerySet evaluation
+→ Database connection and SQL execution
+
+### Main Findings
+
+#### 1. Database Connection Establishment
+
+The report shows approximately **0.0481 seconds (48.1 ms)** spent in the database connection path:
+
+- `ensure_connection()`
+- `connect()`
+- `get_new_connection()`
+- `psycopg2.connect()`
+
+This is approximately 81% of the total profiling duration.
+
+The connection establishment cost is significantly higher than the SQL execution time in this report.
+
+**What to check:**
+
+- Django's `DATABASES` configuration.
+- The `CONN_MAX_AGE` setting.
+- Whether persistent database connections are enabled.
+- Whether each request is establishing a new database connection.
+- Whether the profiling process is reusing an existing connection.
+
+**Possible action:**
+
+- Test the endpoint with repeated requests in the same process.
+- Compare the first request with subsequent requests.
+- If a new connection is being created for every request, investigate whether persistent connections are appropriate for the deployment setup.
+- Review Django's connection lifecycle and database configuration before changing anything.
+
+Do not assume that increasing `CONN_MAX_AGE` is automatically the correct solution. Its suitability depends on the deployment model and connection management strategy.
+
+#### 2. SQL Execution
+
+The report shows approximately **0.00354 seconds (3.54 ms)** spent in SQL execution.
+
+This is a relatively small part of the total profiling duration.
+
+**What to check:**
+
+- The actual SQL query generated by the ORM.
+- Whether the query retrieves only the required data.
+- Whether unnecessary fields are being loaded.
+- Whether the query uses appropriate indexes.
+- The database query plan using PostgreSQL's `EXPLAIN` or `EXPLAIN ANALYZE`, when appropriate.
+
+**Possible action:**
+
+At this stage, there is no strong evidence that SQL execution itself is the main bottleneck.
+
+Do not add indexes or rewrite the query without evidence from the generated SQL and query plan.
+
+#### 3. ORM Query Evaluation
+
+The report includes:
+
+- `UserManager.get()`
+- `QuerySet.get()`
+- `_fetch_all()`
+- SQL compiler functions
+
+These functions are part of Django ORM's query evaluation process.
+
+**What to check:**
+
+- Which user lookup is performed during token refresh.
+- Whether the lookup is necessary for the current token configuration.
+- Whether the ORM query is retrieving more information than required.
+- Whether the same user is queried multiple times during one request.
+
+**Possible action:**
+
+Only consider changing the query if repeated profiling or SQL inspection reveals unnecessary database work.
+
+### JWT Refresh – Checklist Results
+
+| Question | Finding |
+|---|---|
+| Total profiling duration | 0.0594 s |
+| Sample count | 9 |
+| CPU time | 0.0156 s |
+| Three expensive functions / sections | `psycopg2.connect()`, database connection initialization path, ORM QuerySet evaluation |
+| Highest Self Time | `psycopg2.connect()` is the most prominent direct cost in the reported tree. |
+| Highest Inclusive Time | Database connection establishment path (`ensure_connection()` → `connect()` → `get_new_connection()` → `psycopg2.connect()`) |
+| Database operations? | Yes, the user lookup triggers ORM query evaluation and SQL execution. |
+| New database connection? | Yes, the report shows `psycopg2.connect()`. |
+| Import or Initialization? | No significant import or module initialization cost was identified in the reported findings. |
+| Does the cost exist in the second execution? | Not tested yet. |
+| Is the bottleneck optimizable? | Potentially. Connection reuse and connection lifecycle should be investigated first. SQL optimization is not currently supported by the measurements. |
+
+### Next Steps for JWT Refresh
+
+1. Repeat the profiling session to collect more samples.
+2. Send multiple consecutive refresh requests in the same process.
+3. Compare the first request with subsequent requests.
+4. Check whether `psycopg2.connect()` still appears in subsequent requests.
+5. Inspect `CONN_MAX_AGE` and Django's database connection lifecycle.
+6. Inspect the generated SQL only if database query execution becomes a significant cost.
+7. Avoid premature query or index optimization based on this report.
+
+---
+
+# 6. Comparing Profiling Results
+
+When profiling an endpoint before and after an optimization, keep the following conditions as consistent as possible:
+
+- Same machine.
+- Same Python version.
+- Same Django settings.
+- Same database configuration.
+- Same database state and similar data volume.
+- Same request payload.
+- Same authentication state.
+- Same profiling method.
+- Similar application warm-up conditions.
+
+For more reliable comparisons:
+
+1. Run the endpoint multiple times.
+2. Separate cold-start measurements from warm-request measurements.
+3. Collect enough samples.
+4. Compare the same metrics across runs.
+5. Record the code changes between measurements.
+
+A single profiling report is useful for discovering possible bottlenecks, but repeated measurements are necessary before concluding that a bottleneck is persistent.
+
+## 7. Important Notes
+
+- Pyinstrument is a sampling profiler. It does not record every Python instruction.
+- Profiler overhead can affect measured execution time.
+- Inclusive Time includes child function execution time.
+- Do not add parent and child Inclusive Times together.
+- A high Self Time does not automatically mean that a function should be optimized.
+- Security-related operations such as password hashing may be intentionally expensive.
+- Database connection establishment and SQL query execution are different costs.
+- Profiling individual requests does not measure concurrent-user behavior. Use Locust for load, spike, stress, and capacity testing.
+
+## 8. Current Conclusion
+
+The first profiling results suggest two different areas worth investigating:
+
+- **JWT Create:** Password verification is the dominant cost, while SimpleJWT lazy initialization may contribute additional first-request overhead.
+- **JWT Refresh:** Database connection establishment is the dominant observed cost, while SQL execution is comparatively small.
+
+The next step is to repeat both profiling sessions and distinguish first-request overhead from recurring request costs before implementing optimizations.
