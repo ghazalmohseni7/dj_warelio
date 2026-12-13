@@ -2,6 +2,7 @@ import sys
 
 sys.path.append('..')
 from dj_warelio.settings.common import *
+from utils.pyinstrument_file_name import get_pyinstrument_filename
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-xl#-%@z_jcf7itq$@8p-!r+=k5rm^6_gt2!_f6oxn^zmu*3d$h'
@@ -26,6 +27,7 @@ DATABASES = {
 
 MIDDLEWARE.append("pyinstrument.middleware.ProfilerMiddleware")
 PYINSTRUMENT_PROFILE_DIR = 'profiling/profiles'
+PYINSTRUMENT_FILENAME_CALLBACK = get_pyinstrument_filename
 '''
 1- python manage.py migrate
 2- python manage.py createsuperuser
