@@ -1363,6 +1363,154 @@ Therefore, response rendering does not currently appear to be a significant opti
 10. Compare total profiling duration, authentication time, QuerySet evaluation, and serialization time with the current baseline.
 
 ---
+### 5.7. StockEntry Retrieve
+
+Two profiling reports were collected for the StockEntry retrieve endpoint using two different object IDs (`10` and `15`) to compare their execution paths and identify potential bottlenecks.
+
+#### Session Information
+
+| Metric | Request 1 (`10`) | Request 2 (`15`) |
+|---|---:|---:|
+| Total profiling duration | 81.89 ms | 99.36 ms |
+| CPU time | 31.25 ms | 62.50 ms |
+| Sample count | 25 | 29 |
+| Authentication | 56.02 ms | 70.30 ms |
+| Retrieve | 22.16 ms | 26.33 ms |
+| Serializer | 15.85 ms | 17.98 ms |
+
+#### Main Execution Path
+
+The main execution path in both reports follows the same structure:
+
+```text
+DRF dispatch
+├── initial()
+│   └── perform_authentication()
+│       └── JWTAuthentication.authenticate()
+│           └── get_user()
+│               └── Database connection
+│
+└── retrieve()
+    ├── get_object()
+    │   └── get_object_or_404()
+    │       └── Database query
+    │
+    └── serializer.data
+        └── to_representation()
+            └── Related object access
+                └── Additional database queries
+```
+
+#### Main Findings
+
+##### 1. Database Connection During Authentication
+
+Authentication is the most expensive part of both requests.
+
+| Operation | Request 1 | Request 2 |
+|---|---:|---:|
+| Total authentication | 56.02 ms | 70.30 ms |
+| Database connection establishment | 50.99 ms | 65.95 ms |
+| User lookup SQL execution | 3.03 ms | 2.35 ms |
+
+Most of the authentication time is spent establishing a PostgreSQL connection rather than executing the user lookup query.
+
+The connection path includes:
+
+```text
+get_user()
+└── execute_sql()
+    └── cursor()
+        └── ensure_connection()
+            └── connect()
+                └── get_new_connection()
+                    └── psycopg2.connect()
+```
+
+The actual SQL execution takes only a few milliseconds, while connection establishment accounts for most of the time.
+
+This behavior is consistent with the results observed in other profiled endpoints and should be investigated at the database connection configuration and lifecycle level.
+
+##### 2. StockEntry Retrieval Query
+
+The `get_object()` operation takes approximately:
+
+- Request 1: 6.31 ms
+- Request 2: 8.35 ms
+
+The actual SQL execution takes approximately 4–5 ms in both reports.
+
+No significant bottleneck was identified in the main StockEntry retrieval query.
+
+##### 3. Serializer and Related Object Queries
+
+Serialization takes a noticeable amount of time, even though the endpoint retrieves only one StockEntry instance.
+
+| Operation | Request 1 | Request 2 |
+|---|---:|---:|
+| Total serialization | 15.85 ms | 17.98 ms |
+
+The profiler shows multiple calls following this pattern:
+
+```text
+to_representation()
+└── get_attribute()
+    └── Related descriptor
+        └── get_object()
+            └── QuerySet evaluation
+                └── execute_sql()
+```
+
+This indicates that accessing some related fields during serialization triggers additional database queries.
+
+These queries are likely caused by lazy loading of related objects.
+
+Potential optimization:
+
+- Review the related fields accessed by the serializer.
+- Use `select_related()` for appropriate ForeignKey and OneToOne relationships.
+- Use `prefetch_related()` for appropriate ManyToMany and reverse ForeignKey relationships.
+- Compare the number of executed queries before and after the changes.
+
+The exact relationships responsible for these queries should be identified by inspecting the serializer and queryset implementation.
+
+##### 4. Serializer Field Initialization
+
+Some profiling time is also spent in DRF serializer internals, including:
+
+- `_readable_fields`
+- `get_fields()`
+- `build_field()`
+- `get_field_info()`
+
+These operations are related to preparing serializer fields and accessing their metadata.
+
+They contribute to the serialization overhead, but the additional related-object queries should be investigated first.
+
+##### 5. Response Rendering
+
+No significant response-rendering cost was observed in either report.
+
+#### Summary
+
+The profiling results identify two main areas worth investigating:
+
+| Priority | Area | Observation |
+|---|---|---|
+| High | Database connection | Connection establishment dominates authentication time. |
+| Medium | Related object queries | Serializer accesses trigger additional database queries. |
+| Low | Serializer internals | Some time is spent preparing serializer fields. |
+| Low | Main retrieve query | The primary StockEntry query takes only a few milliseconds. |
+
+#### Next Steps
+
+- [ ] Investigate database connection lifecycle and persistent connection settings.
+- [ ] Review the StockEntry serializer and identify related fields that trigger additional queries.
+- [ ] Evaluate `select_related()` and `prefetch_related()` where appropriate.
+- [ ] Profile the endpoint again after applying optimizations.
+- [ ] Compare execution time and database query count before and after changes.
+
+**Note:** These reports were collected from individual requests and contain a relatively small number of profiler samples. They are useful for identifying expensive execution paths, but further testing under repeated requests and concurrent load is required for reliable performance conclusions.
 # 6. Comparing Profiling Results
 
 When profiling an endpoint before and after an optimization, keep the following conditions as consistent as possible:
