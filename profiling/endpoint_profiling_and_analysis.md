@@ -1075,7 +1075,294 @@ Therefore, response rendering does not currently appear to be a significant opti
 7. Measure SQL query count before and after queryset changes.
 8. Run Pyinstrument again after each optimization.
 9. Compare total profiling duration, authentication time, object retrieval time, and serialization time with the current baseline.
+---
+## 5.6. Product List
 
+**Endpoint:** `/productvs/`
+
+**Reports:**
+- `20261214_210038_GET_0.0769960880279541_productvs_.html`
+- `20261214_210106_GET_0.10530948638916016_productvs_.html`
+
+### Session Information
+
+| Metric | Report 1 | Report 2 |
+|---|---:|---:|
+| Total profiling duration | 0.0770 s | 0.1053 s |
+| Sample count | 23 | 26 |
+| CPU time | 0.0313 s | 0.0625 s |
+
+**Important:** Both reports contain a relatively low number of samples. Although they show a similar execution pattern, additional profiling sessions are recommended to confirm the results.
+
+### Main Execution Path
+
+The main execution path for this endpoint is:
+
+`ProductViewSets.dispatch()`
+→ `initial()`
+→ `perform_authentication()`
+→ `JWTAuthentication.authenticate()`
+→ `get_user()`
+→ `UserManager.get()`
+→ Database connection and user lookup
+
+After authentication, the list operation is executed:
+
+`ProductViewSets.list()`
+→ `ListSerializer.data`
+→ `ListSerializer.to_representation()`
+→ `ProductSerializer.to_representation()`
+→ Nested serializers (`SupplierSerializer`, `CategorySerializer`)
+→ Response rendering
+
+### Main Findings
+
+#### 1. Database Connection Establishment During Authentication
+
+Authentication is the most expensive part of the endpoint in both reports.
+
+The authentication path consumes approximately:
+
+- **54.66 ms** in Report 1.
+- **77.74 ms** in Report 2.
+
+This accounts for approximately 71.0% and 73.8% of the respective total profiling durations.
+
+The relevant execution path is:
+
+`APIView.initial()`
+→ `perform_authentication()`
+→ `request.user`
+→ `_authenticate()`
+→ `JWTAuthentication.authenticate()`
+→ `get_user()`
+→ `UserManager.get()`
+→ `QuerySet.get()`
+→ `QuerySet._fetch_all()`
+→ `SQLCompiler.execute_sql()`
+→ `DatabaseWrapper.ensure_connection()`
+→ `DatabaseWrapper.connect()`
+→ `DatabaseWrapper.get_new_connection()`
+→ `psycopg2.connect()`
+
+The database connection establishment path accounts for approximately:
+
+- **51.14 ms** in Report 1.
+- **73.20 ms** in Report 2.
+
+The actual SQL execution time for the user lookup is comparatively small:
+
+- Approximately **4.37 ms** in Report 1.
+- Approximately **3.54 ms** in Report 2.
+
+Therefore, most of the observed authentication overhead comes from establishing a database connection rather than executing the user lookup query itself.
+
+**What to check:**
+
+- Django's `DATABASES` configuration.
+- The `CONN_MAX_AGE` setting.
+- Whether persistent database connections are enabled.
+- Whether a new database connection is established for each request.
+- How the Django Development Server manages database connections across requests.
+- Whether the application reuses existing database connections.
+- Whether the connection lifecycle differs between the profiling environment and the production-like deployment environment.
+
+**Possible action:**
+
+- Profile multiple consecutive requests in the same application process.
+- Compare the first request with subsequent requests.
+- Check whether `psycopg2.connect()` appears in every report.
+- Inspect Django's database connection lifecycle.
+- Investigate whether persistent connections are appropriate for the deployment environment.
+- Compare connection behavior between the development server and the production-like application server.
+
+Do not assume that increasing `CONN_MAX_AGE` is automatically the correct solution. First determine why new connections are being established and how the application manages connections across requests.
+
+#### 2. Product QuerySet Evaluation and SQL Execution
+
+The Product QuerySet evaluation path takes approximately:
+
+- **7.38 ms** in Report 1.
+- **10.39 ms** in Report 2.
+
+The corresponding SQL execution path takes approximately:
+
+- **5.39 ms** in Report 1.
+- **6.40 ms** in Report 2.
+
+The execution path includes:
+
+- `QuerySet.__iter__()`
+- `QuerySet._fetch_all()`
+- `ModelIterable.__iter__()`
+- `SQLCompiler.execute_sql()`
+- `CursorDebugWrapper.execute()`
+- `SQLCompiler.as_sql()`
+
+The SQL execution time is relatively small compared with the authentication and database connection establishment overhead.
+
+The second report also shows `get_related_selections()` during SQL query preparation, indicating that related-object selections are included in the query.
+
+**What to check:**
+
+- The queryset returned by `get_queryset()`.
+- The generated SQL query.
+- Whether the queryset retrieves only the required records and fields.
+- Whether related objects are already loaded using `select_related()`.
+- Whether filtering and ordering introduce unnecessary database operations.
+- The query plan using PostgreSQL's `EXPLAIN` or `EXPLAIN ANALYZE`, when appropriate.
+
+**Possible action:**
+
+- Inspect the generated SQL and the current queryset.
+- Verify that the existing related-object loading strategy matches the serializer requirements.
+- Check the query plan if SQL execution becomes a significant cost.
+- Avoid adding indexes or rewriting the queryset without evidence that the query itself is expensive.
+
+At this stage, there is no strong evidence that the initial Product QuerySet is the main performance bottleneck.
+
+#### 3. Serialization and Nested Serializers
+
+The `list()` operation consumes approximately:
+
+- **19.45 ms** in Report 1.
+- **24.59 ms** in Report 2.
+
+The nested serialization path accounts for approximately:
+
+- **12.07 ms** in Report 1.
+- **14.20 ms** in Report 2.
+
+The main execution path is:
+
+`ListSerializer.to_representation()`
+→ `ProductSerializer.to_representation()`
+→ `SupplierSerializer.to_representation()`
+→ `CategorySerializer.to_representation()`
+
+The reports also show calls to:
+
+- `get_attribute()`
+- `to_representation()`
+- `_readable_fields`
+- `get_fields()`
+
+These functions are part of Django REST Framework's field resolution and serialization process.
+
+This indicates that nested serializers contribute to the execution time of the endpoint.
+
+However, their execution time is relatively small compared with authentication.
+
+**What to check:**
+
+- The `ProductSerializer`.
+- The nested `SupplierSerializer` and `CategorySerializer`.
+- Whether all nested fields are required by the API response.
+- Whether related objects are loaded efficiently by the original queryset.
+- Whether serializer methods perform unnecessary computations.
+- Whether repeated field access introduces avoidable overhead.
+
+**Possible action:**
+
+- Inspect the nested serializers and their fields.
+- Verify that the queryset loads the required related objects.
+- Avoid unnecessary serializer computations.
+- Do not remove response fields or change the API structure without checking the actual requirements.
+- Profile the endpoint again after any changes.
+
+The current reports do not provide strong evidence that serialization needs immediate optimization.
+
+#### 4. Authentication vs. Product List
+
+Comparing the two main execution stages:
+
+| Operation | Report 1 | Report 2 |
+|---|---:|---:|
+| Authentication (`initial()`) | 54.66 ms | 77.74 ms |
+| Product list (`list()`) | 19.45 ms | 24.59 ms |
+| Product QuerySet evaluation | 7.38 ms | 10.39 ms |
+| Product serialization | 12.07 ms | 14.20 ms |
+| Response rendering | 0.98 ms | Negligible |
+
+Authentication takes considerably more time than the actual Product list operation.
+
+The main performance bottleneck is database connection establishment during JWT authentication.
+
+This means that optimizing the Product serializer or queryset alone is unlikely to produce a significant reduction in total request duration while the connection establishment overhead remains.
+
+The authentication and list timings are inclusive execution times. Nested operations are already included in their parent timings and must not be added together.
+
+**Possible action:**
+
+- Investigate database connection reuse first.
+- Then review the Product queryset and serialization if necessary.
+- Re-profile the endpoint after each change to measure the actual impact.
+
+#### 5. Import and Initialization
+
+No significant module import or lazy initialization cost was identified in these two reports.
+
+The most noticeable initialization-related cost is database connection establishment through:
+
+- `ensure_connection()`
+- `connect()`
+- `get_new_connection()`
+- `psycopg2.connect()`
+
+Both reports show this connection establishment path during authentication.
+
+However, these reports alone cannot establish whether a new connection is created for every request or whether the behavior depends on the request thread and connection lifecycle.
+
+**What to check:**
+
+- Whether the application establishes a new connection during every request.
+- Whether subsequent requests reuse an existing connection.
+- Whether the same behavior occurs when using the production-like application server.
+
+**Possible action:**
+
+- Profile several consecutive requests.
+- Compare the connection establishment path across reports.
+- Keep cold-request and warm-request measurements separate.
+
+#### 6. Response Rendering
+
+Response rendering takes approximately **0.98 ms** in Report 1.
+
+No significant response-rendering cost was identified in either report.
+
+Therefore, response rendering does not currently appear to be a significant optimization target.
+
+### Product List – Checklist Results
+
+| Question | Finding |
+|---|---|
+| Total profiling duration | 0.0770 s and 0.1053 s |
+| Sample count | 23 and 26 |
+| CPU time | 0.0313 s and 0.0625 s |
+| Three expensive functions / sections | Database connection establishment during authentication, Product QuerySet evaluation, and nested serialization |
+| Highest Self Time | The underlying database connection operation (`_connect()` / `psycopg2.connect()` path) is the most prominent direct cost. |
+| Highest Inclusive Time | Authentication execution path (`initial()` → `perform_authentication()` → `JWTAuthentication.authenticate()` → `get_user()`). |
+| Database operations? | Yes. User lookup and Product QuerySet evaluation involve database operations. |
+| New database connection? | Yes. Both reports show `get_new_connection()` and the underlying `psycopg2.connect()` operation. |
+| Import or Initialization? | No significant module import or lazy initialization cost was identified. Database connection establishment is the main initialization-related cost. |
+| Does the cost exist in the second execution? | Yes. Both reports show database connection establishment during authentication. However, additional testing is required to establish whether it occurs in every subsequent request. |
+| Is the bottleneck optimizable? | Potentially. Database connection reuse should be investigated first. Product QuerySet and serialization optimization are lower priorities based on the current measurements. |
+
+### Next Steps for Product List
+
+1. Profile multiple consecutive requests in the same application process.
+2. Compare the first request with subsequent requests.
+3. Check whether `psycopg2.connect()` still appears in subsequent reports.
+4. Inspect Django's database connection configuration and connection lifecycle.
+5. Investigate `CONN_MAX_AGE` and persistent connection behavior.
+6. Compare connection behavior between the development server and the production-like application server.
+7. Inspect the Product queryset and generated SQL if further optimization is necessary.
+8. Review the Product serializer and its nested serializers.
+9. Run Pyinstrument again after any optimization.
+10. Compare total profiling duration, authentication time, QuerySet evaluation, and serialization time with the current baseline.
+
+---
 # 6. Comparing Profiling Results
 
 When profiling an endpoint before and after an optimization, keep the following conditions as consistent as possible:
