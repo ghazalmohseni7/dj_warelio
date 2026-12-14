@@ -580,6 +580,221 @@ The current reports alone are not sufficient to conclude that an N+1 query probl
 7. Repeat profiling after any optimization and compare the results with the current baseline.
 8. Avoid premature query or index optimization without sufficient evidence.
 
+---
+
+## 5.3. Stock Entry List
+
+**Endpoint:** `/stockentryvs/`
+
+**Reports:**
+- `20261214_193521_GET_0.5474345684051514_stockentryvs_.html`
+- `20261214_193623_GET_0.5492854118347168_stockentryvs_.html`
+
+### Session Information
+
+| Metric | Report 1 | Report 2 |
+|---|---:|---:|
+| Total profiling duration | 0.5474 s | 0.5493 s |
+| Sample count | 456 | 467 |
+| CPU time | 0.4688 s | 0.3906 s |
+
+Both reports have a similar total profiling duration and a relatively high sample count. This makes the observed execution pattern more useful for identifying potential bottlenecks than a report with only a few samples.
+
+### Main Execution Path
+
+The main execution path for this endpoint is:
+
+`APIView.dispatch()`
+→ `ListModelMixin.list()`
+→ `get_queryset()`
+→ `filter_queryset()`
+→ `get_serializer()`
+→ `serializer.data`
+→ `to_representation()`
+→ Nested serializer representation
+→ Response rendering
+
+Authentication is performed before the list operation:
+
+`APIView.initial()`
+→ `perform_authentication()`
+→ `request.user`
+→ `JWTAuthentication.authenticate()`
+→ `get_user()`
+
+### Main Findings
+
+#### 1. Nested Serialization
+
+The `list()` operation consumed approximately:
+
+- **0.4878 seconds** in Report 1.
+- **0.4938 seconds** in Report 2.
+
+Most of this time was spent inside `serializer.data` and nested `to_representation()` calls.
+
+The nested serialization path alone accounts for approximately:
+
+- **0.4714 seconds** in Report 1.
+- **0.4805 seconds** in Report 2.
+
+This indicates that serialization is the main performance bottleneck in the current reports.
+
+The endpoint does not appear to spend most of its time simply retrieving the initial StockEntry QuerySet. A considerable amount of execution time is spent converting the retrieved objects and their related data into the response representation.
+
+**What to check:**
+
+- The main StockEntry serializer.
+- All nested serializers used by the StockEntry serializer.
+- The number of nested serializer fields and relationships.
+- Whether related objects are accessed repeatedly during serialization.
+- Whether serializer methods or custom fields perform additional database operations.
+- Whether the same related object is accessed more than once while serializing a record.
+
+**Possible action:**
+
+- Inspect the nested serializers and identify which relationships are accessed during serialization.
+- Check whether all nested fields are actually required by the API response.
+- Avoid unnecessary serializer method calls and repeated computations.
+- Review how related objects are loaded by the original queryset.
+- Do not remove response fields or change the API structure just to reduce serialization time without checking the actual requirements.
+
+#### 2. Related Object Access and Possible N+1 Queries
+
+The profiling reports show repeated ORM-related calls inside the nested serialization path, including:
+
+- `get_attribute()`
+- `get_object()`
+- `get()`
+- `filter()`
+- `__len__()`
+- `_fetch_all()`
+
+These calls suggest that nested serializers access related objects while processing StockEntry records.
+
+If these relationships are not loaded efficiently by the original queryset, accessing them during serialization can trigger additional database queries.
+
+This may result in an N+1 query problem, particularly when a nested serializer accesses foreign-key, reverse, or many-to-many relationships for each StockEntry record.
+
+However, Pyinstrument alone does not establish the exact number of SQL queries executed. The repeated ORM calls are an indication that related-object loading should be investigated, not proof that every call results in a separate SQL query.
+
+**What to check:**
+
+- Which related models are accessed by the nested serializers.
+- Whether those relationships are foreign keys, one-to-one, reverse relations, or many-to-many relations.
+- Whether the queryset uses `select_related()` for foreign-key and one-to-one relationships.
+- Whether `prefetch_related()` is appropriate for reverse and many-to-many relationships.
+- The actual number of SQL queries executed during one request.
+- Whether the same related data is queried repeatedly for different StockEntry records.
+
+**Possible action:**
+
+- Inspect the generated SQL queries and measure the query count for this endpoint.
+- Use `select_related()` for suitable single-valued relationships.
+- Use `prefetch_related()` for suitable multi-valued relationships.
+- Compare the query count and execution time before and after changing the queryset.
+- Profile the endpoint again to determine whether the serialization time decreases.
+
+Do not assume that adding `select_related()` or `prefetch_related()` will automatically solve the problem. First identify the relationships that are actually accessed and choose the appropriate loading strategy.
+
+#### 3. QuerySet Evaluation
+
+The initial QuerySet iteration and evaluation path accounts for approximately:
+
+- **0.0164 seconds** in Report 1.
+- **0.0133 seconds** in Report 2.
+
+Compared with the time spent in nested serialization, this is a relatively small part of the request.
+
+This suggests that evaluating the initial StockEntry QuerySet is not the primary bottleneck identified by these reports.
+
+However, this timing should not be interpreted as the total time spent on all database operations during the request. Additional ORM access can occur inside nested serializers, so those operations need to be investigated separately.
+
+**What to check:**
+
+- The queryset returned by `get_queryset()`.
+- Whether unnecessary records or fields are being retrieved.
+- Whether filtering and ordering introduce expensive database operations.
+- Whether related-object queries are executed later during serialization.
+- The actual SQL queries and their execution times.
+
+**Possible action:**
+
+- Inspect the queryset and generated SQL.
+- Check the query plan if a particular SQL query appears expensive.
+- Avoid adding indexes or rewriting the initial queryset unless measurements show that it is necessary.
+- Prioritize investigating related-object loading before treating the initial QuerySet evaluation as the main optimization target.
+
+#### 4. Authentication Overhead
+
+Authentication takes approximately:
+
+- **0.0555 seconds** in Report 1.
+- **0.0513 seconds** in Report 2.
+
+The execution path is:
+
+`perform_authentication()`
+→ `request.user`
+→ `_authenticate()`
+→ `JWTAuthentication.authenticate()`
+→ `get_user()`
+
+Authentication is a noticeable part of the total request duration, but it is considerably smaller than the time spent in the list and serialization operations.
+
+**What to check:**
+
+- The user lookup performed by `JWTAuthentication`.
+- Whether a new database connection is established during authentication.
+- Whether the authentication overhead remains similar across repeated requests.
+- Whether the user lookup is responsible for most of the authentication time.
+
+**Possible action:**
+
+- Compare authentication timing across multiple requests.
+- Inspect the database connection behavior and user lookup.
+- Investigate connection reuse if repeated profiling shows that connection establishment is a recurring cost.
+- Avoid changing authentication behavior or security settings without understanding the underlying cause.
+
+#### 5. Response Rendering
+
+Response rendering takes approximately **1.7 ms** in both reports.
+
+This is a very small part of the total request duration.
+
+Therefore, response rendering does not appear to be a significant performance bottleneck for this endpoint.
+
+**Possible action:**
+
+No optimization is currently necessary in this area.
+
+### Stock Entry List – Checklist Results
+
+| Question | Finding |
+|---|---|
+| Total profiling duration | 0.5474 s and 0.5493 s |
+| Sample count | 456 and 467 |
+| CPU time | 0.4688 s and 0.3906 s |
+| Three expensive functions / sections | Nested serializer representation, related-object access during serialization, and authentication |
+| Highest Self Time | Should be confirmed directly from the Self Time column in the Pyinstrument reports; the main timing figures above describe execution paths and inclusive time. |
+| Highest Inclusive Time | The `list()` → `serializer.data` → nested `to_representation()` execution path |
+| Database operations? | Yes. QuerySet evaluation and ORM-related access are visible in the reports. |
+| New database connection? | No separate recurring connection-establishment cost has been established as a main bottleneck in these reports. |
+| Import or Initialization? | No significant import or initialization cost was identified in the main execution path. |
+| Does the cost exist in the second execution? | Yes. Both reports show a similar total duration and serialization bottleneck. |
+| Is the bottleneck optimizable? | Potentially. Nested serializer work and related-object loading should be investigated first. |
+
+### Next Steps for Stock Entry List
+
+1. Inspect the main StockEntry serializer and all nested serializers.
+2. Identify every relationship accessed during serialization.
+3. Inspect the queryset used by the list endpoint.
+4. Measure the actual SQL query count for the endpoint to confirm or rule out an N+1 query problem.
+5. Review the use of `select_related()` and `prefetch_related()` based on the relationships identified.
+6. Check whether unnecessary nested fields or repeated serializer computations can be avoided.
+7. Profile the endpoint again after each optimization.
+8. Compare total profiling duration, serialization time, and SQL query count with the current baseline.
+
 # 6. Comparing Profiling Results
 
 When profiling an endpoint before and after an optimization, keep the following conditions as consistent as possible:
