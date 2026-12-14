@@ -582,7 +582,7 @@ The current reports alone are not sufficient to conclude that an N+1 query probl
 
 ---
 
-## 5.3. Stock Entry List
+## 5.4. Stock Entry List
 
 **Endpoint:** `/stockentryvs/`
 
@@ -794,6 +794,287 @@ No optimization is currently necessary in this area.
 6. Check whether unnecessary nested fields or repeated serializer computations can be avoided.
 7. Profile the endpoint again after each optimization.
 8. Compare total profiling duration, serialization time, and SQL query count with the current baseline.
+
+---
+
+## 5.5. Inventory Retrieve
+
+**Endpoint:** `/inventoryvs/<id>/`
+
+**Reports:**
+- `20261214_204552_GET_0.07306694984436035_inventoryvs_2_.html`
+- `20261214_204714_GET_0.08504605293273926_inventoryvs_3_.html`
+
+### Session Information
+
+| Metric | Report 1 | Report 2 |
+|---|---:|---:|
+| Total profiling duration | 0.0731 s | 0.0850 s |
+| Sample count | 21 | 22 |
+| CPU time | 0.0313 s | 0.0313 s |
+
+**Important:** Both reports contain a relatively low number of samples. Although they show similar execution patterns, the results should be confirmed with additional profiling sessions.
+
+### Main Execution Path
+
+The main execution path for this endpoint is:
+
+`InventoryViewSets.dispatch()`
+→ `initial()`
+→ `perform_authentication()`
+→ `JWTAuthentication.authenticate()`
+→ `get_user()`
+
+After authentication, the retrieve operation is executed:
+
+`InventoryViewSets.retrieve()`
+→ `get_object()`
+→ `filter_queryset()`
+→ `serializer.data`
+→ `InventorySerializer.to_representation()`
+→ `WareHouseSerializer.to_representation()`
+→ Nested serializer representation
+
+### Main Findings
+
+#### 1. Database Connection Establishment During Authentication
+
+The authentication path consumes approximately:
+
+- **0.0512 seconds** in Report 1.
+- **0.0639 seconds** in Report 2.
+
+A considerable part of this time is spent establishing a database connection.
+
+The relevant execution path is:
+
+`JWTAuthentication.authenticate()`
+→ `get_user()`
+→ `UserManager.get()`
+→ `QuerySet.get()`
+→ `QuerySet._fetch_all()`
+→ `SQLCompiler.execute_sql()`
+→ `DatabaseWrapper.ensure_connection()`
+→ `DatabaseWrapper.connect()`
+→ `DatabaseWrapper.get_new_connection()`
+→ `psycopg2.connect()`
+
+The connection establishment path accounts for approximately:
+
+- **0.0472 seconds (47.2 ms)** in Report 1.
+- **0.0594 seconds (59.4 ms)** in Report 2.
+
+This is a significant part of the total profiling duration.
+
+The actual SQL execution time for the user lookup is comparatively small:
+
+- Approximately **1.93 ms** in Report 1.
+- Approximately **1.36 ms** in Report 2.
+
+Therefore, the main observed cost in this authentication path is establishing the database connection rather than executing the user lookup query itself.
+
+**What to check:**
+
+- Django's `DATABASES` configuration.
+- The `CONN_MAX_AGE` setting.
+- Whether persistent database connections are enabled.
+- Whether a new database connection is established for each request.
+- How the development server handles database connections across request threads.
+- Whether the application is reusing existing database connections.
+
+**Possible action:**
+
+- Profile multiple consecutive requests.
+- Compare the first request with subsequent requests.
+- Check whether `psycopg2.connect()` appears in every report.
+- Inspect Django's database connection lifecycle.
+- Investigate whether persistent connections are appropriate for the deployment environment.
+
+Do not assume that increasing `CONN_MAX_AGE` is automatically the correct solution. First determine why a new connection is being established and how the application manages connections across requests.
+
+#### 2. Inventory Object Retrieval and QuerySet Evaluation
+
+The `get_object()` operation takes approximately:
+
+- **9.67 ms** in Report 1.
+- **7.09 ms** in Report 2.
+
+The corresponding QuerySet evaluation takes approximately:
+
+- **7.66 ms** in Report 1.
+- **6.09 ms** in Report 2.
+
+The execution path includes:
+
+- `get_object()`
+- `get_object_or_404()`
+- `QuerySet.get()`
+- `QuerySet.__len__()`
+- `QuerySet._fetch_all()`
+- `ModelIterable.__iter__()`
+- `SQLCompiler.execute_sql()`
+
+The actual SQL execution is relatively small compared with the connection establishment cost observed during authentication.
+
+In Report 1, approximately 4.63 ms is spent executing the query, while Report 2 shows approximately 4.08 ms.
+
+This suggests that retrieving the Inventory object is not the main performance bottleneck in these reports.
+
+**What to check:**
+
+- The queryset returned by `get_queryset()`.
+- Whether the object lookup uses the expected primary key.
+- Whether additional filters are applied unnecessarily.
+- The generated SQL query.
+- Whether the query uses appropriate indexes.
+- Whether the queryset loads related objects that are not required.
+
+**Possible action:**
+
+- Inspect the generated SQL and query plan if the retrieval query becomes a significant cost.
+- Avoid unnecessary filtering or additional database operations.
+- Do not add indexes or rewrite the lookup without evidence that the query itself is expensive.
+
+At this stage, there is no strong evidence that the initial Inventory object lookup needs optimization.
+
+#### 3. Nested Serialization and Related Object Access
+
+The serialization stage takes approximately:
+
+- **9.35 ms** in Report 1.
+- **13.07 ms** in Report 2.
+
+The main execution path is:
+
+`InventorySerializer.to_representation()`
+→ `WareHouseSerializer.to_representation()`
+→ Nested serializer fields
+
+The reports show that related objects are accessed during serialization through Django ORM relationship descriptors.
+
+In Report 1, the following relationship accesses are visible:
+
+- `ProjectSerializer`: approximately 3.12 ms.
+- `SupplierSerializer`: approximately 2.23 ms.
+
+In Report 2:
+
+- `SupplierSerializer`: approximately 4.82 ms.
+- `ProjectSerializer`: approximately 4.27 ms.
+
+The corresponding call paths include:
+
+- `get_attribute()`
+- `ForwardManyToOneDescriptor.__get__()`
+- `ForwardManyToOneDescriptor.get_object()`
+- `QuerySet.get()`
+- `QuerySet._fetch_all()`
+- `SQLCompiler.execute_sql()`
+
+This indicates that accessing related objects during serialization can trigger additional database queries.
+
+Since these accesses are performed while serializing a single Inventory object, this is not evidence of a list-style N+1 problem across multiple Inventory records. However, it does indicate that some related objects are being loaded lazily instead of being retrieved together with the original object.
+
+**What to check:**
+
+- The `InventorySerializer`.
+- The nested `WareHouseSerializer`.
+- The `ProjectSerializer` and `SupplierSerializer`.
+- Which relationships are accessed during serialization.
+- Whether `Project` and `Supplier` are foreign-key relationships.
+- Whether the original queryset uses `select_related()` for these relationships.
+- Whether nested serializers access additional relationships that are not immediately visible in the main serializer.
+
+**Possible action:**
+
+- Inspect the queryset used by the retrieve endpoint.
+- Consider using `select_related()` for the foreign-key relationships accessed during serialization.
+- Check whether other nested relationships require additional loading optimizations.
+- Measure the SQL query count before and after changing the queryset.
+- Run Pyinstrument again and compare serialization time.
+
+For this endpoint, `select_related()` is worth investigating because the reports show lazy access to single-valued relationships during nested serialization.
+
+Do not add relationships to `select_related()` without checking the actual serializer fields and model relationships.
+
+#### 4. Authentication vs. Retrieve and Serialization
+
+Comparing the two main execution stages:
+
+| Operation | Report 1 | Report 2 |
+|---|---:|---:|
+| Authentication (`initial()`) | 51.17 ms | 63.89 ms |
+| Retrieve (`retrieve()`) | 20.03 ms | 20.16 ms |
+| Serialization | 9.35 ms | 13.07 ms |
+| Object retrieval (`get_object()`) | 9.67 ms | 7.09 ms |
+
+Authentication takes considerably more time than the actual retrieve operation.
+
+This means that optimizing the serializer or the object lookup alone is unlikely to produce a large reduction in total request duration while the connection establishment overhead remains.
+
+The authentication and retrieve timings are inclusive execution times. Nested operations are already included in their parent timings and must not be added together.
+
+**Possible action:**
+
+- Investigate database connection reuse first.
+- Then review related-object loading during serialization.
+- Re-profile the endpoint after each change to measure the actual impact.
+
+#### 5. Import and Initialization
+
+No significant import or lazy module initialization cost was identified in these two reports.
+
+The most noticeable initialization-related cost is database connection establishment.
+
+However, these reports alone cannot establish whether the connection cost is present for every request or depends on the request thread and connection lifecycle.
+
+**What to check:**
+
+- Whether the application establishes a new connection during every request.
+- Whether subsequent requests reuse an existing connection.
+- Whether the same behavior occurs when using the production-like application server instead of Django's development server.
+
+**Possible action:**
+
+- Profile several consecutive requests.
+- Compare the connection establishment path across reports.
+- Keep cold-start and warm-request measurements separate.
+
+#### 6. Response Rendering
+
+No significant response-rendering cost is visible in these reports.
+
+The main execution time is spent inside authentication and the retrieve operation.
+
+Therefore, response rendering does not currently appear to be a significant optimization target.
+
+### Inventory Retrieve – Checklist Results
+
+| Question | Finding |
+|---|---|
+| Total profiling duration | 0.0731 s and 0.0850 s |
+| Sample count | 21 and 22 |
+| CPU time | 0.0313 s in both reports |
+| Three expensive functions / sections | Database connection establishment, authentication user lookup, and retrieve/serialization operations |
+| Highest Self Time | The underlying database connection operation (`_connect()` / `psycopg2.connect()` path) |
+| Highest Inclusive Time | Authentication path, particularly `perform_authentication()` and the user lookup |
+| Database operations? | Yes. User lookup, Inventory retrieval, and related-object access during serialization. |
+| New database connection? | Yes. Both reports show `get_new_connection()` and the underlying connection operation. |
+| Import or Initialization? | No significant module import or lazy initialization cost was identified. Database connection establishment is the main initialization-related cost. |
+| Does the cost exist in the second execution? | Yes. Both reports show database connection establishment, although they are separate request sessions and do not establish the behavior of every subsequent request. |
+| Is the bottleneck optimizable? | Potentially. Database connection reuse should be investigated first. Related-object loading during serialization is another optimization opportunity. |
+
+### Next Steps for Inventory Retrieve
+
+1. Profile multiple consecutive requests to determine whether database connection establishment occurs repeatedly.
+2. Inspect Django's database connection configuration and connection lifecycle.
+3. Compare behavior between the development server and the production-like application server.
+4. Inspect the Inventory queryset and its related-object loading strategy.
+5. Review `InventorySerializer` and `WareHouseSerializer`, particularly the nested `Project` and `Supplier` fields.
+6. Consider using `select_related()` for the relationships accessed during serialization.
+7. Measure SQL query count before and after queryset changes.
+8. Run Pyinstrument again after each optimization.
+9. Compare total profiling duration, authentication time, object retrieval time, and serialization time with the current baseline.
 
 # 6. Comparing Profiling Results
 
