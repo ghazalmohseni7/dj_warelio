@@ -482,6 +482,90 @@ Further investigation should focus on database connection reuse and serializer-r
 
 **Note:** These results come from a small number of profiling runs in a local development environment. They are useful for identifying potential bottlenecks, but should not be considered production performance benchmarks.
 
+---
+### 5.4. StockEntry List
+
+**Endpoint:** `GET /stockentryvs/`
+
+#### Profiling Results
+
+Two profiling runs were performed with `CONN_MAX_AGE=60`.
+
+| Run | Total Duration | Sample Count |
+|---|---:|---:|
+| 1 | 547.43 ms | 456 |
+| 2 | 549.29 ms | 467 |
+
+The response time remained almost identical across both runs.
+
+#### Main Execution Costs
+
+| Operation | Run 1 | Run 2 |
+|---|---:|---:|
+| Authentication | 55.5 ms | 51.3 ms |
+| List action and serialization | 487.8 ms | 493.8 ms |
+| QuerySet evaluation | 16.4 ms | 13.3 ms |
+| Serializer representation | 471.4 ms | 480.5 ms |
+
+The most significant cost is the serialization process. It accounts for approximately 86%–87% of the total request duration.
+
+#### Detailed Analysis
+
+**1. Authentication**
+
+Authentication takes approximately 51–56 ms in both runs. This is a relatively small portion of the total response time.
+
+**2. QuerySet Evaluation**
+
+The initial QuerySet evaluation takes approximately 13–16 ms. This includes database query execution and loading the resulting objects into memory.
+
+Compared with the overall request duration, the initial list query is not the primary bottleneck.
+
+**3. Serialization**
+
+Serialization is responsible for approximately 471–481 ms of execution time.
+
+The profiler shows repeated calls to `get_attribute()`, model field access, and related-object retrieval throughout nested serializer representations.
+
+There are also repeated SQL execution paths during serialization. This suggests that accessing related objects through serializer fields may be triggering additional database queries.
+
+This behavior is worth investigating as a potential N+1 query problem. However, Pyinstrument does not provide an exact SQL query count, so the presence and extent of N+1 queries must be verified separately.
+
+#### Comparison with Previous Profiling
+
+The previous profiling results were approximately:
+
+- Run 1: 547 ms
+- Run 2: 549 ms
+
+The new results are effectively identical:
+
+- Run 1: 547.43 ms
+- Run 2: 549.29 ms
+
+Therefore, changing `CONN_MAX_AGE` to `60` did not produce a measurable improvement for this endpoint.
+
+The dominant cost remains nested serialization rather than the initial database connection or QuerySet evaluation.
+
+#### Conclusion and Next Steps
+
+The main optimization target for this endpoint is the serializer layer.
+
+Further investigation should focus on:
+
+1. Inspecting nested serializers and identifying fields that access related models.
+2. Measuring the actual number of SQL queries using Django Debug Toolbar or `CaptureQueriesContext`.
+3. Investigating whether `select_related()` or `prefetch_related()` can reduce repeated database queries.
+4. Reprofiling the endpoint after serializer and query optimizations.
+
+**Conclusion:** Persistent database connections did not meaningfully improve the StockEntry List endpoint. Nested serialization remains the primary performance bottleneck.
+
+#### Profiling Files
+
+- `20261214_193521_GET_0.5474345684051514_stockentryvs_.html`
+- `20261214_193623_GET_0.5492854118347168_stockentryvs_.html`
+
+**Note:** These results describe the current implementation and profiling environment. They should be treated as a baseline for subsequent optimization comparisons.
 
 # 6. Overall Findings
 
