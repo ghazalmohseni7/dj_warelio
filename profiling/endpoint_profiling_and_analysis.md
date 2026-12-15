@@ -1363,6 +1363,7 @@ Therefore, response rendering does not currently appear to be a significant opti
 10. Compare total profiling duration, authentication time, QuerySet evaluation, and serialization time with the current baseline.
 
 ---
+
 ### 5.7. StockEntry Retrieve
 
 Two profiling reports were collected for the StockEntry retrieve endpoint using two different object IDs (`10` and `15`) to compare their execution paths and identify potential bottlenecks.
