@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from drf_spectacular.views import SpectacularSwaggerView, SpectacularAPIView
+from profiling.check_db_connection import inspect_database_connection
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -32,6 +33,6 @@ urlpatterns = [
     path('', include('inventory.urls')),
     path('', include('stock_entry.urls')),
     path('', include('stock_request.urls')),
-
+    path("test_connection", inspect_database_connection, name="test_connection"),
 
 ]
