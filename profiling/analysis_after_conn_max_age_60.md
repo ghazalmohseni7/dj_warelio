@@ -762,6 +762,86 @@ At this stage, there is no strong evidence of a major performance bottleneck. Fu
 
 **Note:** A directly comparable pre-`CONN_MAX_AGE=60` Product List baseline was not available in the previous profiling results, so the impact of the connection configuration change cannot be quantified for this endpoint.
 
+---
+
+### 5.7 StockEntry Retrieve
+
+**Endpoint:** `GET /stockentryvs/{id}/`
+
+Two profiling runs were performed after setting `CONN_MAX_AGE=60`.
+
+#### Profiling Results
+
+| Run | Total Duration | Sample Count |
+|---|---:|---:|
+| 1 | 80.34 ms | 20 |
+| 2 | 20.70 ms | 19 |
+
+#### Main Observations
+
+**Run 1 – New Database Connection**
+
+- Total request duration: **80.34 ms**
+- Authentication: approximately 3 ms.
+- Database connection establishment: approximately 52.28 ms.
+- `retrieve()` action: approximately 23.47 ms.
+- `get_object()`: approximately 9.83 ms.
+- Serializer representation: approximately 13.63 ms.
+
+The database connection establishment was the most significant source of overhead in this run. The connection path includes `ensure_connection()`, `connect()`, and `get_new_connection()`.
+
+**Run 2 – Reused Database Connection**
+
+- Total request duration: **20.70 ms**
+- Authentication: approximately 3.07 ms.
+- `retrieve()` action: approximately 16.37 ms.
+- `get_object()`: approximately 4.13 ms.
+- Serializer representation: approximately 12.24 ms.
+
+No significant new database connection establishment path appeared in this profile. The request reused an existing connection.
+
+#### Comparison with Previous Profiling
+
+Before setting `CONN_MAX_AGE=60`, the StockEntry Retrieve endpoint had the following results:
+
+| Metric | Previous Results | After `CONN_MAX_AGE=60` |
+|---|---:|---:|
+| Request duration | 81.89 / 99.36 ms | 80.34 / 20.70 ms |
+| Authentication | 56 / 70 ms | ~3 ms |
+| Connection establishment | ~51 / 66 ms | ~52 ms in Run 1; not observed in Run 2 |
+| Serializer representation | ~16 / 18 ms | ~13 / 12 ms |
+
+The second run demonstrates a substantial reduction in request duration when an existing database connection is reused.
+
+The first run still required a new connection, so its duration remained close to the previous baseline.
+
+#### Analysis
+
+The most important observation is the difference between the two runs:
+
+- Run 1 established a new PostgreSQL connection, which added approximately 52 ms to the request.
+- Run 2 reused the existing connection and completed in approximately 20.70 ms.
+- Authentication itself was inexpensive in these runs, taking approximately 3 ms.
+- Object retrieval and serializer representation account for the remaining application-level processing time.
+
+These results are consistent with the expected behavior of persistent database connections.
+
+However, connection reuse depends on the request being handled by a thread that already has an available connection. `CONN_MAX_AGE=60` does not create a global connection pool shared by all threads.
+
+#### Conclusion
+
+`CONN_MAX_AGE=60` can significantly reduce the response time of this endpoint when an existing database connection is reused.
+
+The second profiling run was approximately **74% faster** than the first run, mainly because it avoided establishing a new database connection.
+
+No major serializer bottleneck is apparent in these two runs. Further optimization of the retrieval or serialization logic is not the first priority based on the current results.
+
+**Profiling files:**
+- `20261215_192839_GET_0.08034300804138184_stockentryvs_10_.html`
+- `20261215_192842_GET_0.020696163177490234_stockentryvs_15_.html`
+
+**Note:** These are profiling samples rather than statistically robust benchmarks. More repeated runs would be needed for a reliable estimate of typical response time.
+
 # 6. Overall Findings
 
 *This section will be completed after analyzing all profiled endpoints.*
