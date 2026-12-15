@@ -567,6 +567,94 @@ Further investigation should focus on:
 
 **Note:** These results describe the current implementation and profiling environment. They should be treated as a baseline for subsequent optimization comparisons.
 
+---
+### 5.5. Inventory Retrieve
+
+#### Profiling Results
+
+Two profiling runs were performed after setting `CONN_MAX_AGE = 60`.
+
+| Run | Total Duration | Sample Count |
+|---|---:|---:|
+| 1 | 73.07 ms | 21 |
+| 2 | 85.05 ms | 22 |
+
+#### Execution Breakdown
+
+| Operation | Run 1 | Run 2 |
+|---|---:|---:|
+| Authentication (`perform_authentication`) | 51.17 ms | 63.89 ms |
+| New database connection (`get_new_connection`) | 47.19 ms | 59.39 ms |
+| Main retrieve action | 20.03 ms | 20.16 ms |
+| Object retrieval (`get_object`) | 9.67 ms | 7.09 ms |
+| Serialization (`data`) | 9.35 ms | 13.07 ms |
+| Main SQL execution during object retrieval | 4.63 ms | 4.08 ms |
+
+*Note: These are inclusive timings from the Pyinstrument call tree. Parent and child timings overlap and should not be added together.*
+
+#### Authentication and Database Connection
+
+Authentication remains the largest contributor to the total request duration.
+
+In both runs, the authentication process established a new PostgreSQL connection:
+
+- Run 1: approximately 47.19 ms spent establishing the connection.
+- Run 2: approximately 59.39 ms spent establishing the connection.
+
+The two requests were handled by different request threads (`Thread-4` and `Thread-5`). Django's persistent database connections are maintained per thread, so enabling `CONN_MAX_AGE = 60` does not guarantee that a request handled by a different thread will reuse an existing connection.
+
+The SQL execution itself was relatively inexpensive compared with the connection-establishment overhead.
+
+#### Object Retrieval and Serialization
+
+The main retrieve action took approximately 20 ms in both runs.
+
+Object retrieval accounted for:
+
+- Run 1: 9.67 ms
+- Run 2: 7.09 ms
+
+Serialization accounted for:
+
+- Run 1: 9.35 ms
+- Run 2: 13.07 ms
+
+The serializer call tree shows additional database queries triggered while accessing related objects through serializer fields. These queries contribute to serialization time.
+
+This suggests that related-object loading could be investigated further. However, these profiles alone are not sufficient to confirm an N+1 query problem.
+
+#### Comparison with Previous Profiling Results
+
+The previous profiling results, before enabling `CONN_MAX_AGE = 60`, were approximately:
+
+| Metric | Previous Results | After `CONN_MAX_AGE = 60` |
+|---|---:|---:|
+| Total duration (Run 1) | 73 ms | 73.07 ms |
+| Total duration (Run 2) | 85 ms | 85.05 ms |
+| Authentication | 51–64 ms | 51.17–63.89 ms |
+| Database connection | 47–59 ms | 47.19–59.39 ms |
+
+The results are practically unchanged. Both new profiling runs still established new database connections, so this endpoint did not demonstrate a measurable improvement from the configuration change.
+
+#### Conclusion and Potential Improvements
+
+The main performance bottleneck remains database connection establishment during authentication, rather than the inventory retrieval query itself.
+
+Potential areas for further investigation:
+
+1. **Database connection management:** Investigate why requests are handled by different threads and evaluate connection reuse under the actual deployment configuration.
+2. **Related-object loading:** Review the serializer's related fields and consider using `select_related()` or `prefetch_related()` where appropriate.
+3. **Query count:** Use Django Debug Toolbar or `CaptureQueriesContext` to measure the exact number of SQL queries and determine whether an N+1 issue exists.
+
+No optimization has been applied yet. These results represent the current profiling baseline after setting `CONN_MAX_AGE = 60`.
+
+#### Profiling Files
+
+- `20261214_204552_GET_0.07306694984436035_inventoryvs_2_.html`
+- `20261214_204714_GET_0.08504605293273926_inventoryvs_3_.html`
+
+**Profiling limitation:** Both runs have relatively low sample counts (21 and 22). The results are useful for identifying dominant execution paths, but repeated measurements are recommended before drawing conclusions about small timing differences.
+
 # 6. Overall Findings
 
 *This section will be completed after analyzing all profiled endpoints.*
