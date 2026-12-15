@@ -246,6 +246,149 @@ The following Pyinstrument HTML reports were used for this analysis:
 
 ---
 
+## 5.2. JWT Refresh
+
+**Endpoint:** `POST /auth/jwt/refresh/`
+
+### 5.2.1. Profiling Results
+
+Two profiling runs were performed under the updated database configuration.
+
+| Run | Execution Time | Sample Count |
+|---|---:|---:|
+| Run 1 | 4.04 ms | 3 |
+| Run 2 | 48.26 ms | 5 |
+
+A considerable difference can be observed between the two runs.
+
+The first run completed in approximately **4 ms**, while the second took approximately **48 ms**.
+
+The call stacks indicate that the primary difference between these executions is database connection establishment.
+
+### 5.2.2. Main Performance Costs
+
+#### Run 1 – Existing Database Connection
+
+The first run completed in approximately **4.04 ms**.
+
+The call stack shows that the request performed serializer validation and a database user lookup.
+
+However, no new database connection was established during this request.
+
+The database-related execution path was approximately 2 ms, with the remaining sampled time distributed across request processing and serializer validation.
+
+This execution is consistent with the reuse of an existing database connection.
+
+#### Run 2 – New Database Connection
+
+The second run completed in approximately **48.26 ms**.
+
+The main cost appeared in the following call path:
+
+```text
+validate
+    └── get
+        └── _fetch_all
+            └── execute_sql
+                └── cursor
+                    └── _cursor
+                        └── ensure_connection
+                            └── connect
+                                └── get_new_connection
+                                    └── connect
+                                        └── _connect
+```
+
+Approximately **42.5 ms** were spent establishing a new database connection.
+
+Other notable costs included:
+
+| Operation | Approximate Time |
+|---|---:|
+| New database connection | 42.5 ms |
+| Connection initialization | 1.3 ms |
+| SQL execution | 1.5 ms |
+
+The connection establishment path accounts for most of the sampled execution time in this run.
+
+### 5.2.3. Comparison with Previous Profiling Results
+
+Before setting `CONN_MAX_AGE=60`, the JWT Refresh endpoint had the following approximate profiling results:
+
+| Metric | Previous Profiling |
+|---|---:|
+| Total execution time | 59.4 ms |
+| Database connection path | 48.1 ms |
+| SQL execution | 3.54 ms |
+
+After enabling persistent connections, the new profiling results were:
+
+| Metric | Previous Profiling | New Profiling |
+|---|---:|---:|
+| Execution time | 59.4 ms | 4.04–48.26 ms |
+| Database connection establishment | 48.1 ms | 0 ms in Run 1; approximately 42.5 ms in Run 2 |
+| SQL execution | 3.54 ms | Approximately 1–1.5 ms |
+
+The first new run completed in approximately 4 ms, showing a substantial reduction compared with the previous result.
+
+The second run, however, still included a new database connection and took approximately 48 ms.
+
+These results suggest that persistent connection reuse can significantly reduce the execution time of this endpoint when an existing connection is available. However, the second run demonstrates that connection establishment can still occur under the updated configuration.
+
+### 5.2.4. Analysis and Observations
+
+#### 1. Persistent Connection Reuse Can Reduce Endpoint Execution Time
+
+The first run did not show a new connection being established during request processing.
+
+Its execution time was approximately 4 ms, compared with the previous profiling result of 59.4 ms.
+
+This is consistent with the expected behavior of `CONN_MAX_AGE=60`: Django can reuse an existing database connection instead of establishing a new one for every request.
+
+#### 2. Connection Establishment Remains a Significant Cost When a New Connection Is Required
+
+The second run spent approximately 42.5 ms establishing a new database connection.
+
+This indicates that enabling persistent connections does not guarantee that every request will reuse the same connection.
+
+Connection reuse depends on factors such as the lifetime of the connection and the thread or worker handling the request.
+
+For example, different request-handling threads may have separate database connections.
+
+#### 3. SQL Execution Is Relatively Inexpensive
+
+The SQL execution time was approximately 1–1.5 ms in the new profiling runs.
+
+Compared with the connection establishment overhead, query execution represents a relatively small portion of the endpoint's execution time.
+
+Therefore, database connection establishment appears to be a more relevant optimization target than the query itself for this endpoint.
+
+### 5.2.5. Conclusion
+
+The JWT Refresh endpoint shows evidence of a benefit from enabling persistent database connections.
+
+One profiling run completed in approximately **4 ms** without establishing a new database connection, while another took approximately **48 ms**, including approximately **42.5 ms** of connection establishment overhead.
+
+The results indicate that:
+
+- Reusing an existing database connection can substantially reduce endpoint execution time.
+- Establishing a new database connection remains relatively expensive.
+- SQL execution itself is not the primary performance bottleneck in these runs.
+- `CONN_MAX_AGE=60` allows connection reuse, but does not guarantee that every request will use an existing connection.
+
+**Persistent database connections appear beneficial for this endpoint, particularly when requests are handled by a thread that already has an available connection.**
+
+Further investigation of connection reuse across request-handling threads and workers may help explain the variation between the two runs.
+
+### 5.2.6. Profiling Files
+
+The following Pyinstrument HTML reports were used for this analysis:
+
+1. `20261215_193157_POST_0.004035234451293945_auth_jwt_refresh_.html`
+2. `20261215_193207_POST_0.04826021194458008_auth_jwt_refresh_.html`
+
+**Note:** Both profiling runs have low sample counts (3 and 5 samples). The results are useful for identifying the difference in connection behavior, but the exact timing estimates should be interpreted with caution.
+
 # 6. Overall Findings
 
 *This section will be completed after analyzing all profiled endpoints.*
@@ -257,4 +400,4 @@ The final analysis will summarize:
 - Whether database connection establishment remains a recurring bottleneck.
 - Which other operations represent the main performance costs.
 - Which optimization steps should be investigated next.
----
+
