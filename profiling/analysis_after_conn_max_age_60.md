@@ -655,6 +655,113 @@ No optimization has been applied yet. These results represent the current profil
 
 **Profiling limitation:** Both runs have relatively low sample counts (21 and 22). The results are useful for identifying dominant execution paths, but repeated measurements are recommended before drawing conclusions about small timing differences.
 
+---
+
+## 5.6. Product List
+
+**Endpoint:** `/productvs/`
+
+**Reports:**
+- `20261215_193121_GET_0.022634029388427734_productvs_.html`
+- `20261215_193127_GET_0.03417563438415527_productvs_.html`
+
+### Session Information
+
+| Metric | Report 1 | Report 2 |
+|---|---:|---:|
+| Total profiling duration | 22.63 ms | 34.18 ms |
+| Sample count | 20 | 32 |
+
+Both reports show a relatively short execution time. However, the sample counts are limited, so small differences between the two runs should not be treated as definitive performance changes.
+
+### Main Execution Path
+
+The main execution path is:
+
+`APIView.dispatch()`
+→ `ListModelMixin.list()`
+→ `get_serializer()`
+→ `serializer.data`
+→ `ListSerializer.to_representation()`
+→ QuerySet evaluation and object serialization
+
+Authentication is performed before the list operation.
+
+### Main Findings
+
+#### 1. Authentication
+
+Authentication consumed approximately:
+
+- **2.00 ms** in Report 1.
+- **2.42 ms** in Report 2.
+
+No significant database connection establishment path appeared in either report. This suggests that authentication was relatively inexpensive in these executions.
+
+#### 2. QuerySet Evaluation
+
+QuerySet evaluation (`__iter__()` → `_fetch_all()`) consumed approximately:
+
+- **7.73 ms** in Report 1.
+- **6.38 ms** in Report 2.
+
+This is the time attributed to QuerySet evaluation in the profiler. The reports do not provide enough information to determine the exact SQL query count or evaluate the database query plan.
+
+#### 3. Serialization
+
+The serializer representation path consumed approximately:
+
+- **10.00 ms** in Report 1.
+- **21.04 ms** in Report 2.
+
+Serialization took a larger portion of the request in the second report. The call tree includes nested `to_representation()` and `get_attribute()` calls, but the available profiling data does not establish that an N+1 query problem exists.
+
+#### 4. Response Rendering
+
+In Report 2, response rendering (`render()` → `rendered_content` → JSON encoding) consumed approximately **1.60 ms**.
+
+This is a small portion of the total request duration and does not appear to be a significant bottleneck.
+
+### Comparison Between Runs
+
+The second run was approximately 11.54 ms slower than the first.
+
+The main observed difference is in serializer execution:
+
+- QuerySet evaluation remained relatively similar between the two runs.
+- Authentication remained inexpensive.
+- Serialization increased from approximately 10 ms to 21 ms.
+
+Given the relatively low sample counts, this difference needs further investigation before drawing a firm conclusion.
+
+### Analysis
+
+The Product List endpoint has a relatively low execution time compared with the previously analyzed list endpoints.
+
+Unlike Inventory List and StockEntry List, neither report shows a significant database connection establishment cost.
+
+Serialization is the main area worth investigating, particularly if the endpoint is expected to return larger product collections or more nested related data.
+
+The current reports do not provide sufficient evidence to conclude that the endpoint has an N+1 query problem or that database query optimization is necessary.
+
+### Recommended Next Steps
+
+1. Measure the exact number of SQL queries executed by the endpoint.
+2. Inspect the Product serializer and identify any nested serializers or related-object accesses.
+3. Check whether `select_related()` or `prefetch_related()` is necessary based on the actual SQL queries.
+4. Repeat profiling with a larger and consistent dataset.
+5. Compare the results before and after any optimization.
+
+### Conclusion
+
+The Product List endpoint completed in approximately **22.63–34.18 ms** across the two profiling runs.
+
+The main execution costs were QuerySet evaluation and serializer representation. No significant database connection establishment overhead was observed in these reports.
+
+At this stage, there is no strong evidence of a major performance bottleneck. Further optimization should be based on query-count measurements and repeated profiling rather than assumptions.
+
+**Note:** A directly comparable pre-`CONN_MAX_AGE=60` Product List baseline was not available in the previous profiling results, so the impact of the connection configuration change cannot be quantified for this endpoint.
+
 # 6. Overall Findings
 
 *This section will be completed after analyzing all profiled endpoints.*
