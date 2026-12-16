@@ -1,3 +1,4 @@
+import threading
 from django.db import connection
 from django.http.response import JsonResponse
 from rest_framework.decorators import api_view
@@ -11,8 +12,9 @@ def inspect_database_connection(request):
 
     return JsonResponse({
         "backend_pid": backend_pid,
-        "connection_vendor": connection.vendor,
-        "conn_max_age": connection.settings_dict["CONN_MAX_AGE"],
+        "thread_name": threading.current_thread().name,
+        "thread_ident": threading.get_ident(),
+        "conn_max_age": connection.settings_dict.get("CONN_MAX_AGE"),
         "connection_is_usable": connection.is_usable(),
     })
 

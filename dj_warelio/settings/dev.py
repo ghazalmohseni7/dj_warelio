@@ -22,7 +22,10 @@ DATABASES = {
         'PASSWORD': os.getenv("DB_PASSWORD"),
         'HOST': os.getenv("DB_HOST"),
         'PORT': int(os.getenv("DB_PORT")),
-        'CONN_MAX_AGE' : 60 # fro 1 minute i will save the connection and dont close it
+        'CONN_MAX_AGE': 60,  # fro 1 minute i will save the connection and dont close it
+        'OPTIONS': {
+            'application_name': 'warelio-django',
+        },
     }
 }
 
