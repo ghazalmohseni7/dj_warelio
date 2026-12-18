@@ -4,17 +4,9 @@
 
 This document records the third performance test execution of the Warelio backend application.
 
-The primary objective of this test was to evaluate the impact of enabling Django persistent database connections and connection health checks while keeping the Gunicorn worker count at two.
+The primary objective of this test was to evaluate the impact of Django persistent database connections and connection health checks on application performance.
 
-The results are compared against BL-002, where the application was running with two Gunicorn workers but without persistent database connections (`CONN_MAX_AGE = 0`).
-
-The main objectives were:
-
-- Evaluate the performance impact of persistent database connections.
-- Observe PostgreSQL connection behavior during sustained load.
-- Determine whether a separate database connection pool is necessary.
-- Evaluate whether `CONN_MAX_AGE = 60` is an appropriate configuration.
-- Monitor CPU and memory consumption at both system and container levels.
+The results are compared against the previous baseline (BL-002), which was executed using two Gunicorn workers and `CONN_MAX_AGE=0`.
 
 Both tests were conducted in the same local Docker-based environment running inside WSL2.
 
@@ -30,8 +22,11 @@ Both tests were conducted in the same local Docker-based environment running ins
 | Target Users | 100 |
 | Spawn Rate | 1 user/second |
 | Gunicorn Workers | 2 |
+| `CONN_MAX_AGE` | 60 |
+| `CONN_HEALTH_CHECKS` | True |
 | Total Requests | 224,947 |
 | Reported Failures | 0 |
+| Unexpected Failures | 0 |
 
 ## 2. Test Environment
 
@@ -57,19 +52,18 @@ The test was executed using the environment described in:
 | Containerization | Docker Engine |
 | Backend Location | WSL2 |
 | Locust Location | WSL2 |
-| Database Location | Docker Container |
+| Database Location | Docker container |
 | Network | Shared Docker Bridge Network |
 | Request Entry Point | Nginx |
 | Application Server | Gunicorn |
-| Database | PostgreSQL |
 
 Both Locust and backend services were running on the same physical machine.
 
-No resource isolation was configured between the load generator and backend containers.
+The main execution environment and software stack were kept consistent with BL-002.
 
 ### 2.3 Background Applications
 
-The following applications were also recorded in the previous baseline:
+The following applications were also running during the test:
 
 - Two PyCharm instances.
 - Google Chrome with four open tabs.
@@ -78,11 +72,13 @@ The following applications were also recorded in the previous baseline:
 
 These applications shared the available host and WSL2 resources with the testing environment.
 
+No resource isolation was configured between the load generator and backend containers.
+
 ## 3. Application Configuration
 
 ### 3.1 Backend Stack
 
-The application stack remained unchanged from BL-002.
+The following versions were retained from the previous baseline:
 
 | Component | Version |
 |---|---|
@@ -95,7 +91,7 @@ The application stack remained unchanged from BL-002.
 
 ### 3.2 Gunicorn Configuration
 
-The application server continued to use two Gunicorn workers.
+The application server was started using two Gunicorn workers:
 
 ```bash
 gunicorn dj_warelio.wsgi:application \
@@ -103,53 +99,42 @@ gunicorn dj_warelio.wsgi:application \
     --workers 2
 ```
 
-The worker configuration remained unchanged from BL-002 to isolate the database configuration as the primary experimental variable.
+The worker count was kept unchanged compared with BL-002 to make the database connection configuration the main experimental variable.
 
-### 3.3 Database Configuration
+### 3.3 Django Database Configuration
 
-Unlike BL-002, persistent database connections and connection health checks were enabled.
-
-The following configuration was added to Django's database settings:
+The database connection configuration was updated as follows:
 
 ```python
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': '...',
-        'USER': '...',
-        'PASSWORD': '...',
-        'HOST': '...',
-        'PORT': '...',
+        # Existing database configuration
+
         'CONN_MAX_AGE': 60,
+        'CONN_HEALTH_CHECKS': True,
+
         'OPTIONS': {
             'application_name': 'warelio-django',
         },
-        'CONN_HEALTH_CHECKS': True,
     }
 }
 ```
 
-#### Configuration Details
+The main changes compared with BL-002 were:
 
-**CONN_MAX_AGE = 60**
+| Setting | BL-002 | BL-003 |
+|---|---|---|
+| `CONN_MAX_AGE` | 0 | 60 |
+| `CONN_HEALTH_CHECKS` | Not explicitly configured | True |
+| `application_name` | Not configured | warelio-django |
 
-Enables persistent database connections with a maximum connection age of 60 seconds.
+`CONN_MAX_AGE=60` allows Django to reuse database connections instead of closing them at the end of every request.
 
-Instead of closing a database connection immediately after each request, Django can reuse an existing connection across multiple requests until it reaches its configured maximum age.
+`CONN_HEALTH_CHECKS=True` enables a health check when Django reuses an existing connection during a request.
 
-Django checks connection age at request boundaries and closes connections when they become obsolete.
+The `application_name` option identifies Django connections in PostgreSQL monitoring tools.
 
-**CONN_HEALTH_CHECKS = True**
-
-Enables database connection health checks for reused persistent connections.
-
-Django checks whether an existing connection is still usable and can discard an unhealthy connection rather than continuing to use it.
-
-**application_name = 'warelio-django'**
-
-Assigns an identifiable application name to PostgreSQL connections.
-
-This makes it easier to distinguish Django application connections from other database sessions when monitoring PostgreSQL through `pg_stat_activity`.
+**Note:** `CONN_MAX_AGE` controls the maximum lifetime of persistent connections. It is not a connection pool and does not guarantee that a connection will remain open for exactly 60 seconds.
 
 ### 3.4 Locust Configuration
 
@@ -208,6 +193,7 @@ The following statistics were extracted from the Locust aggregated CSV results.
 | P98 | 860 ms |
 | P99 | 990 ms |
 | P99.9 | 1,400 ms |
+| P99.99 | 2,200 ms |
 | Requests per Second (Locust) | 31.35 |
 | Failures per Second (Locust) | 0 |
 
@@ -224,251 +210,298 @@ The following statistics were extracted from the Locust aggregated CSV results.
 | P98 | 860 ms |
 | P99 | 990 ms |
 | P99.9 | 1,400 ms |
+| P99.99 | 2,200 ms |
+
+The P50 value indicates that approximately half of the recorded requests completed within 19 milliseconds.
 
 The P95 value indicates that 95% of recorded requests completed within approximately 680 milliseconds.
 
 The P99 value indicates that 99% of recorded requests completed within approximately 990 milliseconds.
 
+Although the median response time is relatively low, higher percentiles still indicate that some requests experience considerably higher latency.
+
 ### 4.3 Failure Handling
 
-The Locust CSV reported zero failures during the test.
+The Locust test implementation handles expected business responses according to the test scenario.
+
+Results:
 
 | Metric | Value |
 |---|---:|
 | Total Requests | 224,947 |
 | Reported Failures | 0 |
+| Failures per Second | 0 |
 | Unexpected Failures | 0 |
 
-The results reflect the failure classification implemented in the Locust test.
-
-A zero failure count does not necessarily mean every business operation resulted in a successful state change.
+A zero failure count represents the Locust classification under the current test implementation. It does not necessarily mean every business operation resulted in a successful state change.
 
 The original CSV output is preserved without modification.
 
 ## 5. Resource Monitoring
 
-Unlike BL-002, continuous resource monitoring was performed during this execution.
+Continuous resource monitoring was performed during this execution using a monitoring script.
 
-The monitoring script collected:
+The monitoring process collected system memory, CPU load, and Docker container resource utilization.
 
-- WSL system memory usage.
-- CPU information through `vmstat`.
-- Docker container CPU utilization.
-- Docker container memory consumption.
-- Container network and block I/O statistics.
+### 5.1 WSL System Resources
 
-The resource monitoring log contains approximately 1,279 samples covering the test execution.
+| Metric | Result |
+|---|---:|
+| Total WSL Memory | Approximately 5.7 GiB |
+| Average Used Memory | Approximately 1.15 GiB |
+| Peak Used Memory | Approximately 1.2 GiB |
+| Average Available Memory | Approximately 4.6 GiB |
+| Average CPU User Usage | 18.81% |
+| Average CPU System Usage | 5.92% |
+| Average CPU Idle | 74.96% |
 
-### 5.1 Manual Host Resource Observation
+The average CPU utilization calculated from user and system CPU time was approximately 24.73%.
 
-Resource utilization was also observed manually using Windows Task Manager.
+These values represent WSL-level resource measurements, not Windows host resource utilization.
+
+### 5.2 Docker Container Resource Usage
+
+The following table summarizes the average and peak resource usage observed during the test.
+
+| Container | Average CPU | Peak CPU | Average RAM | Peak RAM |
+|---|---:|---:|---:|---:|
+| `dj-warelio` | 124.60% | 197.86% | 194.5 MiB | 205.1 MiB |
+| `warelio-db` | 5.01% | 32.65% | 54.4 MiB | 59.2 MiB |
+| `warelio-pubsub` | 31.51% | 204.55% | 160.8 MiB | 210.8 MiB |
+| `warelio-locust` | 8.01% | 15.12% | 95.7 MiB | 107.5 MiB |
+| `nginx-dj-warelio` | 1.95% | 3.44% | 15.5 MiB | 16.5 MiB |
+
+Docker CPU percentages can exceed 100% because they represent usage across multiple CPU cores.
+
+For example, 124.60% CPU usage represents approximately 1.25 CPU cores.
+
+### 5.3 Resource Observations
+
+- The Django container used an average of approximately 1.25 CPU cores.
+- PostgreSQL had relatively low average CPU utilization during the test.
+- The PubSub container experienced occasional CPU spikes above 200%.
+- Nginx had relatively low CPU and memory consumption.
+- Container memory usage remained relatively stable during the test.
+
+### 5.4 Windows Host Resource Observations
+
+Manual observations from Windows Task Manager:
 
 | Resource | Observed Utilization |
 |---|---|
 | CPU | Approximately 17%–59% |
 | RAM | Approximately 57%–59% |
 
-These values represent host-level observations and should not be interpreted as individual Docker container resource consumption.
+These values represent manual host-level observations and should not be interpreted as continuous measurements.
 
-### 5.2 WSL System Resource Usage
-
-According to the resource monitoring log:
-
-| Metric | Result |
-|---|---:|
-| Total WSL Memory | 5.7 GiB |
-| Average Used Memory | Approximately 1.15 GiB |
-| Peak Used Memory | Approximately 1.2 GiB |
-| Average Available Memory | Approximately 4.6 GiB |
-| Average CPU User Time | 18.81% |
-| Average CPU System Time | 5.92% |
-| Average CPU Idle Time | 74.96% |
-
-The average CPU utilization calculated from user and system CPU time was approximately 24.7%.
-
-Note that WSL memory measurements and Windows Task Manager memory utilization represent different measurement scopes.
-
-### 5.3 Docker Container Resource Usage
-
-The following values were calculated from the collected Docker monitoring samples.
-
-| Container | Average CPU | Peak CPU | Average Memory | Peak Memory |
-|---|---:|---:|---:|---:|
-| dj-warelio | 124.60% | 197.86% | 194.5 MiB | 205.1 MiB |
-| warelio-db | 5.01% | 32.65% | 54.4 MiB | 59.2 MiB |
-| warelio-pubsub | 31.51% | 204.55% | 160.8 MiB | 210.8 MiB |
-| warelio-locust | 8.01% | 15.12% | 95.7 MiB | 107.5 MiB |
-| nginx-dj-warelio | 1.95% | 3.44% | 15.5 MiB | 16.5 MiB |
-
-**Note:** Docker CPU percentages can exceed 100% because CPU usage is reported relative to a single CPU core. Values above 100% indicate utilization of more than one core.
-
-### 5.4 Resource Observations
-
-1. The Django container used approximately 194.5 MiB of RAM on average.
-2. Django CPU utilization averaged approximately 124.6%, with peaks close to 198%.
-3. PostgreSQL had relatively low average CPU utilization of approximately 5%.
-4. The PubSub container experienced occasional CPU spikes exceeding 200%.
-5. Container memory consumption remained relatively stable throughout the test.
-6. No significant WSL memory pressure was observed in the collected samples.
-
-The PubSub container's CPU utilization is worth investigating separately in future experiments.
-
-### 5.5 Comparison with BL-002 Resource Observations
-
-| Resource | BL-002 | BL-003 |
-|---|---|---|
-| Host CPU | 22%–55%, brief peak at 99% | 17%–59% |
-| Host RAM | 42%–55% | 57%–59% |
-| Continuous Docker Monitoring | Not available | Available |
-
-Host-level RAM utilization was somewhat higher in BL-003.
-
-However, these observations alone are insufficient to establish a causal relationship between persistent database connections and increased memory consumption.
-
-Per-container monitoring was not available in BL-002, so direct container-level comparisons are not possible.
+The host-level measurements and WSL-level measurements have different scopes and should not be directly compared.
 
 ## 6. PostgreSQL Connection Monitoring
 
-One of the main objectives of BL-003 was to investigate how Django persistent connections behave during sustained concurrent requests.
+Continuous PostgreSQL connection monitoring was introduced in BL-003.
 
-A separate monitoring script was introduced to periodically query PostgreSQL's `pg_stat_activity` view.
+The monitoring script periodically collected connection information from `pg_stat_activity`.
 
-The script collected connection information approximately every five seconds.
-
-### 6.1 Monitoring Results
+### 6.1 Connection Statistics
 
 | Metric | Result |
 |---|---:|
-| Monitoring Duration | Approximately 2 hours |
-| Total Recorded Rows | 4,191 |
+| Total CSV Records | 4,191 |
 | Django Connection Records | 2,789 |
-| Monitoring Script Records | 1,401 |
+| Monitoring Connection Records | 1,401 |
 | Unique Django Backend PIDs | 240 |
-| Maximum Concurrent Django Connections | 2 |
-| Django Idle Observations | 2,768 |
-| Django Active Observations | 21 |
+| Maximum Simultaneous Django Connections | 2 |
+| Django Idle Records | 2,768 |
+| Django Active Records | 21 |
 
-The monitoring script used the following application name:
+The `application_name` field was used to distinguish Django connections from the monitoring script's own database connection.
 
-`pg_connection_monitor`
+The `pg_connection_monitor` connection records belong to the monitoring script and should not be counted as application connections.
 
-These monitoring connections are separate from the Django application connections.
+### 6.2 Connection Interpretation
 
-One additional record had no application name and was not included in the Django connection statistics.
+The 240 unique backend PIDs represent distinct PostgreSQL sessions observed throughout the approximately two-hour test.
 
-### 6.2 Concurrent Connection Count
+They do not represent 240 simultaneous database connections.
 
-The monitoring results showed that:
+The maximum number of simultaneous Django connections observed was only 2.
 
-- A maximum of two Django database connections existed simultaneously.
-- Two connections were observed in 1,275 timestamp groups.
-- One connection was observed in 239 timestamp groups.
+This is consistent with the current deployment configuration of two synchronous Gunicorn workers.
 
-The observed maximum is consistent with the current Gunicorn configuration using two synchronous workers.
+With synchronous workers, each worker processes one request at a time and can reuse its database connection.
 
-Each synchronous worker handles one request at a time and can maintain its own persistent database connection.
+Therefore, 100 concurrent Locust users do not necessarily require 100 simultaneous PostgreSQL connections.
 
-Therefore, 100 concurrent Locust users do not necessarily translate into 100 PostgreSQL connections.
+### 6.3 Connection Lifetime and Reuse
 
-### 6.3 Connection States
+Although `CONN_MAX_AGE=60` enables persistent database connections, the monitoring results show that connections were still replaced during the test.
 
-The recorded Django connection states were:
+This is expected because Django checks connection age at request boundaries. The configured maximum age should not be interpreted as an exact wall-clock timer.
 
-| State | Observations |
-|---|---:|
-| idle | 2,768 |
-| active | 21 |
+The monitoring results provide useful information about connection behavior, but BL-002 did not include equivalent continuous connection monitoring.
 
-Most sampled Django connections were in the `idle` state.
+Therefore, connection turnover cannot be quantitatively compared between BL-002 and BL-003.
 
-In PostgreSQL, an idle connection means that the database session is still open but is not currently executing a query and is waiting for the client.
+### 6.4 PgBouncer Consideration
 
-This is expected behavior for persistent connections.
+Based on the observed maximum of two simultaneous Django connections, there is currently no evidence of connection pressure in this two-worker configuration.
 
-These counts represent sampled observations, not the total duration spent in each state.
+Introducing PgBouncer is not currently justified by the observed connection count alone.
 
-### 6.4 Connection Lifecycle
+Connection pooling may become more relevant if the application later uses:
 
-A total of 240 unique PostgreSQL backend PIDs were observed during the two-hour monitoring period.
+- More Gunicorn workers.
+- Multiple application instances.
+- Threaded workers.
+- Higher database connection concurrency.
 
-This indicates that database connections were recreated multiple times during the test rather than remaining open for the entire execution.
+Further monitoring should be performed before introducing an additional connection management layer.
 
-The observed connection turnover was generally around the one-minute timescale.
+## 7. Performance Comparison: BL-002 vs BL-003
 
-However, individual connection lifetimes varied.
+Both tests used the same main load-test configuration:
 
-This behavior is consistent with Django's persistent connection lifecycle, where connection age is checked at request boundaries rather than by a separate exact-duration timer.
+- Locust users: 100
+- Spawn rate: 1 user/second
+- Test duration: 2 hours
+- Gunicorn workers: 2
+- Backend and Locust: Dockerized and running in WSL2
 
-### 6.5 Connection Pool Considerations
+The main configuration changes were related to Django database connections.
 
-Although 100 virtual users were active during the test, PostgreSQL observed at most two simultaneous Django connections.
+### 7.1 Configuration Comparison
 
-This is an important distinction between virtual user concurrency and actual database connection concurrency.
-
-The current configuration uses Django persistent connections, not a separate connection pool.
-
-Based on the collected results, there is currently no strong evidence that an external connection pool such as PgBouncer is necessary for this particular workload and deployment configuration.
-
-However, connection requirements may change when:
-
-- The number of Gunicorn workers increases.
-- Multiple application instances are introduced.
-- Threaded workers are used.
-- Other application processes connect to the database.
-- Database connection limits become a concern.
-
-Further experiments are required before making a final decision about connection pooling.
-
-## 7. Comparison with Previous Baseline (BL-002)
-
-The following comparison evaluates the performance changes after enabling Django persistent connections and connection health checks.
-
-Both executions used two Gunicorn workers.
-
-| Metric | BL-002 | BL-003 |
-|---|---:|---:|
+| Setting | BL-002 | BL-003 |
+|---|---|---|
 | Gunicorn Workers | 2 | 2 |
-| CONN_MAX_AGE | 0 | 60 |
-| CONN_HEALTH_CHECKS | False / Default | True |
-| Total Requests | 216,228 | 224,947 |
-| Requests/sec | 30.19 | 31.35 |
-| Average Response Time | 284.67 ms | 179.10 ms |
-| P50 | 170 ms | 19 ms |
-| P95 | 890 ms | 680 ms |
-| P99 | 1,200 ms | 990 ms |
-| P99.9 | 1,900 ms | 1,400 ms |
-| Failure Count | 0 | 0 |
+| `CONN_MAX_AGE` | 0 | 60 |
+| `CONN_HEALTH_CHECKS` | Not explicitly configured | True |
+| `application_name` | Not configured | warelio-django |
 
-### 7.1 Performance Changes
+The Gunicorn worker count remained unchanged to keep the application server configuration consistent.
 
-Compared with BL-002:
+### 7.2 Overall Performance Comparison
 
-- Total request count increased by approximately 4.03%.
-- Throughput increased by approximately 3.86%.
-- Average response time decreased by approximately 37.09%.
-- P50 response time decreased by approximately 88.82%.
-- P95 response time improved by approximately 23.60%.
-- P99 response time improved by approximately 17.50%.
-- P99.9 response time improved by approximately 26.32%.
-- Maximum response time decreased by approximately 65.94%.
+| Metric | BL-002 | BL-003 | Change |
+|---|---:|---:|---:|
+| Total Requests | 216,228 | 224,947 | +4.03% |
+| Requests/sec | 30.19 | 31.35 | +3.86% |
+| Average Response Time | 284.67 ms | 179.10 ms | -37.09% |
+| Failure Count | 0 | 0 | No change |
 
-These results indicate an improvement in the measured application performance after enabling persistent database connections and connection health checks.
+BL-003 processed approximately 8,719 more requests during the same test duration.
 
-However, these results do not independently prove that persistent connections were responsible for the entire improvement.
+Throughput increased by approximately 3.86%, while average response time decreased by approximately 37.09%.
 
-Additional controlled experiments are required to isolate the impact of each database configuration setting.
+The main improvement was in response latency rather than throughput.
+
+### 7.3 Response Time Percentile Comparison
+
+| Percentile | BL-002 | BL-003 | Reduction |
+|---|---:|---:|---:|
+| P50 | 170 ms | 19 ms | 88.82% |
+| P66 | 370 ms | 190 ms | 48.65% |
+| P75 | 490 ms | 310 ms | 36.73% |
+| P80 | 560 ms | 380 ms | 32.14% |
+| P90 | 730 ms | 550 ms | 24.66% |
+| P95 | 890 ms | 680 ms | 23.60% |
+| P98 | 1,100 ms | 860 ms | 21.82% |
+| P99 | 1,200 ms | 990 ms | 17.50% |
+| P99.9 | 1,900 ms | 1,400 ms | 26.32% |
+| Maximum | 7,813.79 ms | 2,661.14 ms | 65.94% |
+
+The percentile results show improvements across the response-time distribution.
+
+The median response time decreased significantly, and higher percentiles also improved.
+
+This indicates that the improvement was not limited to fast requests; slower requests generally became faster as well.
+
+However, P99 is still close to one second, so there is room for further optimization.
+
+### 7.4 Endpoint Comparison
+
+The following endpoints have comparable measurements available from both baselines.
+
+| Endpoint | Metric | BL-002 | BL-003 | Reduction |
+|---|---|---:|---:|---:|
+| `POST /auth/jwt/create/` | Average | 826.03 ms | 696.36 ms | 15.70% |
+| `POST /auth/jwt/create/` | P95 | 1,300 ms | 1,100 ms | 15.38% |
+| `POST /auth/jwt/create/` | P99 | 1,700 ms | 1,400 ms | 17.65% |
+| `GET /stockentryvs/` | Average | 269.18 ms | 172.15 ms | 36.04% |
+| `GET /stockentryvs/` | P95 | 870 ms | 650 ms | 25.29% |
+| `GET /stockentryvs/` | P99 | 1,200 ms | 980 ms | 18.33% |
+| `POST /stock_requstvs/create` | Average | 267.86 ms | 143.33 ms | 46.51% |
+| `POST /stock_requstvs/create` | P95 | 850 ms | 560 ms | 34.12% |
+| `POST /stock_requstvs/create` | P99 | 1,100 ms | 950 ms | 13.64% |
+| `DELETE /productvs/delete` | Average | 260.72 ms | 139.97 ms | 46.32% |
+| `DELETE /productvs/delete` | P95 | 860 ms | 580 ms | 32.56% |
+| `DELETE /productvs/delete` | P99 | 1,200 ms | 830 ms | 30.83% |
+| `GET /projectvs/` | Average | 266.10 ms | 158.59 ms | 40.40% |
+| `GET /projectvs/` | P95 | 820 ms | 620 ms | 24.39% |
+| `GET /projectvs/` | P99 | 1,100 ms | 870 ms | 20.91% |
+| `POST /stock_requstvs/create/invalid` | Average | 270.16 ms | 145.03 ms | 46.32% |
+| `POST /stock_requstvs/create/invalid` | P95 | 870 ms | 560 ms | 35.63% |
+| `POST /stock_requstvs/create/invalid` | P99 | 1,300 ms | 750 ms | 42.31% |
+| `PATCH /stock_requstvs_item/update` | Average | 262.73 ms | 144.57 ms | 44.98% |
+| `PATCH /stock_requstvs_item/update` | P95 | 860 ms | 580 ms | 32.56% |
+| `PATCH /stock_requstvs_item/update` | P99 | 1,200 ms | 930 ms | 22.50% |
+
+The endpoint comparison shows improvements in both average and higher-percentile response times.
+
+The largest average response-time reductions among the listed endpoints were observed in:
+
+- Stock Request Create.
+- Product Delete.
+- Stock Request Create (Invalid).
+- Stock Request Item Update.
+- Project List.
+
+The authentication endpoint also improved, but it remains noticeably slower than the other endpoints.
+
+These results identify response-time improvements but do not establish the underlying cause of each improvement.
+
+### 7.5 System Resource Comparison
+
+Manual Windows Task Manager observations:
+
+| Resource | BL-002 | BL-003 |
+|---|---:|---:|
+| CPU | 22%–55%, with a brief spike to 99% | 17%–59% |
+| RAM | 42%–55% | 57%–59% |
+
+CPU usage was within a broadly similar range in both tests.
+
+The recorded RAM usage was higher during BL-003.
+
+These values are manual observations rather than continuous measurements, so they should not be treated as precise averages.
+
+Continuous Docker resource monitoring was only available in BL-003. Therefore, a direct comparison of per-container CPU and memory consumption is not available.
+
+### 7.6 PostgreSQL Connection Comparison
+
+PostgreSQL connection monitoring was introduced in BL-003.
+
+Since BL-002 did not include equivalent monitoring, the following metrics cannot be directly compared between the two baselines:
+
+- Number of unique PostgreSQL backend PIDs.
+- Maximum simultaneous Django connections.
+- Connection lifetime.
+- Connection turnover.
+- Active and idle connection distribution.
+
+The BL-003 monitoring results showed a maximum of two simultaneous Django connections during the test.
+
+This does not provide evidence of connection pressure in the current two-worker configuration.
 
 ## 8. Endpoints Requiring Further Investigation
 
 Although the overall application performance improved, some endpoints still show relatively high response times.
 
-The following endpoints were identified from the BL-003 Locust statistics.
-
 ### 8.1 Authentication Endpoint
 
 **Endpoint:** `POST /auth/jwt/create/`
 
-| Metric | Result |
+| Metric | BL-003 |
 |---|---:|
 | Request Count | 11,686 |
 | Average Response Time | 696.36 ms |
@@ -477,9 +510,7 @@ The following endpoints were identified from the BL-003 Locust statistics.
 | P99.9 | 1,900 ms |
 | Maximum | 2,578.52 ms |
 
-This endpoint remains the slowest endpoint in the application.
-
-Although its average response time improved compared with BL-002, it is still significantly slower than most other endpoints.
+This endpoint has the highest average response time among the tested endpoints.
 
 Potential areas for investigation:
 
@@ -489,22 +520,22 @@ Potential areas for investigation:
 - Token generation overhead.
 - Other synchronous operations performed during authentication.
 
-This endpoint should remain a high-priority candidate for further investigation.
+This endpoint should remain the first priority for further performance investigation.
 
 ### 8.2 Stock Entry List Endpoint
 
 **Endpoint:** `GET /stockentryvs/`
 
-| Metric | BL-002 | BL-003 |
-|---|---:|---:|
-| Request Count | 7,265 | 7,513 |
-| Average Response Time | 269.18 ms | 172.15 ms |
-| P95 | 870 ms | 650 ms |
-| P99 | 1,200 ms | 980 ms |
+| Metric | BL-003 |
+|---|---:|
+| Request Count | 7,513 |
+| Average Response Time | 172.15 ms |
+| P95 | 650 ms |
+| P99 | 980 ms |
+| P99.9 | 1,500 ms |
+| Maximum | 2,661.14 ms |
 
-The endpoint showed a noticeable improvement compared with the previous baseline.
-
-However, its tail latency still indicates that some requests take considerably longer than the median.
+Although its average response time improved compared with BL-002, its higher percentiles indicate that some requests still experience considerably higher latency.
 
 Potential areas for investigation:
 
@@ -515,71 +546,83 @@ Potential areas for investigation:
 - Database indexing.
 - Query execution time.
 
-### 8.3 Additional Endpoints
+This endpoint remains a good candidate for database and ORM optimization.
 
-Other endpoints with relatively high average response times include:
+### 8.3 Additional Endpoints to Review
 
 | Endpoint | Average | P95 | P99 |
 |---|---:|---:|---:|
-| POST `/auth/jwt/create/` | 696.36 ms | 1,100 ms | 1,400 ms |
-| GET `/stockentryvs/` | 172.15 ms | 650 ms | 980 ms |
-| GET `/stock_requstvs/` | 171.55 ms | 650 ms | 960 ms |
+| POST `/stock_requstvs/` | 171.55 ms | 650 ms | 960 ms |
 | GET `/categoryvs/` | 160.98 ms | 610 ms | 920 ms |
 | GET `/projectvs/` | 158.59 ms | 620 ms | 870 ms |
+| GET `/stock_requstvs/` | 171.55 ms | 650 ms | 960 ms |
 
-These endpoints are candidates for further investigation rather than confirmed performance bottlenecks.
+These endpoints should be reviewed based on their actual application usage and query execution behavior.
+
+**Note:** Locust response-time statistics do not directly measure CPU or memory consumption per endpoint. The listed endpoints are identified based on latency, not resource utilization.
 
 ## 9. Observations and Conclusions
 
 1. The application processed 224,947 requests during the two-hour test.
 2. Average throughput increased to approximately 31.35 requests per second.
-3. Average response time decreased from approximately 285 ms to 179 ms.
-4. P95 response time decreased from 890 ms to 680 ms.
-5. P99 response time decreased from 1,200 ms to 990 ms.
-6. No Locust failures were reported.
-7. Host CPU utilization fluctuated between approximately 17% and 59%.
-8. Host RAM utilization fluctuated between approximately 57% and 59%.
-9. Continuous Docker resource monitoring was successfully performed.
-10. PostgreSQL observed a maximum of two simultaneous Django connections.
-11. Most sampled Django connections were idle.
-12. A total of 240 unique Django backend PIDs were observed during the monitoring period.
-13. Connection turnover occurred repeatedly during the test, consistent with the configured connection lifetime.
-14. The Django container had relatively high CPU utilization compared with the PostgreSQL container.
-15. The PubSub container experienced occasional CPU spikes.
-16. The authentication endpoint remained the most significant response-time investigation candidate.
+3. Average response time decreased to approximately 179.10 milliseconds.
+4. P50 response time decreased from 170 ms to 19 ms.
+5. P95 response time decreased from 890 ms to 680 ms.
+6. P99 response time decreased from 1,200 ms to 990 ms.
+7. Maximum response time decreased from approximately 7.81 seconds to 2.66 seconds.
+8. No unexpected Locust failures were reported.
+9. The Django container used an average of approximately 1.25 CPU cores.
+10. PostgreSQL had relatively low average CPU utilization during the test.
+11. The PubSub container experienced occasional CPU spikes above 200%.
+12. The maximum number of simultaneous Django database connections observed was 2.
+13. The authentication endpoint remained noticeably slower than most other endpoints.
+14. The Stock Entry List endpoint still shows higher tail latency and should be reviewed for possible ORM and database optimization opportunities.
 
-### Important Limitations
+### 9.1 Overall Performance Assessment
+
+Compared with BL-002, BL-003 showed improvements in the main Locust performance metrics.
+
+The most significant improvement was in response latency rather than throughput.
+
+The results are consistent with a positive effect from the database connection configuration changes.
+
+However, `CONN_MAX_AGE` and `CONN_HEALTH_CHECKS` were changed together. Therefore, their individual effects cannot be isolated from this comparison.
+
+The `application_name` setting improves connection identification and monitoring, but does not itself provide a performance improvement.
+
+### 9.2 Important Limitations
 
 This execution represents a local performance test, not a production capacity benchmark.
 
-The following factors may influence the measurements:
+The following factors should be considered when interpreting the results:
 
 - Shared resources between Locust and backend services.
 - Background desktop applications.
+- No resource isolation between load generator and backend containers.
 - Local Docker networking.
 - Database initial state and dataset size.
 - Potential differences in system conditions between executions.
-- Lack of resource isolation between the load generator and application services.
-- Connection monitoring overhead.
-- Differences in environmental conditions between baseline executions.
+- No continuous Docker resource measurements in BL-002.
+- No PostgreSQL connection monitoring in BL-002.
+- `CONN_MAX_AGE` and `CONN_HEALTH_CHECKS` were changed together.
 
-Furthermore, the performance improvements observed in BL-003 cannot be attributed exclusively to `CONN_MAX_AGE`, because persistent connections and connection health checks were introduced together.
+The observed improvements should not be attributed exclusively to `CONN_MAX_AGE=60` without further controlled experiments.
 
 ## 10. Next Steps
 
 The following experiments and optimizations are planned:
 
-1. Evaluate `CONN_MAX_AGE = 300` under the same load-test configuration.
-2. Compare PostgreSQL connection creation frequency across different connection lifetime configurations.
-3. Monitor the number of simultaneous database connections as the Gunicorn worker count increases.
-4. Investigate whether a separate connection pool is necessary under higher connection concurrency.
+1. Repeat BL-003 under the same conditions to evaluate result consistency.
+2. Evaluate `CONN_MAX_AGE=300` while keeping other database settings unchanged.
+3. Compare PostgreSQL connection turnover between different `CONN_MAX_AGE` values.
+4. Continue monitoring Docker container CPU and memory utilization.
 5. Investigate the authentication endpoint's response time.
-6. Profile the stock entry list endpoint and investigate possible ORM optimizations.
-7. Investigate CPU utilization of the PubSub container.
-8. Compare two and four Gunicorn workers under identical test conditions.
-9. Continue collecting per-container CPU and memory statistics.
+6. Profile the Stock Entry List endpoint and investigate possible ORM optimizations.
+7. Investigate slow database queries and potential indexing improvements.
+8. Evaluate whether increasing Gunicorn workers changes database connection concurrency and resource utilization.
+9. Consider PgBouncer only if future tests demonstrate a need for connection pooling.
 
-All future experiments should document changes to application configuration, infrastructure, database settings, and test scenarios.
+All future experiments should document any changes to application configuration, infrastructure, database state, and test scenarios.
 
 ## 11. Test Artifacts
 
@@ -587,10 +630,11 @@ All future experiments should document changes to application configuration, inf
 |---|---|
 | `README.md` | BL-003 test documentation |
 | `Locust_2026-12-18-15h56_locustfile.py_http___nginx-dj-warelio_requests.csv` | Original Locust request statistics |
-| `postgres_connections_20261218_192631.csv` | PostgreSQL connection monitoring output |
-| `resource_monitor_20261218_192546.log` | Continuous system and Docker resource monitoring output |
+| `postgres_connections_20261218_192631.csv` | PostgreSQL connection monitoring results |
+| `resource_monitor_20261218_192546.log` | System and Docker resource monitoring log |
+| `screenshots/` | Locust UI screenshots and supporting evidence |
 
-Original Locust and monitoring output files must be preserved without modifying their recorded statistics.
+Original Locust output and monitoring files should be preserved without modifying their recorded data.
 
 ## 12. Test Status
 
@@ -598,14 +642,14 @@ Original Locust and monitoring output files must be preserved without modifying 
 |---|---|
 | Test Execution | Completed |
 | Raw Request Statistics | Available |
-| Persistent Connections | Enabled |
-| Connection Health Checks | Enabled |
-| PostgreSQL Connection Monitoring | Completed |
-| Docker Resource Monitoring | Completed |
+| Business Failure Classification | Updated |
 | Performance Comparison with BL-002 | Completed |
 | Endpoint Investigation Candidates | Identified |
-| Connection Pool Requirement | Further Investigation Needed |
-| CONN_MAX_AGE Optimization | Pending |
+| Manual Host Resource Observation | Available |
+| Continuous Docker Resource Monitoring | Completed |
+| PostgreSQL Connection Monitoring | Completed |
+| Persistent Connection Configuration | Tested |
+| `CONN_MAX_AGE=300` Experiment | Planned |
 | Endpoint Optimization | Pending |
 
 **Test Reference:** Baseline_003
