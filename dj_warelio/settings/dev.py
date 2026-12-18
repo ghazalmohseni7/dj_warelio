@@ -26,6 +26,8 @@ DATABASES = {
         'OPTIONS': {
             'application_name': 'warelio-django',
         },
+        'CONN_HEALTH_CHECKS': True,
+        # django check connection's health , if healthy and open it will reuse it , if not healthy it will close it , we should use it when we have Persistent Connections(conn-max-age)
     }
 }
 

@@ -20,7 +20,13 @@ DATABASES = {
         'USER': os.getenv("DB_USER"),
         'PASSWORD': os.getenv("DB_PASSWORD"),
         'HOST': os.getenv("DB_HOST"),
-        'PORT': int(os.getenv("DB_PORT"))
+        'PORT': int(os.getenv("DB_PORT")),
+        'CONN_MAX_AGE': 60,  # fro 1 minute i will save the connection and dont close it
+        'OPTIONS': {
+            'application_name': 'warelio-django',
+        },
+        'CONN_HEALTH_CHECKS': True,
+        # django check connection's health , if healthy and open it will reuse it , if not healthy it will close it , we should use it when we have Persistent Connections(conn-max-age)
     }
 }
 STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"  # if you django verison is 4.2+ you should use this else you wont get the statuc files of panel admin
